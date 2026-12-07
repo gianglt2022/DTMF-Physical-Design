@@ -1,0 +1,20 @@
+# Course PDK (TSMC 0.18 µm class kit used by PD1 labs)
+
+Shared across all students — do not copy into lab INPUTS/.
+Directory names are by **role** (English); file suffixes stay industry-standard.
+
+Layout:
+  pnr_tech_files/   tech.lef — layers, vias, sites (read first)
+  abstracts/        stdcells.lef, pads.lef, macros.lef — cell abstracts
+  timing_models/    Liberty .lib (STA)
+  noise_models/     .cdb (SI / noise)
+  rc_tech_files/    .tch / .capTbl / .ict — wire RC tech
+
+Labs: SCRIPTS/setup.tcl var(pdk_root)
+Default: $ROOT/pdks/tsmc18_1p6m (course tree)
+Override: env PD1_PDK_ROOT
+
+MMMC mapping:
+  -timing   → timing_models/*.lib
+  -si       → noise_models/slow.cdb | fast.cdb
+  -qrc_tech → rc_tech_files/t018s6mm.tch

@@ -1,0 +1,2548 @@
+
+Cadence Innovus(TM) Implementation System.
+Copyright 2025 Cadence Design Systems, Inc. All rights reserved worldwide.
+
+Version:	v25.12-s079_1, built Tue Nov 18 12:56:37 PST 2025
+Options:	-stylus -batch -no_gui -files SCRIPTS/place.tcl -log OUTPUTS/logs/place.log -cmd OUTPUTS/logs/place.cmd 
+Date:		Mon Dec  7 12:03:26 2026
+Host:		shtp (x86_64 w/Linux 5.14.0-687.20.1.el9_8.x86_64) (20cores*80cpus*Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz 28160KB)
+OS:		AlmaLinux 9.8 (Olive Jaguar)
+
+License:
+		[12:03:26.214385] Configured Lic search path (25.01-s002): 5280@10.253.1.1
+
+		invs	Innovus Implementation System	INVS100	25.1
+		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+
+
+Create and set the environment variable TMPDIR to /data/tresemi/workspace/student_tresemi34/project_dtmf_density/innovus_temp_3539433_13fd3227-5532-4c47-b58e-42cd81632b82_shtp_student_tresemi34_Wgr2vK.
+
+Change the soft stacksize limit to 0.2%RAM (1028 mbytes). Set global soft_stack_size_limit to change the value.
+Info: Process UID = 3539433 / 13fd3227-5532-4c47-b58e-42cd81632b82 / 58pODbq92w
+
+**INFO:  MMMC transition support version v31-84 
+
+#@ Processing -files option
+@innovus 1> source SCRIPTS/place.tcl
+#@ Begin verbose source (pre): source SCRIPTS/place.tcl
+@file 1: # Place
+@file 2: source SCRIPTS/setup.tcl
+#@ Begin verbose source SCRIPTS/setup.tcl (pre)
+@file 1: # setup.tcl
+@file 2:
+@file 3: global var
+@file 4:
+@file 5: set var(reports) OUTPUTS/reports
+@file 6: set var(logs) OUTPUTS/logs
+@file 7: set var(dbs) dbs
+@file 8:
+@file 9: set var(design_top) DTMF_CHIP
+@file 10:
+@file 11: # Baseline speed
+@file 12: set var(vclk1_period) 5.5
+@file 13: set var(max_fanout) 50
+@file 14: set var(design_flow_effort) standard
+@file 15: set var(false_path_data_io) 0
+@file 16:
+@file 17: # Baseline floorplan
+@file 18: set var(core_width) 840
+@file 19:
+@file 20: set var(pdk_root) pdks/tsmc18_1p6m
+@file 21:
+@file 22: set var(lef_files) [list \
+  [file join $var(pdk_root) pnr_tech_files tech.lef] \
+  [file join $var(pdk_root) abstracts stdcells.lef] \
+  [file join $var(pdk_root) abstracts pads.lef] \
+  [file join $var(pdk_root) abstracts macros.lef] \
+]
+@file 28:
+@file 29: set var(netlist)   INPUTS/netlist/dtmf_chip.v
+@file 30: set var(mmmc_file) INPUTS/constraints/dtmf.mmmc
+@file 31:
+@file 32: set var(power_net) VDD
+@file 33: set var(gnd_net)   VSS
+@file 34:
+@file 35: # --- baseline floorplan (Âµm) ---
+@file 36: set var(io_file)      INPUTS/fp/dtmf.io
+@file 37:
+@file 38: set var(fp_site)      tsm3site
+@file 39: set var(io_fillers) {PFEED50 PFEED35 PFEED20 PFEED10 PFEED5 PFEED2 PFEED1 PFEED01}
+@file 40: set var(io_filler_prefix) IOFILL
+@file 41:
+@file 42: set var(scan_def) INPUTS/def/scan_input.def
+@file 43:
+@file 44: # Signal routing layers.
+@file 45: set var(route_bottom_layer) 1
+@file 46: set var(route_top_layer)    6
+@file 47:
+@file 48: # --- CTS ---
+@file 49: set var(cts_buf) {
+  CLKBUFX1 CLKBUFX12 CLKBUFX16 CLKBUFX2 CLKBUFX20
+  CLKBUFX3 CLKBUFX4 CLKBUFX8 CLKBUFXL
+}
+@file 53: set var(cts_inv) {
+  CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20
+  CLKINVX3 CLKINVX4 CLKINVX8 CLKINVXL
+}
+@file 57: set var(cts_logic) {
+  AND2X1 AND2X2 AND2X4 AND2XL
+  MX2X1 MX2X2 MX2X4 MX2XL
+  MXI2X1 MXI2X2 MXI2X4 MXI2XL
+}
+@file 62: set var(cts_max_transition_trunk) 150ps
+@file 63: set var(cts_max_transition_leaf) 100ps
+@file 64: set var(cts_spec) "OUTPUTS/reports/cts/ccopt.spec"
+@file 65: set var(cts_useful_skew) "true"
+@file 66: set var(cts_useful_skew_post_route) "true"
+@file 67: set var(cts_target_skew) 0
+@file 68:
+@file 69: set var(dont_use_cells) "*XL"
+@file 70: set var(input_activity) 0.2
+@file 71: set var(sequential_activity) 0.1
+@file 72:
+@file 73: # Make and the runner also read these settings with plain Tcl.
+@file 74: if {[llength [info commands set_default_switching_activity]]} {
+@@file 75: set_default_switching_activity -input_activity $var(input_activity) -sequential_activity $var(sequential_activity)
+'set_default_switching_activity' finished successfully.
+@file 76: }
+@file 77:
+@file 78: set var(filler_cells) [list FILL1 FILL2 FILL4 FILL8 FILL16 FILL32 FILL64]
+@file 79:
+#@ End verbose source SCRIPTS/setup.tcl
+@file 3: source SCRIPTS/flow_procs.tcl
+#@ Begin verbose source SCRIPTS/flow_procs.tcl (pre)
+@file 1: proc require_std_cell_capacity {stage} {
+    global var
+
+    set density_report $var(reports)/$stage/check_floorplan.rpt
+    redirect $density_report -tee { check_floorplan -report_density }
+
+    set report_file [open $density_report r]
+    set report_text [read $report_file]
+    close $report_file
+    if {![regexp -line {^\s*Pure std cell Density\s+([0-9]+(?:\.[0-9]+)?)\s*$} $report_text -> std_cell_density]} {
+      puts stderr "ERROR: Standard-cell density missing from $density_report"
+      exit 1
+    }
+    if {$std_cell_density > 1.0} {
+      set utilization [format %.2f [expr {100.0 * $std_cell_density}]]
+      puts stderr "ERROR: Standard-cell utilization is ${utilization}%, above 100%. See $density_report"
+      exit 1
+    }
+}
+@file 20:
+@file 21: proc require_core_containment {stage} {
+    global var
+
+    set report_dir $var(reports)/$stage
+    file mkdir $report_dir
+    redirect $report_dir/core_containment.rpt -tee {
+        set core_box [join [get_db current_design .core_bbox]]
+        lassign $core_box left bottom right top
+        set tolerance 1.0e-6
+        set violations 0
+
+        foreach inst [get_db insts -if {.base_cell.base_class == core || .base_cell.base_class == block}] {
+            if {[get_db $inst .place_status] eq "unplaced"} {
+                continue
+            }
+            set box [join [get_db $inst .bbox]]
+            lassign $box x1 y1 x2 y2
+            if {$x1 < $left - $tolerance || $y1 < $bottom - $tolerance ||
+                $x2 > $right + $tolerance || $y2 > $top + $tolerance} {
+                puts "ERROR: [get_db $inst .name] has bbox {$box} outside core {$core_box}"
+                incr violations
+            }
+        }
+
+        puts "Core box: $core_box"
+        puts "Placed core cells or macros outside the core: $violations"
+        if {$violations > 0} {
+            puts "ERROR: Core containment check failed."
+        }
+    }
+    if {$violations > 0} {
+        exit 1
+    }
+}
+@file 55:
+@file 56: proc save_stage {stage} {
+    global var
+    if {$stage in {place cts route routeopt finish}} {
+        require_core_containment $stage
+    }
+    write_db $var(dbs)/$stage.db
+    report_step $stage
+
+    set report_dir $var(reports)/$stage
+    file mkdir $report_dir
+    redirect $report_dir/gate_count.rpt -tee { report_gate_count }
+    redirect $report_dir/clock_gates.rpt -tee { report_clock_gates }
+    redirect $report_dir/congestion.rpt -tee { report_congestion -overflow -hotspot }
+}
+@file 70:
+@file 71: proc report_step {stage {report_dir ""}} {
+    global var
+
+    if {$report_dir eq ""} {
+        set report_dir $var(reports)
+    }
+
+    switch -glob -- [string tolower $stage] {
+        import* - floorplan* { set timing_args {-pre_place} }
+        place* - post_place - *_placeopt* - *_postplace* - *_readinputs - *_ctsspec {
+            set timing_args {-pre_cts}
+        }
+        cts* - *_cts - *postcts* { set timing_args {-post_cts -setup -hold} }
+        route* - finish* - *_via_opt* - *_wire_spread* - *_wire_widen* -
+        *_fillers* - *_drc_eco* - *_dmi* {
+            set timing_args {-post_route -setup -hold}
+        }
+        default { error "No time_design mode for stage '$stage'" }
+    }
+
+    file mkdir $report_dir
+    time_design {*}$timing_args -report_dir $report_dir -report_prefix $stage
+    redirect $report_dir/$stage.area.rpt -tee { report_area }
+    redirect $report_dir/$stage.power.rpt -tee { report_power }
+    create_snapshot -name $stage -categories design
+    report_metric -format text -out_file $report_dir/${stage}_metric.rpt
+}
+@file 98:
+@file 99: proc report_cts_settings {step} {
+    global var
+
+    set report_dir $var(reports)/$step
+    file mkdir $report_dir
+    redirect $report_dir/cts_settings.rpt -tee {
+        foreach attr {
+            cts_buffer_cells
+            cts_inverter_cells
+            cts_logic_cells
+            cts_target_max_transition_time_trunk
+            cts_target_max_transition_time_leaf
+            cts_target_skew
+            cts_route_type_leaf
+            cts_route_type_trunk
+            cts_route_type_top
+        } {
+            puts "$step: $attr = [get_db $attr]"
+        }
+    }
+}
+@file 120:
+@file 121: proc report_step_clocks {step} {
+    global var
+
+    set report_dir $var(reports)/$var(stage)
+    file mkdir $report_dir
+    redirect $report_dir/${step}_clocks.rpt -tee { report_clocks }
+    redirect $report_dir/${step}_clock_trees.rpt -tee { report_clock_trees }
+    redirect $report_dir/${step}_skew_groups.rpt -tee { report_skew_groups }
+}
+#@ End verbose source SCRIPTS/flow_procs.tcl
+@file 4:
+@file 5: set var(stage) "place"
+@file 6:
+@file 7: file mkdir $var(reports)/$var(stage)
+@@file 8: read_db $var(dbs)/floorplan.db
+#% Begin load design ... (date=12/07 12:03:48, mem=1943.3M)
+Loading design 'DTMF_CHIP' saved by 'Innovus' '25.12-s079_1' on 'Mon Dec 7 12:03:22 2026'.
+Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib' ...
+**WARN: (TECHLIB-9108):	 'input_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'input_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'output_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'output_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_rise' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_fall' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_rise' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_fall' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+Read 1 cells in library 'rom_512x16A' 
+Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib' ...
+**WARN: (TECHLIB-1177):	'index_2' defined in 'lu_table_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib, Line 735)
+**WARN: (TECHLIB-1177):	'index_2' defined in 'power_lut_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib, Line 741)
+**WARN: (TECHLIB-302):	No function defined for cell 'PVSS1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'PVDD1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib)
+Read 4 cells in library 'tpz973g' 
+Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_256x16A_slow_syn.lib' ...
+Read 1 cells in library 'ram_256x16A' 
+Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_128x16A_slow_syn.lib' ...
+Read 1 cells in library 'ram_128x16A' 
+Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/slow.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'HOLDX1'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/slow.lib)
+Read 462 cells in library 'tsmc18' 
+Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/pllclk_slow.lib' ...
+Read 1 cells in library 'pllclk' 
+Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_256x16A_fast_syn.lib' ...
+Read 1 cells in library 'ram_256x16A' 
+Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/pllclk_fast.lib' ...
+Read 1 cells in library 'pllclk' 
+Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_128x16A_fast_syn.lib' ...
+Read 1 cells in library 'ram_128x16A' 
+Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/fast.lib' ...
+**WARN: (TECHLIB-302):	No function defined for cell 'HOLDX1'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/fast.lib)
+Read 470 cells in library 'tsmc18' 
+Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib' ...
+**WARN: (TECHLIB-9108):	 'input_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'input_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'output_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'output_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_rise' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_fall' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_rise' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+**WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_fall' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+Read 1 cells in library 'rom_512x16A' 
+Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib' ...
+**WARN: (TECHLIB-1177):	'index_2' defined in 'lu_table_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib, Line 735)
+**WARN: (TECHLIB-1177):	'index_2' defined in 'power_lut_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib, Line 741)
+**WARN: (TECHLIB-302):	No function defined for cell 'PVSS1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib)
+**WARN: (TECHLIB-302):	No function defined for cell 'PVDD1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib)
+Read 4 cells in library 'tpz973g' 
+default_mapping_tc_min default_mapping_tc_max
+default_rc_corner_worst
+
+Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/lef/tech.lef ...
+
+Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/lef/stdcells.lef ...
+Set DBUPerIGU to M2 pitch 1320.
+
+Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/lef/pads.lef ...
+
+Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/lef/macros.lef ...
+**WARN: (IMPLF-201):	Pin 'Q[0]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[10]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[11]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[12]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[13]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[14]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[15]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[1]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[2]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[3]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[4]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[5]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[6]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[7]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[8]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[9]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[0]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[10]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[11]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (IMPLF-201):	Pin 'Q[12]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-201' for more detail.
+**WARN: (EMS-27):	Message (IMPLF-201) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+**WARN: (IMPLF-200):	Pin 'PAD' in macro 'PDB04DGZ' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+**WARN: (IMPLF-200):	Pin 'OEN' in macro 'PDB04DGZ' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+**WARN: (IMPLF-200):	Pin 'I' in macro 'PDB04DGZ' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+**WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+Type 'man IMPLF-200' for more detail.
+
+##  Check design process and node:  
+##  Both design process and tech node are not set.
+
+Loading view definition file from /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/viewDefinition.tcl
+% Begin Load netlist data ... (date=12/07 12:03:52, mem=1975.2M)
+*** Begin netlist parsing (mem=1975.2M) ***
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'rom_512x16A' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'rom_512x16A' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+Pin 'VSS' of cell 'PVSS1DGZ' is declared as power/ground in LEF but as signal in timing library.  Treat it as power/ground.
+Pin 'VDD' of cell 'PVDD1DGZ' is declared as power/ground in LEF but as signal in timing library.  Treat it as power/ground.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'ram_256x16A' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'ram_256x16A' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'ram_128x16A' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'ram_128x16A' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR3X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR3X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR3X2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR3X2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2XL' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2X2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2X2' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2X1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2X1' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VSS' of cell 'XNOR3X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (IMPVL-159):	Pin 'VDD' of cell 'XNOR3X4' is defined in LEF but not in the timing library.
+Type 'man IMPVL-159' for more detail.
+**WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+To increase the message display limit, refer to the product command reference manual.
+Created 478 new cells from 12 timing libraries.
+Reading netlist ...
+Backslashed names will retain backslash and a trailing blank character.
+Reading verilogBinary netlist '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.v.bin'
+
+*** Memory Usage v#3 (Current mem = 1995.082M, initial mem = 981.992M) ***
+*** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1995.1M) ***
+% End Load netlist data ... (date=12/07 12:03:52, total cpu=0:00:00.1, real=0:00:00.0, peak res=1992.5M, current mem=1992.5M)
+Set top cell to DTMF_CHIP.
+Hooked 948 DB cells to tlib cells.
+** Removed 8 unused lib cells.
+Starting recursive module instantiation check.
+No recursion found.
+Building hierarchical netlist for Cell DTMF_CHIP ...
+***** UseNewTieNetMode *****.
+*** Netlist is unique.
+** info: there are 985 modules.
+** info: there are 5906 stdCell insts.
+** info: there are 5906 stdCell insts with at least one signal pin.
+** info: there are 71 Pad insts.
+** info: there are 4 macros.
+
+*** Memory Usage v#3 (Current mem = 2037.750M, initial mem = 981.992M) ***
+*info: set bottom ioPad orient R0
+Initializing I/O assignment ...
+Adjusting Core to Left to: 101.6000. Core to Bottom to: 101.0000.
+**WARN: (IMPFP-3961):	The techSite 'corner' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'pad' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+Horizontal Layer M1 offset = 560 (derived)
+Vertical Layer M2 offset = 660 (derived)
+Start create_tracks
+Generated pitch 0.99 in Metal6 is different from 1.32 defined in technology file in preferred direction.
+Generated pitch 0.56 in Metal5 is different from 1.12 defined in technology file in preferred direction.
+Change floorplan default-technical-site to 'tsm3site'.
+*Info: initialize multi-corner CTS.
+Total number of combinational cells: 266
+Total number of sequential cells: 178
+Total number of tristate cells: 18
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: CLKBUFXL CLKBUFX3 CLKBUFX2 CLKBUFX1 BUFXL BUFX3 BUFX2 BUFX1 CLKBUFX4 BUFX4 CLKBUFX8 BUFX8 BUFX12 BUFX16 CLKBUFX12 BUFX20 CLKBUFX16 CLKBUFX20
+Total number of usable buffers: 18
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: RFRDX2 RFRDX1 RFRDX4 INVXL INVX1 INVX2 CLKINVXL CLKINVX3 CLKINVX2 CLKINVX1 INVX4 INVX3 CLKINVX4 INVX8 CLKINVX8 INVX12 INVX16 INVX20 CLKINVX12 CLKINVX16 CLKINVX20
+Total number of usable inverters: 21
+List of unusable inverters:
+Total number of unusable inverters: 0
+List of identified usable delay cells: DLY2X1 DLY1X1 DLY4X1 DLY3X1
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+**WARN: (IMPSYC-2):	Timing information is not defined for cell PCORNERDG; Check the timing library (.lib) file and make sure the timing information exists for the cell and you can run the checkTimingLibrary command to verify if the timing library has complete information after the design is loaded.
+Type 'man IMPSYC-2' for more detail.
+Reading floorplan file - /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.fp.gz (mem = 2508.0M).
+% Begin Load floorplan data ... (date=12/07 12:03:53, mem=2504.4M)
+*info: reset 6467 existing net BottomPreferredLayer and AvoidDetour
+Deleting old partition specification.
+Set FPlanBox to (0 0 3024280 3023200)
+**WARN: (IMPFP-3961):	The techSite 'corner' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+**WARN: (IMPFP-3961):	The techSite 'pad' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+Type 'man IMPFP-3961' for more detail.
+ ... processed partition successfully.
+Reading binary special route file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.fp.spr.gz (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:03:20 2026, version: 1)
+Ending "Read special route file" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2508.4M, current mem=2508.4M)
+There are 497 io inst loaded
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Delete all existing relative floorplan constraints.
+% End Load floorplan data ... (date=12/07 12:03:53, total cpu=0:00:00.1, real=0:00:00.0, peak res=2508.4M, current mem=2508.0M)
+Reading congestion map file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.route.congmap.gz ...
+% Begin Load SymbolTable ... (date=12/07 12:03:53, mem=2508.6M)
+% End Load SymbolTable ... (date=12/07 12:03:54, total cpu=0:00:00.1, real=0:00:01.0, peak res=2509.4M, current mem=2509.4M)
+Loading place ...
+% Begin Load placement data ... (date=12/07 12:03:54, mem=2508.6M)
+Reading placement file - /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.place.gz.
+** Reading stdCellPlacement_binary (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:03:21 2026, version# 2) ...
+Read Views for adaptive view pruning ...
+Read 0 views from Binary DB for adaptive view pruning
+*** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=2508.9M) ***
+Total net length = 1.782e+03 (6.836e+02 1.098e+03) (ext = 0.000e+00)
+% End Load placement data ... (date=12/07 12:03:54, total cpu=0:00:00.0, real=0:00:00.0, peak res=2509.1M, current mem=2509.1M)
+Reading PG file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.pg.gz, version#2, (Created by Innovus v25.12-s079_1 on       Mon Dec  7 12:03:20 2026)
+*** Completed restorePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2509.7M) ***
+% Begin Load routing data ... (date=12/07 12:03:54, mem=2509.4M)
+Reading routing file - /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.route.gz.
+Reading Innovus routing data (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:03:21 2026 Format: 23.1) ...
+*** Total 6276 nets are successfully restored.
+*** Completed restoreRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2510.8M) ***
+% End Load routing data ... (date=12/07 12:03:54, total cpu=0:00:00.1, real=0:00:00.0, peak res=2509.8M, current mem=2509.8M)
+Loading Drc markers ...
+... 68 markers are loaded ...
+... 3 geometry drc markers are loaded ...
+... 0 antenna drc markers are loaded ...
+TAT_INFO: ::restoreCongMap REAL = 1 : CPU = 0 : MEM = 0.
+Reading property file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.prop
+*** Completed restoreProperty (cpu=0:00:00.0 real=0:00:01.0 mem=2514.9M) ***
+default_delay_corner_max default_delay_corner_ocv default_delay_corner_min
+Change floorplan default-technical-site to 'tsm3site'.
+Loading preRoute extraction data from directory '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/extraction/' ...
+Extraction setup Started for TopCell DTMF_CHIP 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Generating auto layer map file.
+Loading preRoute extracted patterns from file '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP.techData.gz' ...
+Completed (cpu: 0:00:00.3 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: default_analysis_view_setup
+    RC-Corner Name        : default_rc_corner_worst
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch'
+ 
+ Analysis View: default_analysis_view_hold
+    RC-Corner Name        : default_rc_corner_worst
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch'
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+Start generating vias ..
+#Skip building auto via since it is not turned on.
+Extracting standard cell pins and blockage ...... 
+Pin and blockage extraction finished
+Via generation completed.
+% Begin Load power constraints ... (date=12/07 12:03:55, mem=2543.0M)
+source /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/DTMF_CHIP_power_constraints.tcl
+'set_default_switching_activity' finished successfully.
+% End Load power constraints ... (date=12/07 12:03:55, total cpu=0:00:00.1, real=0:00:00.0, peak res=2567.3M, current mem=2567.3M)
+default_delay_corner_max default_delay_corner_ocv default_delay_corner_min
+% Begin load AAE data ... (date=12/07 12:03:55, mem=2616.5M)
+AAE DB initialization (MEM=2638.617188 CPU=0:00:00.0 REAL=0:00:00.0) 
+% End load AAE data ... (date=12/07 12:03:56, total cpu=0:00:00.6, real=0:00:01.0, peak res=2638.8M, current mem=2638.8M)
+Total number of combinational cells: 266
+Total number of sequential cells: 178
+Total number of tristate cells: 18
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: CLKBUFXL CLKBUFX3 CLKBUFX2 CLKBUFX1 BUFXL BUFX3 BUFX2 BUFX1 CLKBUFX4 BUFX4 CLKBUFX8 BUFX8 BUFX12 BUFX16 CLKBUFX12 BUFX20 CLKBUFX16 CLKBUFX20
+Total number of usable buffers: 18
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: INVXL INVX1 INVX2 CLKINVXL CLKINVX3 CLKINVX2 CLKINVX1 INVX4 INVX3 CLKINVX4 INVX8 CLKINVX8 INVX12 INVX16 INVX20 CLKINVX12 CLKINVX16 CLKINVX20
+Total number of usable inverters: 18
+List of unusable inverters: RFRDX2 RFRDX1 RFRDX4
+Total number of unusable inverters: 3
+List of identified usable delay cells: DLY2X1 DLY1X1 DLY4X1 DLY3X1
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+#% End load design ... (date=12/07 12:03:56, total cpu=0:00:06.4, real=0:00:08.0, peak res=2643.7M, current mem=2639.8M)
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPLF-200            4  Pin '%s' in macro '%s' has no ANTENNAGAT...
+WARNING   IMPLF-201           50  Pin '%s' in macro '%s' has no ANTENNADIF...
+WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+WARNING   IMPSYC-2             1  Timing information is not defined for ce...
+WARNING   IMPVL-159          932  Pin '%s' of cell '%s' is defined in LEF ...
+WARNING   TECHLIB-302          6  No function defined for cell '%s'. The c...
+WARNING   TECHLIB-1177         4  'index_%d' defined in '%s' group should ...
+WARNING   TECHLIB-9108        16   '%s' not specified in the library, usin...
+*** Message Summary: 1017 warning(s), 0 error(s)
+
+@@file 9: set_db design_flow_effort $var(design_flow_effort)
+@file 10:
+@file 11: # -------------------
+@file 12: #
+@file 13: set STEP "CHECK_INPUTS"
+@@file 14: update_metric_definition -name power.leakage -precision 6
+@file 15: if {[llength [info commands update_metric]]} {
+@@file 16: update_metric -format text -table summary_qor_t -metric power.total -title {Total Power (mW)}
+@@file 17: update_metric -format text -table summary_qor_t -metric timing.hold.wns -title {WNS (H)}
+@@file 18: update_metric -format text -table summary_qor_t -metric timing.hold.tns -title {TNS (H)}
+@file 19: }
+@file 20:
+@@file 21: set_db timing_report_fields {instance cell arc edge flags fanout load transition delay incr_delay arrival user_derate net}
+@@file 22: redirect $var(reports)/$var(stage)/${STEP}.floorplan.rpt -tee { check_floorplan }
+Checking routing tracks.....
+Checking other grids.....
+Checking FINFET Grid is on Manufacture Grid.....
+Checking core/die box is on Grid.....
+**WARN: (IMPFP-7235):	DIE's corner: (1512.1400000000 , 1511.6000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+**WARN: (IMPFP-7237):	CORE's corner: (335.9800000000 , 335.8000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+**WARN: (IMPFP-7237):	CORE's corner: (1176.1600000000 , 1175.8000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+Checking snap rule ......
+Checking Row is on grid......
+Checking AreaIO row.....
+Checking row out of die ...
+Checking row across power domain ...
+Checking routing blockage.....
+Checking placement blockage.....
+placeBlkGrid grid_type = 1 
+**WARN: (IMPFP-7410):	PlacementBlockage ({(579.0200000000 , 969.0050000000) (1176.1600000000 , 983.4050000000)}) is NOT on grid InstanceGrid. please correct it.
+**WARN: (IMPFP-7410):	PlacementBlockage ({(808.6750000000 , 335.8000000000) (1174.4400000000 , 337.2000000000)}) is NOT on grid InstanceGrid. please correct it.
+**WARN: (IMPFP-7410):	PlacementBlockage ({(350.6600000000 , 335.8000000000) (690.6600000000 , 338.0000000000)}) is NOT on grid InstanceGrid. please correct it.
+**WARN: (IMPFP-7410):	PlacementBlockage ({(335.9800000000 , 338.0000000000) (350.6600000000 , 658.0000000000)}) is NOT on grid InstanceGrid. please correct it.
+**WARN: (IMPFP-7410):	PlacementBlockage ({(1174.4400000000 , 337.2000000000) (1176.1600000000 , 521.6450000000)}) is NOT on grid InstanceGrid. please correct it.
+Checking components.....
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/PLLCLK_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/PLLCLK_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/ARB_INST/ROM_512x16_0_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/ARB_INST/ROM_512x16_0_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+**WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+Checking IO Pads out of die...
+Checking constraints (guide/region/fence).....
+
+Checking Preroutes.....
+No. of regular pre-routes not on tracks : 0 
+
+*** Summary of all messages that are not suppressed in this session:
+Severity  ID               Count  Summary                                  
+WARNING   IMPFP-7237           2  CORE's corner: %s is NOT on %s,  Please ...
+WARNING   IMPFP-7235           1  DIE's corner: %s is NOT on %s,  Please u...
+WARNING   IMPFP-7410           5  PlacementBlockage (%s) is NOT on grid %s...
+WARNING   IMPFP-10013          8  Halo should be created around block %s a...
+*** Message Summary: 16 warning(s), 0 error(s)
+
+@@file 23: redirect $var(reports)/$var(stage)/${STEP}.shorts.rpt -tee { check_drc -check_short_only }
+#-limit 2147483646                       # int, default=2147483646, user setting
+#-check_same_via_cell true               # bool, default=false, user setting
+ *** Starting Verify DRC (MEM: 2641.3) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+  VERIFY DRC ...... Sub-Area: {0.000 0.000 253.760 253.760} 1 of 36
+  VERIFY DRC ...... Sub-Area : 1 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 0.000 507.520 253.760} 2 of 36
+  VERIFY DRC ...... Sub-Area : 2 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 0.000 761.280 253.760} 3 of 36
+  VERIFY DRC ...... Sub-Area : 3 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 0.000 1015.040 253.760} 4 of 36
+  VERIFY DRC ...... Sub-Area : 4 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 0.000 1268.800 253.760} 5 of 36
+  VERIFY DRC ...... Sub-Area : 5 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 0.000 1512.140 253.760} 6 of 36
+  VERIFY DRC ...... Sub-Area : 6 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 253.760 253.760 507.520} 7 of 36
+  VERIFY DRC ...... Sub-Area : 7 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 253.760 507.520 507.520} 8 of 36
+  VERIFY DRC ...... Sub-Area : 8 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 253.760 761.280 507.520} 9 of 36
+  VERIFY DRC ...... Sub-Area : 9 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 253.760 1015.040 507.520} 10 of 36
+  VERIFY DRC ...... Sub-Area : 10 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 253.760 1268.800 507.520} 11 of 36
+  VERIFY DRC ...... Sub-Area : 11 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 253.760 1512.140 507.520} 12 of 36
+  VERIFY DRC ...... Sub-Area : 12 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 507.520 253.760 761.280} 13 of 36
+  VERIFY DRC ...... Sub-Area : 13 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 507.520 507.520 761.280} 14 of 36
+  VERIFY DRC ...... Sub-Area : 14 complete 2 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 507.520 761.280 761.280} 15 of 36
+  VERIFY DRC ...... Sub-Area : 15 complete 1 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 507.520 1015.040 761.280} 16 of 36
+  VERIFY DRC ...... Sub-Area : 16 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 507.520 1268.800 761.280} 17 of 36
+  VERIFY DRC ...... Sub-Area : 17 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 507.520 1512.140 761.280} 18 of 36
+  VERIFY DRC ...... Sub-Area : 18 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 761.280 253.760 1015.040} 19 of 36
+  VERIFY DRC ...... Sub-Area : 19 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 761.280 507.520 1015.040} 20 of 36
+  VERIFY DRC ...... Sub-Area : 20 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 761.280 761.280 1015.040} 21 of 36
+  VERIFY DRC ...... Sub-Area : 21 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 761.280 1015.040 1015.040} 22 of 36
+  VERIFY DRC ...... Sub-Area : 22 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 761.280 1268.800 1015.040} 23 of 36
+  VERIFY DRC ...... Sub-Area : 23 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 761.280 1512.140 1015.040} 24 of 36
+  VERIFY DRC ...... Sub-Area : 24 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 1015.040 253.760 1268.800} 25 of 36
+  VERIFY DRC ...... Sub-Area : 25 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 1015.040 507.520 1268.800} 26 of 36
+  VERIFY DRC ...... Sub-Area : 26 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 1015.040 761.280 1268.800} 27 of 36
+  VERIFY DRC ...... Sub-Area : 27 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 1015.040 1015.040 1268.800} 28 of 36
+  VERIFY DRC ...... Sub-Area : 28 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 1015.040 1268.800 1268.800} 29 of 36
+  VERIFY DRC ...... Sub-Area : 29 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 1015.040 1512.140 1268.800} 30 of 36
+  VERIFY DRC ...... Sub-Area : 30 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 1268.800 253.760 1511.600} 31 of 36
+  VERIFY DRC ...... Sub-Area : 31 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 1268.800 507.520 1511.600} 32 of 36
+  VERIFY DRC ...... Sub-Area : 32 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 1268.800 761.280 1511.600} 33 of 36
+  VERIFY DRC ...... Sub-Area : 33 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 1268.800 1015.040 1511.600} 34 of 36
+  VERIFY DRC ...... Sub-Area : 34 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 1268.800 1268.800 1511.600} 35 of 36
+  VERIFY DRC ...... Sub-Area : 35 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 1268.800 1512.140 1511.600} 36 of 36
+  VERIFY DRC ...... Sub-Area : 36 complete 0 Viols.
+
+  Verification Complete : 3 Viols.
+
+ Violation Summary By Layer and Type:
+
+	          Short   Totals
+	Metal2        1        1
+	Metal5        2        2
+	Totals        3        3
+
+ *** End Verify DRC (CPU TIME: 0:00:00.1  ELAPSED TIME: 0:00:00.0  MEM: 9.6M) ***
+
+@@file 24: redirect $var(reports)/$var(stage)/${STEP}.place.rpt -tee { check_design -type place }
+Begin: Design checking
+        Messages issued during checks:
+----------------------------------------------------------------------------------------------------------
+| ID                | Severity  | Count       | Description                                              |
+----------------------------------------------------------------------------------------------------------
+| CHKPLC-11         | error     | 3           | Macro cell <%s> should have a fully covered obstruction. |
+----------------------------------------------------------------------------------------------------------
+		(Real time: 0:00:01.0, Memory: 2670.4M)
+
+**INFO: Identified 3 error(s) and 0 warning(s) during 'check_design -type {place}'.
+End: Design checking
+@file 25:
+@@file 26: set_analysis_view -setup default_analysis_view_setup -hold default_analysis_view_hold
+Extraction setup Started for TopCell DTMF_CHIP 
+Initializing multi-corner RC extraction with 1 active RC Corners ...
+Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+Completed (cpu: 0:00:00.0 real: 0:00:00.0)
+Set Shrink Factor to 1.00000
+Summary of Active RC-Corners : 
+ 
+ Analysis View: default_analysis_view_setup
+    RC-Corner Name        : default_rc_corner_worst
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch'
+ 
+ Analysis View: default_analysis_view_hold
+    RC-Corner Name        : default_rc_corner_worst
+    RC-Corner Index       : 0
+    RC-Corner Temperature : 25 Celsius
+    RC-Corner Cap Table   : ''
+    RC-Corner PreRoute Res Factor         : 1
+    RC-Corner PreRoute Cap Factor         : 1
+    RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+    RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+    RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+    RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+    RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+    RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+    RC-Corner Technology file: '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch'
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+Reading timing constraints file '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/dtmf.sdc' ...
+Current (total cpu=0:00:31.2, real=0:00:32.0, peak res=2748.7M, current mem=2748.7M)
+DTMF_CHIP
+#@ Begin verbose source /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/setup.tcl (pre)
+@file 1: # setup.tcl
+@file 2:
+@file 3: global var
+@file 4:
+@file 5: set var(reports) OUTPUTS/reports
+@file 6: set var(logs) OUTPUTS/logs
+@file 7: set var(dbs) dbs
+@file 8:
+@file 9: set var(design_top) DTMF_CHIP
+@file 10:
+@file 11: # Baseline speed
+@file 12: set var(vclk1_period) 5.5
+@file 13: set var(max_fanout) 50
+@file 14: set var(design_flow_effort) standard
+@file 15: set var(false_path_data_io) 0
+@file 16:
+@file 17: # Baseline floorplan
+@file 18: set var(core_width) 840
+@file 19:
+@file 20: set var(pdk_root) pdks/tsmc18_1p6m
+@file 21:
+@file 22: set var(lef_files) [list \
+  [file join $var(pdk_root) pnr_tech_files tech.lef] \
+  [file join $var(pdk_root) abstracts stdcells.lef] \
+  [file join $var(pdk_root) abstracts pads.lef] \
+  [file join $var(pdk_root) abstracts macros.lef] \
+]
+@file 28:
+@file 29: set var(netlist)   INPUTS/netlist/dtmf_chip.v
+@file 30: set var(mmmc_file) INPUTS/constraints/dtmf.mmmc
+@file 31:
+@file 32: set var(power_net) VDD
+@file 33: set var(gnd_net)   VSS
+@file 34:
+@file 35: # --- baseline floorplan (Âµm) ---
+@file 36: set var(io_file)      INPUTS/fp/dtmf.io
+@file 37:
+@file 38: set var(fp_site)      tsm3site
+@file 39: set var(io_fillers) {PFEED50 PFEED35 PFEED20 PFEED10 PFEED5 PFEED2 PFEED1 PFEED01}
+@file 40: set var(io_filler_prefix) IOFILL
+@file 41:
+@file 42: set var(scan_def) INPUTS/def/scan_input.def
+@file 43:
+@file 44: # Signal routing layers.
+@file 45: set var(route_bottom_layer) 1
+@file 46: set var(route_top_layer)    6
+@file 47:
+@file 48: # --- CTS ---
+@file 49: set var(cts_buf) {
+  CLKBUFX1 CLKBUFX12 CLKBUFX16 CLKBUFX2 CLKBUFX20
+  CLKBUFX3 CLKBUFX4 CLKBUFX8 CLKBUFXL
+}
+@file 53: set var(cts_inv) {
+  CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20
+  CLKINVX3 CLKINVX4 CLKINVX8 CLKINVXL
+}
+@file 57: set var(cts_logic) {
+  AND2X1 AND2X2 AND2X4 AND2XL
+  MX2X1 MX2X2 MX2X4 MX2XL
+  MXI2X1 MXI2X2 MXI2X4 MXI2XL
+}
+@file 62: set var(cts_max_transition_trunk) 150ps
+@file 63: set var(cts_max_transition_leaf) 100ps
+@file 64: set var(cts_spec) "OUTPUTS/reports/cts/ccopt.spec"
+@file 65: set var(cts_useful_skew) "true"
+@file 66: set var(cts_useful_skew_post_route) "true"
+@file 67: set var(cts_target_skew) 0
+@file 68:
+@file 69: set var(dont_use_cells) "*XL"
+@file 70: set var(input_activity) 0.2
+@file 71: set var(sequential_activity) 0.1
+@file 72:
+@file 73: # Make and the runner also read these settings with plain Tcl.
+@file 74: if {[llength [info commands set_default_switching_activity]]} {
+@@file 75: set_default_switching_activity -input_activity $var(input_activity) -sequential_activity $var(sequential_activity)
+'set_default_switching_activity' finished successfully.
+@file 76: }
+@file 77:
+@file 78: set var(filler_cells) [list FILL1 FILL2 FILL4 FILL8 FILL16 FILL32 FILL64]
+@file 79:
+#@ End verbose source /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/setup.tcl
+INFO (CTE): Constraints read successfully.
+------------------------------------------------------------------------------------
+CONSTRAINT READING SUMMARY                                                          
+------------------------------------------------------------------------------------
+Constraint                                        | Success        | Fail           
+------------------------------------------------------------------------------------
+set_clock_uncertainty                             | 1              | 0              
+current_design                                    | 4              | 0              
+get_pins                                          | 8              | 0              
+set_max_fanout                                    | 1              | 0              
+set_output_delay                                  | 50             | 0              
+create_clock                                      | 2              | 0              
+get_ports                                         | 109            | 0              
+all_clocks                                        | 2              | 0              
+set_input_delay                                   | 56             | 0              
+set_false_path                                    | 1              | 0              
+set_case_analysis                                 | 2              | 0              
+set_max_transition                                | 2              | 0              
+set_max_capacitance                               | 2              | 0              
+set_multicycle_path                               | 6              | 0              
+all_outputs                                       | 1              | 0              
+all_inputs                                        | 1              | 0              
+get_clocks                                        | 106            | 0              
+------------------------------------------------------------------------------------
+Ending "Constraint file reading stats" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2772.0M, current mem=2772.0M)
+Current (total cpu=0:00:31.4, real=0:00:32.0, peak res=2772.0M, current mem=2772.0M)
+Total number of combinational cells: 266
+Total number of sequential cells: 178
+Total number of tristate cells: 18
+Total number of level shifter cells: 0
+Total number of power gating cells: 0
+Total number of isolation cells: 0
+Total number of power switch cells: 0
+Total number of pulse generator cells: 0
+Total number of always on buffers: 0
+Total number of retention cells: 0
+Total number of physical cells: 0
+List of usable buffers: CLKBUFXL CLKBUFX3 CLKBUFX2 CLKBUFX1 BUFXL BUFX3 BUFX2 BUFX1 CLKBUFX4 BUFX4 CLKBUFX8 BUFX8 BUFX12 BUFX16 CLKBUFX12 BUFX20 CLKBUFX16 CLKBUFX20
+Total number of usable buffers: 18
+List of unusable buffers:
+Total number of unusable buffers: 0
+List of usable inverters: INVXL INVX1 INVX2 CLKINVXL CLKINVX3 CLKINVX2 CLKINVX1 INVX4 INVX3 CLKINVX4 INVX8 CLKINVX8 INVX12 INVX16 INVX20 CLKINVX12 CLKINVX16 CLKINVX20
+Total number of usable inverters: 18
+List of unusable inverters: RFRDX2 RFRDX1 RFRDX4
+Total number of unusable inverters: 3
+List of identified usable delay cells: DLY2X1 DLY1X1 DLY4X1 DLY3X1
+Total number of identified usable delay cells: 4
+List of identified unusable delay cells:
+Total number of identified unusable delay cells: 0
+@@file 27: set_db timing_analysis_type ocv
+@@file 28: set_db timing_analysis_cppr both
+@@file 29: set_db design_bottom_routing_layer $var(route_bottom_layer)
+@@file 30: set_db design_top_routing_layer $var(route_top_layer)
+@file 31:
+@file 32: # -------------------
+@file 33: set STEP "READSCAN"
+@@file 34: read_def $var(scan_def)
+Reading DEF file 'INPUTS/def/scan_input.def', current time is Mon Dec  7 12:03:58 2026 ...
+--- DIVIDERCHAR '/'
+--- UnitsPerDBU = 1.0000
+DEF file 'INPUTS/def/scan_input.def' is parsed, current time is Mon Dec  7 12:03:58 2026.
+@@file 35: trace_scan
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+@@file 36: redirect [set rpt $var(reports)/$var(stage)/${STEP}.chains.rpt] -tee "report_scan_chain -out_file $rpt"
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+save out the reporting file "OUTPUTS/reports/place/READSCAN.chains.rpt"
+@@file 37: redirect $var(reports)/$var(stage)/${STEP}.cells.rpt -tee { report_scan_cells }
+ScanFF SDFFX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFNX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFRHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFRHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFRHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFTRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFTRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFTRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFTRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+@@file 38: redirect $var(reports)/$var(stage)/${STEP}.verify.rpt -tee { verify_scan }
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+
+Start verifying scan chain ...
+*** verify_scan Summary ***
+@file 39:
+@@file 40: set_db place_global_timing_effort high
+@@file 41: set_db place_global_cong_effort low
+@@file 42: set_db place_global_uniform_density true
+@@file 43: set_db place_global_max_density 0.70
+@@file 44: set_dont_use $var(dont_use_cells) true
+@file 45:
+@file 46: # -------------------------------------
+@file 47: set STEP "PLACEOPT"
+@@file 48: set_db place_global_reorder_scan true
+@@file 49: place_opt_design
+#% Begin place_opt_design (date=12/07 12:03:58, mem=2775.0M)
+**INFO: User settings:
+setDelayCalMode -enable_hier_save_restore_flow              false
+setDelayCalMode -engine                                     aae
+design_bottom_routing_layer                                 1
+design_flow_effort                                          standard
+design_top_routing_layer                                    6
+extract_rc_engine                                           pre_route
+extract_rc_shrink_factor                                    1.0
+place_global_cong_effort                                    low
+place_global_max_density                                    0.7
+place_global_reorder_scan                                   true
+place_global_timing_effort                                  high
+place_global_uniform_density                                true
+setPlaceMode -macroPlaceMode                                0
+setActiveLogicViewMode -keepHighFanoutCriticalInsts         false
+getDelayCalMode -enable_hier_save_restore_flow              false
+getDelayCalMode -engine                                     aae
+getImportMode -config                                       true
+getPlaceMode -macroPlaceMode                                0
+get_power_analysis_mode -honor_net_activity_for_tcf         false
+get_power_analysis_mode -honor_sublevel_activity            true
+Info: Logic Synthesis step was not run from RTL in this session / on this DB.
+Info: Synthesize design with physical option was not run earlier in this session / on this DB.
+Info: place_opt_design is not being run for the first time in this session
+Info: place_opt_design has been started with standard effort
+Checking for testpoints in the design....
+Info: There is no testpoint present in the design. Skipping physical test point optimization.
+
+*** place_opt_design #1 [begin] () : totSession cpu/real = 0:00:31.8/0:00:32.1 (1.0), mem = 2778.4M
+*** Starting GigaPlace ***
+-earlyGlobalBlockTracks {}                # string, default="", private
+-earlyGlobalCapacityScreen {}             # string, default="", private
+There is no track adjustment
+Starting place_opt_design V2 flow
+#optDebug: fT-E <X 2 3 1 0>
+*** GlobalPlace #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:00:31.9/0:00:32.1 (1.0), mem = 2784.0M
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+*** Starting delete buffer tree (mem=2787.9M) ***
+
+Buffer/Inverters difference: -370
+*** Finished delete buffer tree (cpu=0:00:00.4 real=0:00:01.0 mem=2767.5M) ***
+Effort level <high> specified for tdgp_reg2reg_default path_group
+INFO: #ExclusiveGroups=0
+INFO: There are no Exclusive Groups.
+No user-set net weight.
+Net fanout histogram:
+2		: 3333 (56.5%) nets
+3		: 1088 (18.4%) nets
+4     -	14	: 1341 (22.7%) nets
+15    -	39	: 136 (2.3%) nets
+40    -	79	: 2 (0.0%) nets
+80    -	159	: 1 (0.0%) nets
+160   -	319	: 1 (0.0%) nets
+320   -	639	: 2 (0.0%) nets
+640   -	1279	: 0 (0.0%) nets
+1280  -	2559	: 0 (0.0%) nets
+2560  -	5119	: 0 (0.0%) nets
+5120+		: 0 (0.0%) nets
+**WARN: (IMPSP-196):	User sets both -place_global_uniform_density and -place_global_initial_padding_level options. Overriding -place_global_initial_padding_level to 5.
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+#std cell=5536 (0 fixed + 5536 movable) #buf cell=0 #inv cell=301 #block=4 (0 floating + 4 preplaced)
+#ioInst=497 #net=5891 #term=21734 #term/net=3.69, #fixedIo=497, #floatIo=0, #fixedPin=57, #floatPin=0
+stdCell: 5536 single + 0 double + 0 multi
+Total standard cell length = 25.8126 (mm), area = 0.1301 (mm^2)
+Average module density = 0.448.
+Density for the design = 0.448.
+       = stdcell_area 39110 sites (130096 um^2) / alloc_area 87231 sites (290165 um^2).
+Pin Density = 0.1028.
+            = total # of pins 21734 / total area 211318.
+[spp] 0
+Clock gating cells determined by native netlist tracing.
+=== lastAutoLevel = 9 
+Iteration  1: Total net bbox = 1.300e+05 (7.06e+04 5.94e+04)
+              Est.  stn bbox = 1.531e+05 (8.27e+04 7.04e+04)
+              cpu = 0:00:00.1 real = 0:00:00.0 mem = 2789.9M
+Iteration  2: Total net bbox = 1.300e+05 (7.06e+04 5.94e+04)
+              Est.  stn bbox = 1.531e+05 (8.27e+04 7.04e+04)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2789.9M
+*** Finished SKP initialization (cpu=0:00:02.2, real=0:00:02.0)***
+SKP will use view:
+  default_analysis_view_setup
+Iteration  3: Total net bbox = 1.380e+05 (6.67e+04 7.13e+04)
+              Est.  stn bbox = 1.764e+05 (8.60e+04 9.04e+04)
+              cpu = 0:00:04.8 real = 0:00:05.0 mem = 2877.2M
+Iteration  4: Total net bbox = 2.006e+05 (8.89e+04 1.12e+05)
+              Est.  stn bbox = 2.601e+05 (1.16e+05 1.44e+05)
+              cpu = 0:00:05.4 real = 0:00:06.0 mem = 2892.4M
+Iteration  5: Total net bbox = 2.006e+05 (8.89e+04 1.12e+05)
+              Est.  stn bbox = 2.601e+05 (1.16e+05 1.44e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2892.4M
+**WARN: (IMPMP-1301):	Design might have unrealistic timing constraints. Setting low effort pathgroups and IO as timing unconstrained for placement...
+Iteration  6: Total net bbox = 2.451e+05 (1.19e+05 1.26e+05)
+              Est.  stn bbox = 3.156e+05 (1.54e+05 1.62e+05)
+              cpu = 0:00:08.2 real = 0:00:08.0 mem = 2880.4M
+
+Iteration  7: Total net bbox = 2.508e+05 (1.23e+05 1.27e+05)
+              Est.  stn bbox = 3.214e+05 (1.58e+05 1.63e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2880.4M
+Iteration  8: Total net bbox = 2.508e+05 (1.23e+05 1.27e+05)
+              Est.  stn bbox = 3.214e+05 (1.58e+05 1.63e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2880.4M
+Iteration  9: Total net bbox = 2.606e+05 (1.28e+05 1.32e+05)
+              Est.  stn bbox = 3.329e+05 (1.64e+05 1.68e+05)
+              cpu = 0:00:03.8 real = 0:00:04.0 mem = 2878.8M
+Iteration 10: Total net bbox = 2.606e+05 (1.28e+05 1.32e+05)
+              Est.  stn bbox = 3.329e+05 (1.64e+05 1.68e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2878.8M
+Iteration 11: Total net bbox = 2.696e+05 (1.32e+05 1.38e+05)
+              Est.  stn bbox = 3.435e+05 (1.68e+05 1.76e+05)
+              cpu = 0:00:03.6 real = 0:00:04.0 mem = 2878.8M
+Iteration 12: Total net bbox = 2.696e+05 (1.32e+05 1.38e+05)
+              Est.  stn bbox = 3.435e+05 (1.68e+05 1.76e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2878.8M
+Iteration 13: Total net bbox = 2.673e+05 (1.32e+05 1.36e+05)
+              Est.  stn bbox = 3.361e+05 (1.66e+05 1.70e+05)
+              cpu = 0:00:28.2 real = 0:00:29.0 mem = 2884.4M
+Iteration 14: Total net bbox = 2.673e+05 (1.32e+05 1.36e+05)
+              Est.  stn bbox = 3.361e+05 (1.66e+05 1.70e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2884.4M
+Iteration 15: Total net bbox = 2.673e+05 (1.32e+05 1.36e+05)
+              Est.  stn bbox = 3.361e+05 (1.66e+05 1.70e+05)
+              cpu = 0:00:00.0 real = 0:00:00.0 mem = 2884.4M
+Finished Global Placement (cpu=0:00:54.4, real=0:00:57.0, mem=2884.4M)
+0 delay mode for cte disabled.
+Info: 0 clock gating cells identified, 0 (on average) moved 0/4
+**INFO user setting to run inv-resyn!
+INV-Resyn: there are 301 deletable inverters
+[Inverter Restructure]: Starting analysis of design 'DTMF_CHIP' of instances=6037 and nets=6255.
+[Inverter Restructure]: Found 5597 root-nets and 301 deletable inverters for buffering analysis.
+[Inverter Restructure]: minFanout is 5
+inv-resyn real minFanout is 5
+[Inverter Restructure]: Exp #added inverter: 66
+ratio is 0.10963 
+NBF resyn would process 33 inverters
+INV-Resyn: the clusterSize is: 50, and the hpwlLimit is: 252000 (25, 10080)
+*** Starting nbf clustering (mem=2838.1M) ***
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+
+Buffer/Inverters difference: 43
+Number of created clusters: 109
+*** Finished nbf clustering (cpu=0:00:01.3 real=0:00:01.0 mem=2905.8M) ***
+Begin: Reorder Scan Chains
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Found 0 hierarchical instance(s) in the file.
+*** Scan Skip Mode Summary:
+Start flexRegrouping ...
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+Finished flexRegrouping
+*** Summary: Scan Reorder within scan chain
+Initial total scan wire length:    30707.761 (floating:    30018.643)
+Final   total scan wire length:    12769.579 (floating:    12080.461)
+Improvement:    17938.182   percent 58.42 (floating improvement:    17938.182   percent 59.76)
+Initial scan reorder max long connection:      642.289
+Final   scan reorder max long connection:      513.224
+Improvement:      129.065   percent 20.09
+Total net length = 2.872e+05 (1.416e+05 1.456e+05) (ext = 0.000e+00)
+*** End of reorder_scan (cpu=0:00:00.1, real=0:00:00.0, mem=2907.7M) ***
+End: Reorder Scan Chains
+*** Starting place_detail (0:01:29 mem=2904.8M) ***
+Total net bbox length = 2.743e+05 (1.353e+05 1.389e+05) (ext = 2.678e+04)
+Move report: Detail placement moved 5579 insts, mean move: 1.67 um, max move: 44.69 um 
+	Max move on inst (DTMF_INST/TDSP_CORE_INST/TDSP_CORE_GLUE_INST/i_5378980): (589.49, 749.08) --> (603.94, 779.32)
+	Runtime: CPU: 0:00:00.9 REAL: 0:00:01.0 MEM: 2926.3MB
+Summary Report:
+Instances moved: 5579 (out of 5579 movable)
+Instances flipped: 0
+Mean displacement: 1.67 um
+Max displacement: 44.69 um (Instance: DTMF_INST/TDSP_CORE_INST/TDSP_CORE_GLUE_INST/i_5378980) (589.49, 749.082) -> (603.94, 779.32)
+	Length: 5 sites, height: 1 rows, site name: tsm3site, cell type: OAI2BB1X1
+Physical-only instances moved: 0 (out of 0 movable physical-only)
+Total net bbox length = 2.672e+05 (1.278e+05 1.393e+05) (ext = 2.692e+04)
+Runtime: CPU: 0:00:01.0 REAL: 0:00:01.0 MEM: 2926.4MB
+*** Finished place_detail (0:01:30 mem=2926.4M) ***
+*** Finished Initial Placement (cpu=0:00:57.0, real=0:00:59.0, mem=2910.6M) ***
+UM:   flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   final
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   global_place
+Effort level <high> specified for tdgp_reg2reg_default path_group
+
+*** Start incrementalPlace ***
+No Views given, use default active views for adaptive view pruning
+Active views:
+  default_analysis_view_setup
+**WARN: (IMPPTN-1250):	Pin placement has been enabled on metal layer 1.
+Type 'man IMPPTN-1250' for more detail.
+[NR-eGR] Early global route reroute all routable nets
+[NR-eGR] Track table information for default rule: 
+[NR-eGR] Metal1 has single uniform track structure
+[NR-eGR] Metal2 has single uniform track structure
+[NR-eGR] Metal3 has single uniform track structure
+[NR-eGR] Metal4 has single uniform track structure
+[NR-eGR] Metal5 has single uniform track structure
+[NR-eGR] Metal6 has single uniform track structure
+[NR-eGR] Read 11466 PG shapes
+[NR-eGR] Read 0 clock shapes
+[NR-eGR] Read 0 other shapes
+[NR-eGR] #Routing Blockages  : 0
+[NR-eGR] #Bump Blockages     : 0
+[NR-eGR] #Instance Blockages : 207122
+[NR-eGR] #PG Blockages       : 11466
+[NR-eGR] #Halo Blockages     : 0
+[NR-eGR] #Boundary Blockages : 0
+[NR-eGR] #Clock Blockages    : 0
+[NR-eGR] #Other Blockages    : 0
+[NR-eGR] #prerouted nets         : 0
+[NR-eGR] #prerouted special nets : 0
+[NR-eGR] #prerouted wires        : 0
+[NR-eGR] Read 5947 nets ( ignored 0 )
+[NR-eGR] Handle net priority by net group ordering
+[NR-eGR] There are 6 clock nets ( 0 with NDR ).
+[NR-eGR] == Routing rule table ==
+[NR-eGR]  ID  Name       #Nets 
+[NR-eGR] ----------------------
+[NR-eGR]   0  (Default)   5890 
+[NR-eGR] Layer group 1: route 5890 net(s) in layer range [1, 6]
+[NR-eGR] Early Global Route overflow of layer group 1: 0.00% H + 0.01% V. EstWL: 3.074047e+05um
+[NR-eGR] Congestion Analysis By layer: (blocked Gcells are excluded) 
+[NR-eGR]                        OverCon            
+[NR-eGR]                         #Gcell     %Gcell
+[NR-eGR]        Layer             (1-2)    OverCon
+[NR-eGR] ----------------------------------------------
+[NR-eGR]  Metal1 ( 1)        43( 0.18%)   ( 0.18%) 
+[NR-eGR]  Metal2 ( 2)        13( 0.04%)   ( 0.04%) 
+[NR-eGR]  Metal3 ( 3)         2( 0.01%)   ( 0.01%) 
+[NR-eGR]  Metal4 ( 4)        11( 0.04%)   ( 0.04%) 
+[NR-eGR]  Metal5 ( 5)        17( 0.05%)   ( 0.05%) 
+[NR-eGR]  Metal6 ( 6)         4( 0.01%)   ( 0.01%) 
+[NR-eGR] ----------------------------------------------
+[NR-eGR]        Total        90( 0.05%)   ( 0.05%) 
+[NR-eGR] 
+[NR-eGR] Overflow after Early Global Route 0.00% H + 0.00% V
+[NR-eGR] Finished Early Global Route kernel ( CPU: 0.36 sec, Real: 0.36 sec, Curr Mem: 2.62 MB )
+Early Global Route congestion estimation runtime: 0.37 seconds, mem = 2934.4M
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+Skipped repairing congestion.
+[NR-eGR] Connected 0 must-join pins/ports (post-process)
+[NR-eGR] Total eGR-routed clock nets wire length: 7601um, number of vias: 1183
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR]                 Length (um)   Vias 
+[NR-eGR] -----------------------------------
+[NR-eGR]  Metal1  (1H)         22364  23074 
+[NR-eGR]  Metal2  (2V)        105482  15873 
+[NR-eGR]  Metal3  (3H)        114239   2133 
+[NR-eGR]  Metal4  (4V)         39846    458 
+[NR-eGR]  Metal5  (5H)         16641    281 
+[NR-eGR]  Metal6  (6V)         19858      0 
+[NR-eGR] -----------------------------------
+[NR-eGR]          Total       318430  41819 
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total half perimeter of net bounding box: 267220um
+[NR-eGR] Total length: 318430um, number of vias: 41819
+[NR-eGR] --------------------------------------------------------------------------
+Early Global Route wiring runtime: 0.13 seconds, mem = 2937.3M
+Tdgp not enabled or already been cleared! skip clearing
+
+*** Finished incrementalPlace (cpu=0:00:00.5, real=0:00:01.0)***
+***** Total cpu  0:0:58
+***** Total real time  0:1:1
+Tdgp not enabled or already been cleared! skip clearing
+**place_design ... cpu = 0: 0:58, real = 0: 1: 1, mem = 2921.3M **
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   final
+UM: Running design category ...
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:           59.1             62                                      place_design
+*** GlobalPlace #1 [finish] (place_opt_design #1) : cpu/real = 0:00:59.1/0:01:01.3 (1.0), totSession cpu/real = 0:01:31.0/0:01:33.4 (1.0), mem = 2923.4M
+Enable CTE adjustment.
+Enable Layer aware incrSKP.
+**opt_design ... cpu = 0:00:00, real = 0:00:00, mem = 2923.8M, totSessionCpu=0:01:31 **
+GigaOpt running with 1 threads.
+*** InitOpt #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:31.1/0:01:33.4 (1.0), mem = 2923.8M
+**INFO: set_db design_flow_effort standard -> setting 'set_db opt_all_end_points true' for the duration of this command.
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+AAE DB initialization (MEM=2931.535156 CPU=0:00:00.0 REAL=0:00:00.0) 
+default_libset_max default_libset_min
+Info: Using SynthesisEngine executable '/data/cadence/installs/DDI251/INNOVUS251/bin/innovus_'.
+      SynthesisEngine workers will not check out additional licenses.
+**opt_design ... cpu = 0:00:01, real = 0:00:29, mem = 2926.1M, totSessionCpu=0:01:32 **
+#optDebug: { P: 90 W: 2195 FE: standard PE: none LDR: 1}
+*** opt_design -pre_cts ***
+DRC Margin: user margin 0.0; extra margin 0.2
+Setup Target Slack: user slack 0; extra slack 0.0
+Hold Target Slack: user slack 0
+**WARN: (IMPOPT-3195):	Analysis mode has changed.
+Type 'man IMPOPT-3195' for more detail.
+Multi-VT timing optimization disabled based on library information.
+**INFO: Using Advanced Metric Collection system.
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+**WARN: (IMPPTN-1250):	Pin placement has been enabled on metal layer 1.
+Type 'man IMPPTN-1250' for more detail.
+[NR-eGR] Started Early Global Route ( Curr Mem: 2.61 MB )
+[NR-eGR] Started Early Global Route kernel ( Curr Mem: 2.61 MB )
+[NR-eGR] Early global route reroute all routable nets
+[NR-eGR] Track table information for default rule: 
+[NR-eGR] Metal1 has single uniform track structure
+[NR-eGR] Metal2 has single uniform track structure
+[NR-eGR] Metal3 has single uniform track structure
+[NR-eGR] Metal4 has single uniform track structure
+[NR-eGR] Metal5 has single uniform track structure
+[NR-eGR] Metal6 has single uniform track structure
+[NR-eGR] Read 11466 PG shapes
+[NR-eGR] Read 0 clock shapes
+[NR-eGR] Read 0 other shapes
+[NR-eGR] #Routing Blockages  : 0
+[NR-eGR] #Bump Blockages     : 0
+[NR-eGR] #Instance Blockages : 207122
+[NR-eGR] #PG Blockages       : 11466
+[NR-eGR] #Halo Blockages     : 0
+[NR-eGR] #Boundary Blockages : 0
+[NR-eGR] #Clock Blockages    : 0
+[NR-eGR] #Other Blockages    : 0
+[NR-eGR] #prerouted nets         : 0
+[NR-eGR] #prerouted special nets : 0
+[NR-eGR] #prerouted wires        : 0
+[NR-eGR] Read 5947 nets ( ignored 0 )
+[NR-eGR] Handle net priority by net group ordering
+[NR-eGR] There are 6 clock nets ( 0 with NDR ).
+[NR-eGR] == Routing rule table ==
+[NR-eGR]  ID  Name       #Nets 
+[NR-eGR] ----------------------
+[NR-eGR]   0  (Default)   5890 
+[NR-eGR] Layer group 1: route 5890 net(s) in layer range [1, 6]
+[NR-eGR] Early Global Route overflow of layer group 1: 0.01% H + 0.01% V. EstWL: 3.095064e+05um
+[NR-eGR] Congestion Analysis By layer: (blocked Gcells are excluded) 
+[NR-eGR]                        OverCon           OverCon            
+[NR-eGR]                         #Gcell            #Gcell     %Gcell
+[NR-eGR]        Layer             (1-2)               (3)    OverCon
+[NR-eGR] ---------------------------------------------------------------
+[NR-eGR]  Metal1 ( 1)        46( 0.20%)         0( 0.00%)   ( 0.20%) 
+[NR-eGR]  Metal2 ( 2)         7( 0.02%)         1( 0.00%)   ( 0.03%) 
+[NR-eGR]  Metal3 ( 3)         1( 0.00%)         0( 0.00%)   ( 0.00%) 
+[NR-eGR]  Metal4 ( 4)        10( 0.03%)         0( 0.00%)   ( 0.03%) 
+[NR-eGR]  Metal5 ( 5)        17( 0.05%)         0( 0.00%)   ( 0.05%) 
+[NR-eGR]  Metal6 ( 6)         4( 0.01%)         0( 0.00%)   ( 0.01%) 
+[NR-eGR] ---------------------------------------------------------------
+[NR-eGR]        Total        85( 0.05%)         1( 0.00%)   ( 0.05%) 
+[NR-eGR] 
+[NR-eGR] Overflow after Early Global Route 0.00% H + 0.00% V
+[NR-eGR] Connected 0 must-join pins/ports (post-process)
+[NR-eGR] Total eGR-routed clock nets wire length: 8147um, number of vias: 1203
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR]                 Length (um)   Vias 
+[NR-eGR] -----------------------------------
+[NR-eGR]  Metal1  (1H)         22315  22988 
+[NR-eGR]  Metal2  (2V)        104967  15980 
+[NR-eGR]  Metal3  (3H)        116217   2243 
+[NR-eGR]  Metal4  (4V)         40692    468 
+[NR-eGR]  Metal5  (5H)         16655    279 
+[NR-eGR]  Metal6  (6V)         19943      0 
+[NR-eGR] -----------------------------------
+[NR-eGR]          Total       320789  41958 
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total half perimeter of net bounding box: 267188um
+[NR-eGR] Total length: 320789um, number of vias: 41958
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Finished Early Global Route kernel ( CPU: 0.52 sec, Real: 0.52 sec, Curr Mem: 2.64 MB )
+[NR-eGR] Finished Early Global Route ( CPU: 0.52 sec, Real: 0.53 sec, Curr Mem: 2.62 MB )
+Extraction called for design 'DTMF_CHIP' of instances=6080 and nets=6308 using extraction engine 'pre_route' .
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command set_design_mode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+Type 'man IMPEXT-3530' for more detail.
+pre_route RC Extraction called for design DTMF_CHIP.
+RC Extraction called in multi-corner(1) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.1  Real Time: 0:00:00.0  MEM: 2934.719M)
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: DTMF_CHIP
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=2968.58)
+AAE_INFO: Cdb files are: 
+ 	/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb
+	/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb
+ 
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin QN of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin QN of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin QN of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin QN of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin R of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin R of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin R of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin R of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin S of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin S of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin S of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin S of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3311):	Pin Q of Cell RSLATXL for timing library tsmc18 has different voltage for the vivo between CDB(1.62) and timing library(1.98). This vivo will be ignored.
+Type 'man IMPESI-3311' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATXL, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATXL, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATX4, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATX4, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATX2, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATX2, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATX1, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATX1, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNXL, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNXL, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNX4, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNX4, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNX2, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNX2, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNX1, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+**WARN: (IMPESI-3189):	Proper analysis will not take place since the cell, RSLATNX1, is present in multiple noise library files( cdb ): /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/slow.cdb, /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/floorplan.db/libs/mmmc/fast.cdb and these files are bound to the same timing model file (.lib): tsmc18. Make sure there is a one-to-one mapping between the noise and timing libraries. Check the ENCESI-3192 message for the names of the cdb files that are missing the timing library.
+Type 'man IMPESI-3189' for more detail.
+Total number of fetched objects 6192
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=3207.36 CPU=0:00:01.0 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=3174.33 CPU=0:00:02.3 REAL=0:00:02.0)
+*** Done Building Timing Graph (cpu=0:00:03.4 real=0:00:04.0 totSessionCpu=0:01:38 mem=3191.4M)
+
+OptSummary:
+
+------------------------------------------------------------------
+             Initial Summary
+------------------------------------------------------------------
+
+Setup views included:
+ default_analysis_view_setup 
+
++--------------------+---------+
+|     Setup mode     |   all   |
++--------------------+---------+
+|           WNS (ns):| -6.834  |
+|           TNS (ns):| -1506.6 |
+|    Violating Paths:|   439   |
+|          All Paths:|   766   |
++--------------------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |     35 (35)      |   -2.975   |     67 (67)      |
+|   max_tran     |   1284 (9537)    |   -5.616   |   1313 (9653)    |
+|   max_fanout   |      3 (3)       |    -520    |      5 (5)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 43.299%
+------------------------------------------------------------------
+**opt_design ... cpu = 0:00:07, real = 0:00:36, mem = 3094.3M, totSessionCpu=0:01:38 **
+*** InitOpt #1 [finish] (place_opt_design #1) : cpu/real = 0:00:07.2/0:00:36.3 (0.2), totSession cpu/real = 0:01:38.3/0:02:09.7 (0.8), mem = 3094.4M
+** INFO : this run is activating medium effort placeOptDesign flow
+*** ExcludedClockNetOpt #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:38.4/0:02:09.8 (0.8), mem = 3099.2M
+*** Starting optimizing excluded clock nets MEM= 3099.2M) ***
+*info: No excluded clock nets to be optimized.
+*** Finished optimizing excluded clock nets (CPU Time= 0:00:00.0  MEM= 3099.4M) ***
+*** ExcludedClockNetOpt #1 [finish] (place_opt_design #1) : cpu/real = 0:00:00.0/0:00:00.0 (0.0), totSession cpu/real = 0:01:38.4/0:02:09.8 (0.8), mem = 3099.4M
+The useful skew maximum allowed delay is: 0.3
+*** SimplifyNetlist #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:38.8/0:02:10.3 (0.8), mem = 3103.0M
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+
+Footprint cell information for calculating maxBufDist
+*info: There are 16 candidate Buffer cells
+*info: There are 14 candidate Inverter cells
+
+
+Netlist preparation processing... 
+Removed 0 instance
+*info: Marking 0 isolation instances dont touch
+*info: Marking 0 level shifter instances dont touch
+*** SimplifyNetlist #1 [finish] (place_opt_design #1) : cpu/real = 0:00:01.2/0:00:01.1 (1.0), totSession cpu/real = 0:01:40.0/0:02:11.4 (0.8), mem = 3107.7M
+Running new flow changes for HFN
+Begin: GigaOpt high fanout net optimization
+GigaOpt HFN: use maxLocalDensity 1.2
+GigaOpt Checkpoint: Internal optDRV -useLevelizedBufferTreeOnly -auxMaxFanoutCountLimit 500 -largeScaleFixing -maxIter 1 -maxLocalDensity 1.2 -numThreads 1 -preCTS -preRouteDontEndWithRefinePlaceIncrSteinerRouteDC
+*** DrvOpt #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:40.1/0:02:11.6 (0.8), mem = 3106.9M
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
++---------+---------+--------+---------+------------+--------+
+| Density | Commits |  WNS   |   TNS   |    Real    |  Mem   |
++---------+---------+--------+---------+------------+--------+
+|   43.30%|        -|  -6.834|-1506.646|   0:00:00.0| 3109.5M|
+|   43.55%|       28|  -6.834|-1506.646|   0:00:00.0| 3144.8M|
++---------+---------+--------+---------+------------+--------+
+
+*** Finish pre-CTS High Fanout Net Fixing (cpu=0:00:00.1 real=0:00:00.0 mem=3144.8M) ***
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+*** DrvOpt #1 [finish] (place_opt_design #1) : cpu/real = 0:00:00.6/0:00:00.6 (1.0), totSession cpu/real = 0:01:40.8/0:02:12.2 (0.8), mem = 3134.1M
+GigaOpt HFN: restore maxLocalDensity to 0.98
+End: GigaOpt high fanout net optimization
+Begin: GigaOpt DRV Optimization
+[GPS-DRV] number of DCLS groups: 0; maxIter: 2
+GigaOpt Checkpoint: Internal optDRV -max_tran -max_cap -maxLocalDensity 1.2 -numThreads 1 -largeScaleFixing -maxIter 2 -preCTS -preRouteDontEndWithRefinePlaceIncrSteinerRouteDC
+*** DrvOpt #2 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:41.0/0:02:12.5 (0.8), mem = 3133.2M
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        max-tran       |        max-cap        |  max-fanout |  max-length |       setup       |        |        |        |       |          |         |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| nets | terms|  wViol  | nets | terms|  wViol  | nets | terms| nets | terms|   WNS   |   TNS   |  #Buf  |  #Inv  | #Resize|Density|   Real   |   Mem   |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|  1860| 11182|    -5.72|    81|    81|    -3.33|     2|     2|     0|     0|    -6.83| -1506.65|       0|       0|       0| 43.55%|          |         |
+|    45|   129|    -0.96|    31|    31|    -3.33|     0|     0|     0|     0|    -1.39|  -156.06|     990|     266|     433| 50.16%| 0:00:08.0|  3183.0M|
+|    30|    69|    -0.96|    28|    28|    -3.33|     0|     0|     0|     0|    -1.39|  -163.80|      10|       0|      11| 50.21%| 0:00:01.0|  3183.3M|
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+
+
+=======================================================================
+                Reasons for remaining drv violations
+=======================================================================
+*info: Total 57 net(s) have violations which can't be fixed by DRV optimization.
+
+MultiBuffering failure reasons
+------------------------------------------------
+*info:    57 net(s): Could not be fixed as the net is considered as IPO ignored by the process.
+
+*info: Total 1 net(s) were new nets created by previous iteration of DRV buffering. Further DRV fixing might remove some violations.
+
+
+*** Finish DRV Fixing (cpu=0:00:08.8 real=0:00:09.0 mem=3183.3M) ***
+
+*** DrvOpt #2 [finish] (place_opt_design #1) : cpu/real = 0:00:09.9/0:00:09.9 (1.0), totSession cpu/real = 0:01:50.9/0:02:22.4 (0.8), mem = 3161.2M
+End: GigaOpt DRV Optimization
+GigaOpt DRV: restore maxLocalDensity to 0.98
+**opt_design ... cpu = 0:00:20, real = 0:00:49, mem = 3159.8M, totSessionCpu=0:01:51 **
+
+Active setup views:
+ default_analysis_view_setup
+  Dominating endpoints: 0
+  Dominating TNS: -0.000
+
+Begin: GigaOpt Global Optimization
+*info: use new DP (enabled)
+GigaOpt Checkpoint: Internal globalOpt -maxLocalDensity 1.2 -numThreads 1 -preCTS -rebufferAll -preRouteDontEndWithRefinePlaceIncrSteinerRouteDC -enableHighLayerOpt -maxIter 50 -maxIterForLEPG 50
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+*** GlobalOpt #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:51.2/0:02:22.7 (0.8), mem = 3159.9M
+*info: 57 io nets excluded
+*info: 6 clock nets excluded
+*info: 363 no-driver nets excluded.
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
+** GigaOpt Global Opt WNS Slack -1.386  TNS Slack -163.804 
++--------+--------+---------+------------+--------+---------------------------+---------+----------------------------------------------------+
+|  WNS   |  TNS   | Density |    Real    |  Mem   |        Worst View         |Pathgroup|                     End Point                      |
++--------+--------+---------+------------+--------+---------------------------+---------+----------------------------------------------------+
+|  -1.386|-163.804|   50.21%|   0:00:00.0| 3172.3M|default_analysis_view_setup|  default| DTMF_INST/TDSP_CORE_INST/EXECUTE_INST/acc_reg_10/D |
+|  -0.859| -15.973|   50.29%|   0:00:02.0| 3195.4M|default_analysis_view_setup|  default| DTMF_INST/TDSP_CORE_INST/EXECUTE_INST/ar1_reg_14/D |
+|  -0.796| -15.336|   50.30%|   0:00:00.0| 3201.9M|default_analysis_view_setup|  default| DTMF_INST/TDSP_CORE_INST/EXECUTE_INST/ar1_reg_14/D |
+|  -0.796| -15.336|   50.30%|   0:00:00.0| 3203.1M|default_analysis_view_setup|  default| DTMF_INST/TDSP_CORE_INST/EXECUTE_INST/ar1_reg_14/D |
+|  -0.348|  -2.694|   50.40%|   0:00:01.0| 3205.5M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.348|  -0.558|   50.40%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.348|  -0.558|   50.40%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.348|  -0.558|   50.40%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.42%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.42%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.42%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.42%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.43%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.43%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.43%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.270|  -0.449|   50.43%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/gt_reg/D               |
+|  -0.180|  -0.351|   50.44%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/ok_reg/D               |
+|  -0.180|  -0.351|   50.44%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/ok_reg/D               |
+|  -0.180|  -0.351|   50.44%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/ok_reg/D               |
+|  -0.180|  -0.351|   50.44%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/ok_reg/D               |
+|  -0.180|  -0.318|   50.46%|   0:00:01.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/ok_reg/D               |
+|  -0.180|  -0.318|   50.46%|   0:00:00.0| 3206.1M|default_analysis_view_setup|  default| DTMF_INST/RESULTS_CONV_INST/ok_reg/D               |
++--------+--------+---------+------------+--------+---------------------------+---------+----------------------------------------------------+
+
+*** Finish pre-CTS Global Setup Fixing (cpu=0:00:03.5 real=0:00:04.0 mem=3206.1M) ***
+
+*** Finish pre-CTS Setup Fixing (cpu=0:00:03.5 real=0:00:04.0 mem=3206.1M) ***
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+** GigaOpt Global Opt End WNS Slack -0.180  TNS Slack -0.318 
+*** GlobalOpt #1 [finish] (place_opt_design #1) : cpu/real = 0:00:04.8/0:00:04.8 (1.0), totSession cpu/real = 0:01:56.0/0:02:27.5 (0.8), mem = 3180.9M
+End: GigaOpt Global Optimization
+*** Timing NOT met, worst failing slack is -0.180
+*** Check timing (0:00:00.0)
+GigaOpt Checkpoint: Internal reclaim -numThreads 1 -preCTS -force -doRemoveUselessTerm -tgtSlackMult 3 -routeType -noRouteTypeResizePolish -noViewPrune -weedwhack -nonLegal -nativePathGroupFlow -SimpCCIn -GCompAndPhase
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+Begin: Area Reclaim Optimization
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
+*** AreaOpt #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:01:56.3/0:02:27.8 (0.8), mem = 3178.5M
+Reclaim Optimization WNS Slack -0.180  TNS Slack -0.318 Density 50.46
++---------+---------+--------+--------+------------+--------+
+| Density | Commits |  WNS   |  TNS   |    Real    |  Mem   |
++---------+---------+--------+--------+------------+--------+
+|   50.46%|        -|  -0.180|  -0.318|   0:00:00.0| 3183.1M|
+|   50.46%|        0|  -0.180|  -0.318|   0:00:00.0| 3184.2M|
+|   50.46%|        0|  -0.180|  -0.318|   0:00:00.0| 3184.2M|
+|   50.27%|       49|  -0.180|  -0.180|   0:00:02.0| 3189.9M|
+|   49.71%|      232|  -0.180|  -0.180|   0:00:03.0| 3193.7M|
+|   49.69%|       10|  -0.180|  -0.180|   0:00:00.0| 3195.9M|
+|   49.69%|        1|  -0.180|  -0.180|   0:00:00.0| 3195.9M|
+|   49.69%|        0|  -0.180|  -0.180|   0:00:00.0| 3195.9M|
+|   49.69%|        0|  -0.180|  -0.180|   0:00:00.0| 3195.9M|
++---------+---------+--------+--------+------------+--------+
+Reclaim Optimization End WNS Slack -0.180  TNS Slack -0.180 Density 49.69
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+
+Number of times islegalLocAvaiable called = 0 skipped = 0, called in commitmove = 0, skipped in commitmove = 0
+End: Core Area Reclaim Optimization (cpu = 0:00:06.1) (real = 0:00:06.0) **
+*** AreaOpt #1 [finish] (place_opt_design #1) : cpu/real = 0:00:06.1/0:00:06.1 (1.0), totSession cpu/real = 0:02:02.4/0:02:33.9 (0.8), mem = 3195.9M
+Executing incremental physical updates
+Executing incremental physical updates
+End: Area Reclaim Optimization (cpu=0:00:06, real=0:00:06, mem=3185.22M, totSessionCpu=0:02:02).
+*** IncrReplace #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:02:02.6/0:02:34.1 (0.8), mem = 3185.2M
+
+*** Start incrementalPlace ***
+No Views given, use default active views for adaptive view pruning
+Active views:
+  default_analysis_view_setup
+**WARN: (IMPPTN-1250):	Pin placement has been enabled on metal layer 1.
+Type 'man IMPPTN-1250' for more detail.
+[NR-eGR] Started Early Global Route kernel ( Curr Mem: 2.98 MB )
+[NR-eGR] Early global route reroute all routable nets
+[NR-eGR] Track table information for default rule: 
+[NR-eGR] Metal1 has single uniform track structure
+[NR-eGR] Metal2 has single uniform track structure
+[NR-eGR] Metal3 has single uniform track structure
+[NR-eGR] Metal4 has single uniform track structure
+[NR-eGR] Metal5 has single uniform track structure
+[NR-eGR] Metal6 has single uniform track structure
+[NR-eGR] Read 11466 PG shapes
+[NR-eGR] Read 0 clock shapes
+[NR-eGR] Read 0 other shapes
+[NR-eGR] #Routing Blockages  : 0
+[NR-eGR] #Bump Blockages     : 0
+[NR-eGR] #Instance Blockages : 237671
+[NR-eGR] #PG Blockages       : 11466
+[NR-eGR] #Halo Blockages     : 0
+[NR-eGR] #Boundary Blockages : 0
+[NR-eGR] #Clock Blockages    : 0
+[NR-eGR] #Other Blockages    : 0
+[NR-eGR] #prerouted nets         : 0
+[NR-eGR] #prerouted special nets : 0
+[NR-eGR] #prerouted wires        : 0
+[NR-eGR] Read 7174 nets ( ignored 0 )
+[NR-eGR] Handle net priority by net group ordering
+[NR-eGR] There are 6 clock nets ( 0 with NDR ).
+[NR-eGR] == Routing rule table ==
+[NR-eGR]  ID  Name       #Nets 
+[NR-eGR] ----------------------
+[NR-eGR]   0  (Default)   7117 
+[NR-eGR] Layer group 1: route 7117 net(s) in layer range [1, 6]
+[NR-eGR] Early Global Route overflow of layer group 1: 0.01% H + 0.01% V. EstWL: 3.123540e+05um
+[NR-eGR] Congestion Analysis By layer: (blocked Gcells are excluded) 
+[NR-eGR]                        OverCon           OverCon            
+[NR-eGR]                         #Gcell            #Gcell     %Gcell
+[NR-eGR]        Layer             (1-2)             (3-4)    OverCon
+[NR-eGR] ---------------------------------------------------------------
+[NR-eGR]  Metal1 ( 1)        42( 0.18%)         0( 0.00%)   ( 0.18%) 
+[NR-eGR]  Metal2 ( 2)        16( 0.05%)         3( 0.01%)   ( 0.06%) 
+[NR-eGR]  Metal3 ( 3)         2( 0.01%)         0( 0.00%)   ( 0.01%) 
+[NR-eGR]  Metal4 ( 4)        10( 0.03%)         0( 0.00%)   ( 0.03%) 
+[NR-eGR]  Metal5 ( 5)        19( 0.05%)         0( 0.00%)   ( 0.05%) 
+[NR-eGR]  Metal6 ( 6)         3( 0.01%)         0( 0.00%)   ( 0.01%) 
+[NR-eGR] ---------------------------------------------------------------
+[NR-eGR]        Total        92( 0.05%)         3( 0.00%)   ( 0.05%) 
+[NR-eGR] 
+[NR-eGR] Overflow after Early Global Route 0.00% H + 0.01% V
+[NR-eGR] Finished Early Global Route kernel ( CPU: 0.37 sec, Real: 0.38 sec, Curr Mem: 3.01 MB )
+Early Global Route congestion estimation runtime: 0.39 seconds, mem = 3204.2M
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+Collecting slack nets ...
+
+=== incrementalPlace Internal Loop 1 ===
+      flow.cputime  flow.realtime  timing.setup.tns  timing.setup.wns  snapshot
+UM:*                                                                   incrNP_iter_start
+[spp] 0
+*** Finished SKP initialization (cpu=0:00:00.5, real=0:00:00.0)***
+SKP will use view:
+  default_analysis_view_setup
+Iteration  7: Total net bbox = 2.599e+05 (1.28e+05 1.32e+05)
+              Est.  stn bbox = 3.065e+05 (1.52e+05 1.55e+05)
+              cpu = 0:00:03.4 real = 0:00:03.0 mem = 3263.5M
+Iteration  8: Total net bbox = 2.480e+05 (1.25e+05 1.23e+05)
+              Est.  stn bbox = 2.930e+05 (1.48e+05 1.45e+05)
+              cpu = 0:00:07.7 real = 0:00:08.0 mem = 3257.5M
+Iteration  9: Total net bbox = 2.547e+05 (1.30e+05 1.25e+05)
+              Est.  stn bbox = 3.002e+05 (1.54e+05 1.47e+05)
+              cpu = 0:00:17.9 real = 0:00:18.0 mem = 3258.8M
+[NR-eGR] Started Early Global Route kernel ( Curr Mem: 3.13 MB )
+Iteration 10: Total net bbox = 2.660e+05 (1.35e+05 1.31e+05)
+              Est.  stn bbox = 3.113e+05 (1.59e+05 1.52e+05)
+              cpu = 0:00:52.0 real = 0:00:52.0 mem = 3294.4M
+Iteration 11: Total net bbox = 2.587e+05 (1.32e+05 1.27e+05)
+              Est.  stn bbox = 3.028e+05 (1.55e+05 1.48e+05)
+              cpu = 0:00:09.4 real = 0:00:10.0 mem = 3259.2M
+Move report: Timing Driven Placement moved 6793 insts, mean move: 41.94 um, max move: 198.40 um 
+	Max move on inst (DTMF_INST/FE_OFC1437_tdsp_data_out_9): (936.58, 784.36) --> (813.76, 708.77)
+
+Finished Incremental Placement (cpu=0:01:32, real=0:01:34, mem=3258.9M)
+Begin: Reorder Scan Chains
+*** Scan Trace Summary (runtime: cpu: 0:00:00.0 , real: 0:00:00.0): 
+Successfully traced 2 scan chains (total 540 scan bits).
+Start applying DEF ordered sections ...
+**WARN: (IMPSC-1138):	In scan chain "scan2" DEF ordered section, buffers or logics following scan instance "DTMF_INST/RESULTS_CONV_INST/go_reg" are corrected to match the netlist.
+Type 'man IMPSC-1138' for more detail.
+**WARN: (IMPSC-1138):	In scan chain "scan1" DEF ordered section, buffers or logics following scan instance "DTMF_INST/DIGIT_REG_INST/flag_out_reg" are corrected to match the netlist.
+Type 'man IMPSC-1138' for more detail.
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+*** Summary: Scan Reorder within scan chain
+Initial total scan wire length:    17168.524 (floating:    12073.178)
+Final   total scan wire length:    15599.213 (floating:    10503.867)
+Improvement:     1569.311   percent  9.14 (floating improvement:     1569.311   percent 13.00)
+Initial scan reorder max long connection: not available for -stitchChainsAfterFreeMerging
+Final   scan reorder max long connection:      516.361
+Total net length = 5.855e+05 (2.346e+05 3.509e+05) (ext = 0.000e+00)
+*** End of reorder_scan (cpu=0:00:00.1, real=0:00:00.0, mem=3266.7M) ***
+End: Reorder Scan Chains
+*** Starting place_detail (0:03:36 mem=3238.4M) ***
+Total net bbox length = 2.685e+05 (1.368e+05 1.317e+05) (ext = 2.407e+04)
+Move report: Detail placement moved 6794 insts, mean move: 1.20 um, max move: 42.70 um 
+	Max move on inst (IOPADS_INST/FE_OFC185_tdsp_portO_6): (877.19, 552.97) --> (834.94, 552.52)
+	Runtime: CPU: 0:00:00.8 REAL: 0:00:01.0 MEM: 3252.0MB
+Summary Report:
+Instances moved: 6794 (out of 6806 movable)
+Instances flipped: 5
+Mean displacement: 1.20 um
+Max displacement: 42.70 um (Instance: IOPADS_INST/FE_OFC185_tdsp_portO_6) (877.192, 552.973) -> (834.94, 552.52)
+	Length: 6 sites, height: 1 rows, site name: tsm3site, cell type: INVX8
+Physical-only instances moved: 0 (out of 0 movable physical-only)
+Total net bbox length = 2.595e+05 (1.276e+05 1.319e+05) (ext = 2.426e+04)
+Runtime: CPU: 0:00:00.8 REAL: 0:00:01.0 MEM: 3252.0MB
+*** Finished place_detail (0:03:37 mem=3252.0M) ***
+[NR-eGR] Early global route reroute all routable nets
+[NR-eGR] Track table information for default rule: 
+[NR-eGR] Metal1 has single uniform track structure
+[NR-eGR] Metal2 has single uniform track structure
+[NR-eGR] Metal3 has single uniform track structure
+[NR-eGR] Metal4 has single uniform track structure
+[NR-eGR] Metal5 has single uniform track structure
+[NR-eGR] Metal6 has single uniform track structure
+[NR-eGR] Read 0 clock shapes
+[NR-eGR] Read 0 other shapes
+[NR-eGR] #Routing Blockages  : 0
+[NR-eGR] #Bump Blockages     : 0
+[NR-eGR] #Instance Blockages : 237671
+[NR-eGR] #PG Blockages       : 11466
+[NR-eGR] #Halo Blockages     : 0
+[NR-eGR] #Boundary Blockages : 0
+[NR-eGR] #Clock Blockages    : 0
+[NR-eGR] #Other Blockages    : 0
+[NR-eGR] #prerouted nets         : 0
+[NR-eGR] #prerouted special nets : 0
+[NR-eGR] #prerouted wires        : 0
+[NR-eGR] Read 7174 nets ( ignored 0 )
+[NR-eGR] Handle net priority by net group ordering
+[NR-eGR] There are 6 clock nets ( 0 with NDR ).
+[NR-eGR] == Routing rule table ==
+[NR-eGR]  ID  Name       #Nets 
+[NR-eGR] ----------------------
+[NR-eGR]   0  (Default)   7117 
+[NR-eGR] Layer group 1: route 7117 net(s) in layer range [1, 6]
+[NR-eGR] Early Global Route overflow of layer group 1: 0.00% H + 0.00% V. EstWL: 2.860452e+05um
+[NR-eGR] Congestion Analysis By layer: (blocked Gcells are excluded) 
+[NR-eGR]                        OverCon            
+[NR-eGR]                         #Gcell     %Gcell
+[NR-eGR]        Layer             (1-2)    OverCon
+[NR-eGR] ----------------------------------------------
+[NR-eGR]  Metal1 ( 1)        29( 0.12%)   ( 0.12%) 
+[NR-eGR]  Metal2 ( 2)        15( 0.05%)   ( 0.05%) 
+[NR-eGR]  Metal3 ( 3)         2( 0.01%)   ( 0.01%) 
+[NR-eGR]  Metal4 ( 4)        16( 0.05%)   ( 0.05%) 
+[NR-eGR]  Metal5 ( 5)        13( 0.04%)   ( 0.04%) 
+[NR-eGR]  Metal6 ( 6)         4( 0.01%)   ( 0.01%) 
+[NR-eGR] ----------------------------------------------
+[NR-eGR]        Total        79( 0.04%)   ( 0.04%) 
+[NR-eGR] 
+[NR-eGR] Overflow after Early Global Route 0.00% H + 0.00% V
+[NR-eGR] Finished Early Global Route kernel ( CPU: 0.36 sec, Real: 0.37 sec, Curr Mem: 2.89 MB )
+Early Global Route congestion estimation runtime: 0.38 seconds, mem = 3239.8M
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+[NR-eGR] Connected 0 must-join pins/ports (post-process)
+[NR-eGR] Total eGR-routed clock nets wire length: 7106um, number of vias: 1174
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR]                 Length (um)   Vias 
+[NR-eGR] -----------------------------------
+[NR-eGR]  Metal1  (1H)         21762  24979 
+[NR-eGR]  Metal2  (2V)         92590  16069 
+[NR-eGR]  Metal3  (3H)        106484   2556 
+[NR-eGR]  Metal4  (4V)         38806    517 
+[NR-eGR]  Metal5  (5H)         17946    278 
+[NR-eGR]  Metal6  (6V)         20487      0 
+[NR-eGR] -----------------------------------
+[NR-eGR]          Total       298074  44399 
+[NR-eGR] --------------------------------------------------------------------------
+[NR-eGR] Total half perimeter of net bounding box: 259506um
+[NR-eGR] Total length: 298074um, number of vias: 44399
+[NR-eGR] --------------------------------------------------------------------------
+Early Global Route wiring runtime: 0.29 seconds, mem = 3173.0M
+[hotspot] +------------+---------------+---------------+
+[hotspot] |            |   max hotspot | total hotspot |
+[hotspot] +------------+---------------+---------------+
+[hotspot] | normalized |          0.00 |          0.00 |
+[hotspot] +------------+---------------+---------------+
+Local HotSpot Analysis: normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+[hotspot] Hotspot report including placement blocked areas
+[hotspot] +------------+---------------+---------------+
+[hotspot] |            |   max hotspot | total hotspot |
+[hotspot] +------------+---------------+---------------+
+[hotspot] | normalized |          0.00 |          0.00 |
+[hotspot] +------------+---------------+---------------+
+Local HotSpot Analysis (blockage included): normalized max congestion hotspot area = 0.00, normalized total congestion hotspot area = 0.00 (area is in unit of 4 std-cell row bins)
+0 delay mode for cte disabled.
+
+*** Finished incrementalPlace (cpu=0:01:35, real=0:01:36)***
+Start to check current routing status for nets...
+All nets are already routed correctly.
+End to check current routing status for nets (mem=3133.1M)
+Extraction called for design 'DTMF_CHIP' of instances=7307 and nets=7548 using extraction engine 'pre_route' .
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command set_design_mode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+Type 'man IMPEXT-3530' for more detail.
+pre_route RC Extraction called for design DTMF_CHIP.
+RC Extraction called in multi-corner(1) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+Updating RC Grid density data for preRoute extraction ...
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.1  Real Time: 0:00:00.0  MEM: 3133.566M)
+**opt_design ... cpu = 0:02:07, real = 0:02:36, mem = 3133.2M, totSessionCpu=0:03:38 **
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: DTMF_CHIP
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=3160.96)
+Total number of fetched objects 7419
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=3199.62 CPU=0:00:01.1 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=3199.62 CPU=0:00:01.3 REAL=0:00:01.0)
+*** Done Building Timing Graph (cpu=0:00:02.1 real=0:00:03.0 totSessionCpu=0:03:40 mem=3201.8M)
+*** IncrReplace #1 [finish] (place_opt_design #1) : cpu/real = 0:01:37.4/0:01:39.0 (1.0), totSession cpu/real = 0:03:40.0/0:04:13.1 (0.9), mem = 3165.2M
+Begin: GigaOpt DRV Optimization
+[GPS-DRV] number of DCLS groups: 0; maxIter: 2
+GigaOpt Checkpoint: Internal optDRV -max_tran -max_cap -maxLocalDensity 1.2 -numThreads 1 -smallScaleFixing -maxIter 3 -setupTNSCostFactor 3.0 -preCTS -preRouteDontEndWithRefinePlaceIncrSteinerRouteDC
+*** DrvOpt #3 [begin] (place_opt_design #1) : totSession cpu/real = 0:03:40.3/0:04:13.3 (0.9), mem = 3166.3M
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        max-tran       |        max-cap        |  max-fanout |  max-length |       setup       |        |        |        |       |          |         |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| nets | terms|  wViol  | nets | terms|  wViol  | nets | terms| nets | terms|   WNS   |   TNS   |  #Buf  |  #Inv  | #Resize|Density|   Real   |   Mem   |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|   104|   304|    -0.96|    34|    34|    -3.33|     0|     0|     0|     0|    -0.05|    -0.08|       0|       0|       0| 49.69%|          |         |
+|    29|    58|    -0.96|    28|    28|    -3.33|     0|     0|     0|     0|    -0.08|    -0.14|      52|       2|      31| 49.98%| 0:00:01.0|  3215.6M|
+|    29|    58|    -0.96|    28|    28|    -3.33|     0|     0|     0|     0|    -0.08|    -0.14|       0|       0|       0| 49.98%| 0:00:00.0|  3215.6M|
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+
+
+=======================================================================
+                Reasons for remaining drv violations
+=======================================================================
+*info: Total 57 net(s) have violations which can't be fixed by DRV optimization.
+
+MultiBuffering failure reasons
+------------------------------------------------
+*info:    57 net(s): Could not be fixed as the net is considered as IPO ignored by the process.
+
+SingleBuffering failure reasons
+------------------------------------------------
+*info:    57 net(s): Could not be fixed as the violating term's net is not routed.
+
+Resizing failure reasons
+------------------------------------------------
+*info:    29 net(s): Could not be fixed because instance couldn't be resized.
+
+
+*** Finish DRV Fixing (cpu=0:00:00.9 real=0:00:01.0 mem=3215.6M) ***
+
+*** DrvOpt #3 [finish] (place_opt_design #1) : cpu/real = 0:00:02.0/0:00:02.0 (1.0), totSession cpu/real = 0:03:42.3/0:04:15.4 (0.9), mem = 3185.9M
+End: GigaOpt DRV Optimization
+GigaOpt DRV: restore maxLocalDensity to 0.98
+
+OptSummary:
+
+------------------------------------------------------------------
+     Summary (cpu=0.03min real=0.03min mem=3185.9M)
+------------------------------------------------------------------
+
+Setup views included:
+ default_analysis_view_setup 
+
++--------------------+---------+---------+---------+
+|     Setup mode     |   all   | reg2reg | default |
++--------------------+---------+---------+---------+
+|           WNS (ns):| -0.081  | -0.081  |  0.999  |
+|           TNS (ns):| -0.143  | -0.143  |  0.000  |
+|    Violating Paths:|    4    |    4    |    0    |
+|          All Paths:|   766   |   735   |   50    |
++--------------------+---------+---------+---------+
+
++----------------+-------------------------------+------------------+
+|                |              Real             |       Total      |
+|    DRVs        +------------------+------------+------------------|
+|                |  Nr nets(terms)  | Worst Vio  |  Nr nets(terms)  |
++----------------+------------------+------------+------------------+
+|   max_cap      |      0 (0)       |   0.000    |     32 (32)      |
+|   max_tran     |      0 (0)       |   0.000    |     29 (58)      |
+|   max_fanout   |      0 (0)       |     0      |      2 (2)       |
+|   max_length   |      0 (0)       |     0      |      0 (0)       |
++----------------+------------------+------------+------------------+
+
+Density: 49.983%
+Routing Overflow: 0.00% H and 0.00% V
+------------------------------------------------------------------
+**opt_design ... cpu = 0:02:11, real = 0:02:42, mem = 3186.1M, totSessionCpu=0:03:43 **
+*** Timing NOT met, worst failing slack is -0.081
+*** Check timing (0:00:00.0)
+Begin: GigaOpt Optimization in TNS mode
+GigaOpt Checkpoint: Internal optTiming -allEndPoints -maxLocalDensity 0.95 -maxLocalDensityForHardenOpt 0.92 -numThreads 1 -preCTS -lowEffort -pgMode all -nativePathGroupFlow -skipLowEffortCategoryOptimization -qftns -ftns -integratedAreaOpt -nonLegalPlaceEcoBumpRecoveryInTNSOpt -ipoTgtSlackCoef 0 -effTgtSlackCoef 0
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+*** TnsOpt #1 [begin] (place_opt_design #1) : totSession cpu/real = 0:03:42.8/0:04:15.8 (0.9), mem = 3186.1M
+*info: 57 io nets excluded
+*info: 6 clock nets excluded
+*info: 372 no-driver nets excluded.
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
+** GigaOpt Optimizer WNS Slack -0.081 TNS Slack -0.143 Density 49.98
+OptDebug: Start of Optimizer TNS Pass:
++----------+------+------+
+|Path Group|   WNS|   TNS|
++----------+------+------+
+|default   | 0.999| 0.000|
+|reg2reg   |-0.081|-0.143|
+|HEPG      |-0.081|-0.143|
+|All Paths |-0.081|-0.143|
++----------+------+------+
+
+Active Path Group: reg2reg  
++--------+---------+--------+---------+---------+------------+--------+---------------------------+---------+----------------------------------------------------+
+|  WNS   | All WNS |  TNS   | All TNS | Density |    Real    |  Mem   |        Worst View         |Pathgroup|                     End Point                      |
++--------+---------+--------+---------+---------+------------+--------+---------------------------+---------+----------------------------------------------------+
+|  -0.081|   -0.081|  -0.143|   -0.143|   49.98%|   0:00:00.0| 3189.9M|default_analysis_view_setup|  reg2reg| DTMF_INST/TDSP_CORE_INST/EXECUTE_INST/p_reg_31/D   |
+|   0.000|    0.006|   0.000|    0.000|   49.99%|   0:00:00.0| 3207.2M|default_analysis_view_setup|       NA| NA                                                 |
++--------+---------+--------+---------+---------+------------+--------+---------------------------+---------+----------------------------------------------------+
+
+*** Finish Core Optimize Step (cpu=0:00:00.3 real=0:00:00.0 mem=3207.2M) ***
+
+*** Finished Optimize Step Cumulative (cpu=0:00:00.4 real=0:00:01.0 mem=3207.2M) ***
+OptDebug: End of Optimizer TNS Pass:
++----------+-----+-----+
+|Path Group|  WNS|  TNS|
++----------+-----+-----+
+|default   |0.999|0.000|
+|reg2reg   |0.006|0.000|
+|HEPG      |0.006|0.000|
+|All Paths |0.006|0.000|
++----------+-----+-----+
+
+*** Finished re-routing un-routed nets (3207.8M) ***
+
+*** Finish Physical Update (cpu=0:00:00.2 real=0:00:00.0 mem=3207.9M) ***
+** GigaOpt Optimizer WNS Slack 0.000 TNS Slack 0.000 Density 49.99
+OptDebug: End of Setup Fixing:
++----------+-----+-----+
+|Path Group|  WNS|  TNS|
++----------+-----+-----+
+|default   |0.999|0.000|
+|reg2reg   |0.006|0.000|
+|HEPG      |0.006|0.000|
+|All Paths |0.006|0.000|
++----------+-----+-----+
+
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+
+*** Finish pre-CTS Setup Fixing (cpu=0:00:01.2 real=0:00:01.0 mem=3207.9M) ***
+
+*** TnsOpt #1 [finish] (place_opt_design #1) : cpu/real = 0:00:02.3/0:00:02.3 (1.0), totSession cpu/real = 0:03:45.1/0:04:18.2 (0.9), mem = 3186.0M
+End: GigaOpt Optimization in TNS mode
+*** Timing Is met
+*** Check timing (0:00:00.0)
+*** Timing Is met
+*** Check timing (0:00:00.0)
+GigaOpt Checkpoint: Internal reclaim -numThreads 1 -customPhyUpdate -noGCompAndPhase -ensureOneAreaReclaim -force -svrReclaim -rtrShortNets -allowDegradingShortNetRemoval -preCTS -tgtSlackMult 2 -wtns -noRouteTypeResizePolish -noViewPrune -nativePathGroupFlow
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+Begin: Area Reclaim Optimization
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
+*** AreaOpt #2 [begin] (place_opt_design #1) : totSession cpu/real = 0:03:45.5/0:04:18.6 (0.9), mem = 3190.4M
+Reclaim Optimization WNS Slack 0.000  TNS Slack 0.000 Density 49.99
++---------+---------+--------+--------+------------+--------+
+| Density | Commits |  WNS   |  TNS   |    Real    |  Mem   |
++---------+---------+--------+--------+------------+--------+
+|   49.99%|        -|   0.000|   0.000|   0:00:00.0| 3190.5M|
+|   49.99%|        0|   0.000|   0.000|   0:00:00.0| 3191.3M|
+|   49.74%|       58|   0.000|   0.000|   0:00:02.0| 3196.3M|
+|   49.60%|       73|   0.000|   0.000|   0:00:02.0| 3199.4M|
+|   49.60%|        1|   0.000|   0.000|   0:00:00.0| 3199.4M|
+|   49.60%|        0|   0.000|   0.000|   0:00:00.0| 3199.4M|
+|   49.60%|        0|   0.000|   0.000|   0:00:00.0| 3199.4M|
++---------+---------+--------+--------+------------+--------+
+Reclaim Optimization End WNS Slack 0.000  TNS Slack 0.000 Density 49.60
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+
+Number of times islegalLocAvaiable called = 0 skipped = 0, called in commitmove = 0, skipped in commitmove = 0
+End: Core Area Reclaim Optimization (cpu = 0:00:04.3) (real = 0:00:04.0) **
+*** Finished re-routing un-routed nets (3199.4M) ***
+
+*** Finish Physical Update (cpu=0:00:00.2 real=0:00:00.0 mem=3199.4M) ***
+*** AreaOpt #2 [finish] (place_opt_design #1) : cpu/real = 0:00:04.4/0:00:04.5 (1.0), totSession cpu/real = 0:03:49.9/0:04:23.0 (0.9), mem = 3199.4M
+End: Area Reclaim Optimization (cpu=0:00:04, real=0:00:04, mem=3187.31M, totSessionCpu=0:03:50).
+Begin: GigaOpt postEco DRV Optimization
+GigaOpt Checkpoint: Internal optDRV -inPostEcoStage -smallScaleFixing -maxIter 3 -max_tran -max_cap -maxLocalDensity 0.98 -numThreads 1 -preRouteDontEndWithRefinePlaceIncrSteinerRouteDC -setupTNSCostFactor 1.0 -preCTS
+*** DrvOpt #4 [begin] (place_opt_design #1) : totSession cpu/real = 0:03:51.0/0:04:24.1 (0.9), mem = 3206.3M
+Info: 57 io nets excluded
+Info: 6 clock nets excluded from IPO operation.
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+	CornerforLayerOpt timing analysis view default_analysis_view_setup has been selected for calibration 
+#InfoCS: Num dontuse cells 112, Num usable cells 403, Num real usable cells 362
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|        max-tran       |        max-cap        |  max-fanout |  max-length |       setup       |        |        |        |       |          |         |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+| nets | terms|  wViol  | nets | terms|  wViol  | nets | terms| nets | terms|   WNS   |   TNS   |  #Buf  |  #Inv  | #Resize|Density|   Real   |   Mem   |
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+|    29|    58|    -0.96|    28|    28|    -3.33|     0|     0|     0|     0|     0.00|     0.00|       0|       0|       0| 49.60%|          |         |
+|    29|    58|    -0.96|    28|    28|    -3.33|     0|     0|     0|     0|     0.00|     0.00|       0|       0|       0| 49.60%| 0:00:00.0|  3193.0M|
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+Bottom Preferred Layer:
+    None
+Via Pillar Rule:
+    None
+
+
+=======================================================================
+                Reasons for remaining drv violations
+=======================================================================
+*info: Total 57 net(s) have violations which can't be fixed by DRV optimization.
+
+MultiBuffering failure reasons
+------------------------------------------------
+*info:    57 net(s): Could not be fixed as the net is considered as IPO ignored by the process.
+
+SingleBuffering failure reasons
+------------------------------------------------
+*info:    57 net(s): Could not be fixed as the violating term's net is not routed.
+
+Resizing failure reasons
+------------------------------------------------
+*info:    29 net(s): Could not be fixed because instance couldn't be resized.
+
+
+*** Finish DRV Fixing (cpu=0:00:00.1 real=0:00:00.0 mem=3193.0M) ***
+
+*** DrvOpt #4 [finish] (place_opt_design #1) : cpu/real = 0:00:00.6/0:00:00.6 (1.0), totSession cpu/real = 0:03:51.6/0:04:24.7 (0.9), mem = 3188.1M
+End: GigaOpt postEco DRV Optimization
+**WARN: (IMPOPT-7329):	Skipping place_detail due to user configuration.
+Register exp ratio and priority group on 0 nets on 7168 nets : 
+
+Active setup views:
+ default_analysis_view_setup
+  Dominating endpoints: 0
+  Dominating TNS: -0.000
+
+Extraction called for design 'DTMF_CHIP' of instances=7301 and nets=7544 using extraction engine 'pre_route' .
+**WARN: (IMPEXT-3530):	The process node is not set. Use the command set_design_mode -process <process node> prior to extraction for maximum accuracy and optimal automatic threshold setting.
+Type 'man IMPEXT-3530' for more detail.
+pre_route RC Extraction called for design DTMF_CHIP.
+RC Extraction called in multi-corner(1) mode.
+RCMode: PreRoute
+      RC Corner Indexes            0   
+Capacitance Scaling Factor   : 1.00000 
+Resistance Scaling Factor    : 1.00000 
+Clock Cap. Scaling Factor    : 1.00000 
+Clock Res. Scaling Factor    : 1.00000 
+Shrink Factor                : 1.00000
+PreRoute extraction is honoring NDR/Shielding/ExtraSpace for clock nets.
+Using Quantus QRC technology file ...
+Grid density data update skipped
+Initializing multi-corner resistance tables ...
+PreRoute RC Extraction DONE (CPU Time: 0:00:00.1  Real Time: 0:00:00.0  MEM: 3119.809M)
+Skewing Data Summary (End_of_FINAL)
+
+Skew summary for view default_analysis_view_setup:
+* Accumulated skew : count = 0
+
+Starting delay calculation for Setup views
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: DTMF_CHIP
+# Design Mode: 90nm
+# Analysis Mode: MMMC OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Start delay calculation (fullDC) (1 T). (MEM=3149.99)
+Total number of fetched objects 7413
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=3191.14 CPU=0:00:01.1 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=3191.14 CPU=0:00:01.3 REAL=0:00:02.0)
+*** Done Building Timing Graph (cpu=0:00:01.9 real=0:00:02.0 totSessionCpu=0:03:55 mem=3193.3M)
+OPTC: user 20.0
+Reported timing to dir ./timingReports
+**opt_design ... cpu = 0:02:24, real = 0:02:55, mem = 3169.3M, totSessionCpu=0:03:55 **

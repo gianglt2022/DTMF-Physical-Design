@@ -1,0 +1,5 @@
+top=DTMF_CHIP
+insts=5981
+ports=57
+clocks=4
+unmapped=0

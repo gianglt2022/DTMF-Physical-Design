@@ -1,0 +1,1627 @@
+[12/07 12:02:40      0s] 
+[12/07 12:02:40      0s] Cadence Innovus(TM) Implementation System.
+[12/07 12:02:40      0s] Copyright 2025 Cadence Design Systems, Inc. All rights reserved worldwide.
+[12/07 12:02:40      0s] 
+[12/07 12:02:40      0s] Version:	v25.12-s079_1, built Tue Nov 18 12:56:37 PST 2025
+[12/07 12:02:40      0s] Options:	-stylus -batch -no_gui -files SCRIPTS/floorplan.tcl -log OUTPUTS/logs/floorplan.log -cmd OUTPUTS/logs/floorplan.cmd 
+[12/07 12:02:40      0s] Date:		Mon Dec  7 12:02:40 2026
+[12/07 12:02:40      0s] Host:		shtp (x86_64 w/Linux 5.14.0-687.20.1.el9_8.x86_64) (20cores*80cpus*Intel(R) Xeon(R) Gold 6230 CPU @ 2.10GHz 28160KB)
+[12/07 12:02:40      0s] OS:		AlmaLinux 9.8 (Olive Jaguar)
+[12/07 12:02:40      0s] 
+[12/07 12:02:40      0s] License:
+[12/07 12:02:40      0s] 		[12:02:40.214345] Configured Lic search path (25.01-s002): 5280@10.253.1.1
+[12/07 12:02:40      0s] 
+[12/07 12:02:40      0s] 		invs	Innovus Implementation System	INVS100	25.1
+[12/07 12:02:40      0s] 		8 CPU jobs allowed with the current license(s). Use set_multi_cpu_usage to set your required CPU count.
+[12/07 12:02:52     13s] Memory management switch to non-aggressive memory release mode.
+[12/07 12:02:52     13s] 
+[12/07 12:02:52     13s] OS Mmap count monitoring thread starts. Limit of OS Mmap count is 65530
+[12/07 12:02:52     13s] 
+[12/07 12:02:53     13s] 
+[12/07 12:02:53     13s] 
+[12/07 12:02:55     15s] Reset Parastics called with the command setExtractRCMode -reset@(#)CDS: Innovus v25.12-s079_1 (64bit) 11/18/2025 12:56 (Linux 4.18.0-305.el8.x86_64)
+[12/07 12:02:58     18s] @(#)CDS: NanoRoute 25.12-s079_1 NR251112-0044/25_12-UB (database version 18.20.680) {superthreading v2.20}
+[12/07 12:02:58     18s] @(#)CDS: AAE 25.12-s028 (64bit) 11/18/2025 (Linux 4.18.0-305.el8.x86_64)
+[12/07 12:02:58     18s] @(#)CDS: CTE 25.12-s024_1 () Nov 12 2025 02:41:04 ( )
+[12/07 12:02:58     18s] @(#)CDS: SYNTECH 25.12-s006_1 () Oct 30 2025 11:18:17 ( )
+[12/07 12:02:58     18s] @(#)CDS: CPE v25.12-s020
+[12/07 12:02:58     18s] @(#)CDS: IQuantus/TQuantus 24.1.0-s365 (64bit) Mon Oct 13 00:44:28 PDT 2025 (Linux 4.18.0-305.el8.x86_64)
+[12/07 12:02:58     18s] @(#)CDS: OA 22.62-p016 Mon Oct 13 11:33:44 2025
+[12/07 12:02:58     18s] @(#)CDS: SGN 23.10-d005 (03-Oct-2023) (64 bit executable, TkQt5.15.9)
+[12/07 12:02:58     18s] @(#)CDS: RCDB 11.15.0
+[12/07 12:02:58     18s] @(#)CDS: STYLUS 25.12-e010_1 (08/20/2025 16:33 PDT)
+[12/07 12:02:58     18s] @(#)CDS: IntegrityPlanner-25.12-280 (25.12) (2025-11-11 08:41:39+0800)
+[12/07 12:02:58     18s] @(#)CDS: SYNTHESIS_ENGINE 25.12-s067
+[12/07 12:02:58     18s] @(#)CDS: TCDB v25.10-b001
+[12/07 12:02:58     18s] Create and set the environment variable TMPDIR to /data/tresemi/workspace/student_tresemi34/project_dtmf_density/innovus_temp_3538774_34fbc7fc-5935-4ab9-be65-c27b4644665a_shtp_student_tresemi34_TGCQ1v.
+
+[12/07 12:02:58     18s] Create and set the environment variable TMPDIR to /data/tresemi/workspace/student_tresemi34/project_dtmf_density/innovus_temp_3538774_34fbc7fc-5935-4ab9-be65-c27b4644665a_shtp_student_tresemi34_TGCQ1v.
+[12/07 12:02:58     18s] 
+[12/07 12:02:58     18s] Change the soft stacksize limit to 0.2%RAM (1028 mbytes). Set global soft_stack_size_limit to change the value.
+[12/07 12:03:00     20s] Info: Process UID = 3538774 / 34fbc7fc-5935-4ab9-be65-c27b4644665a / nxpVQRWRxv
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s] **INFO:  MMMC transition support version v31-84 
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s] #@ Processing -files option
+[12/07 12:03:03     23s] @innovus 1> source SCRIPTS/floorplan.tcl
+[12/07 12:03:03     23s] #@ Begin verbose source (pre): source SCRIPTS/floorplan.tcl
+[12/07 12:03:03     23s] @file 1: # Baseline FP
+[12/07 12:03:03     23s] @file 2:
+[12/07 12:03:03     23s] @file 3: source SCRIPTS/setup.tcl
+[12/07 12:03:03     23s] #@ Begin verbose source SCRIPTS/setup.tcl (pre)
+[12/07 12:03:03     23s] @file 1: # setup.tcl
+[12/07 12:03:03     23s] @file 2:
+[12/07 12:03:03     23s] @file 3: global var
+[12/07 12:03:03     23s] @file 4:
+[12/07 12:03:03     23s] @file 5: set var(reports) OUTPUTS/reports
+[12/07 12:03:03     23s] @file 6: set var(logs) OUTPUTS/logs
+[12/07 12:03:03     23s] @file 7: set var(dbs) dbs
+[12/07 12:03:03     23s] @file 8:
+[12/07 12:03:03     23s] @file 9: set var(design_top) DTMF_CHIP
+[12/07 12:03:03     23s] @file 10:
+[12/07 12:03:03     23s] @file 11: # Baseline speed
+[12/07 12:03:03     23s] @file 12: set var(vclk1_period) 5.5
+[12/07 12:03:03     23s] @file 13: set var(max_fanout) 50
+[12/07 12:03:03     23s] @file 14: set var(design_flow_effort) standard
+[12/07 12:03:03     23s] @file 15: set var(false_path_data_io) 0
+[12/07 12:03:03     23s] @file 16:
+[12/07 12:03:03     23s] @file 17: # Baseline floorplan
+[12/07 12:03:03     23s] @file 18: set var(core_width) 840
+[12/07 12:03:03     23s] @file 19:
+[12/07 12:03:03     23s] @file 20: set var(pdk_root) pdks/tsmc18_1p6m
+[12/07 12:03:03     23s] @file 21:
+[12/07 12:03:03     23s] @file 22: set var(lef_files) [list \
+[12/07 12:03:03     23s]   [file join $var(pdk_root) pnr_tech_files tech.lef] \
+[12/07 12:03:03     23s]   [file join $var(pdk_root) abstracts stdcells.lef] \
+[12/07 12:03:03     23s]   [file join $var(pdk_root) abstracts pads.lef] \
+[12/07 12:03:03     23s]   [file join $var(pdk_root) abstracts macros.lef] \
+[12/07 12:03:03     23s] ]
+[12/07 12:03:03     23s] @file 28:
+[12/07 12:03:03     23s] @file 29: set var(netlist)   INPUTS/netlist/dtmf_chip.v
+[12/07 12:03:03     23s] @file 30: set var(mmmc_file) INPUTS/constraints/dtmf.mmmc
+[12/07 12:03:03     23s] @file 31:
+[12/07 12:03:03     23s] @file 32: set var(power_net) VDD
+[12/07 12:03:03     23s] @file 33: set var(gnd_net)   VSS
+[12/07 12:03:03     23s] @file 34:
+[12/07 12:03:03     23s] @file 35: # --- baseline floorplan (Âµm) ---
+[12/07 12:03:03     23s] @file 36: set var(io_file)      INPUTS/fp/dtmf.io
+[12/07 12:03:03     23s] @file 37:
+[12/07 12:03:03     23s] @file 38: set var(fp_site)      tsm3site
+[12/07 12:03:03     23s] @file 39: set var(io_fillers) {PFEED50 PFEED35 PFEED20 PFEED10 PFEED5 PFEED2 PFEED1 PFEED01}
+[12/07 12:03:03     23s] @file 40: set var(io_filler_prefix) IOFILL
+[12/07 12:03:03     23s] @file 41:
+[12/07 12:03:03     23s] @file 42: set var(scan_def) INPUTS/def/scan_input.def
+[12/07 12:03:03     23s] @file 43:
+[12/07 12:03:03     23s] @file 44: # Signal routing layers.
+[12/07 12:03:03     23s] @file 45: set var(route_bottom_layer) 1
+[12/07 12:03:03     23s] @file 46: set var(route_top_layer)    6
+[12/07 12:03:03     23s] @file 47:
+[12/07 12:03:03     23s] @file 48: # --- CTS ---
+[12/07 12:03:03     23s] @file 49: set var(cts_buf) {
+[12/07 12:03:03     23s]   CLKBUFX1 CLKBUFX12 CLKBUFX16 CLKBUFX2 CLKBUFX20
+[12/07 12:03:03     23s]   CLKBUFX3 CLKBUFX4 CLKBUFX8 CLKBUFXL
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 53: set var(cts_inv) {
+[12/07 12:03:03     23s]   CLKINVX1 CLKINVX12 CLKINVX16 CLKINVX2 CLKINVX20
+[12/07 12:03:03     23s]   CLKINVX3 CLKINVX4 CLKINVX8 CLKINVXL
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 57: set var(cts_logic) {
+[12/07 12:03:03     23s]   AND2X1 AND2X2 AND2X4 AND2XL
+[12/07 12:03:03     23s]   MX2X1 MX2X2 MX2X4 MX2XL
+[12/07 12:03:03     23s]   MXI2X1 MXI2X2 MXI2X4 MXI2XL
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 62: set var(cts_max_transition_trunk) 150ps
+[12/07 12:03:03     23s] @file 63: set var(cts_max_transition_leaf) 100ps
+[12/07 12:03:03     23s] @file 64: set var(cts_spec) "OUTPUTS/reports/cts/ccopt.spec"
+[12/07 12:03:03     23s] @file 65: set var(cts_useful_skew) "true"
+[12/07 12:03:03     23s] @file 66: set var(cts_useful_skew_post_route) "true"
+[12/07 12:03:03     23s] @file 67: set var(cts_target_skew) 0
+[12/07 12:03:03     23s] @file 68:
+[12/07 12:03:03     23s] @file 69: set var(dont_use_cells) "*XL"
+[12/07 12:03:03     23s] @file 70: set var(input_activity) 0.2
+[12/07 12:03:03     23s] @file 71: set var(sequential_activity) 0.1
+[12/07 12:03:03     23s] @file 72:
+[12/07 12:03:03     23s] @file 73: # Make and the runner also read these settings with plain Tcl.
+[12/07 12:03:03     23s] @file 74: if {[llength [info commands set_default_switching_activity]]} {
+[12/07 12:03:03     23s] @@file 75: set_default_switching_activity -input_activity $var(input_activity) -sequential_activity $var(sequential_activity)
+[12/07 12:03:03     23s] 'set_default_switching_activity' finished successfully.
+[12/07 12:03:03     23s] @file 76: }
+[12/07 12:03:03     23s] @file 77:
+[12/07 12:03:03     23s] @file 78: set var(filler_cells) [list FILL1 FILL2 FILL4 FILL8 FILL16 FILL32 FILL64]
+[12/07 12:03:03     23s] @file 79:
+[12/07 12:03:03     23s] #@ End verbose source SCRIPTS/setup.tcl
+[12/07 12:03:03     23s] @file 4: source SCRIPTS/flow_procs.tcl
+[12/07 12:03:03     23s] #@ Begin verbose source SCRIPTS/flow_procs.tcl (pre)
+[12/07 12:03:03     23s] @file 1: proc require_std_cell_capacity {stage} {
+[12/07 12:03:03     23s]     global var
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     set density_report $var(reports)/$stage/check_floorplan.rpt
+[12/07 12:03:03     23s]     redirect $density_report -tee { check_floorplan -report_density }
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     set report_file [open $density_report r]
+[12/07 12:03:03     23s]     set report_text [read $report_file]
+[12/07 12:03:03     23s]     close $report_file
+[12/07 12:03:03     23s]     if {![regexp -line {^\s*Pure std cell Density\s+([0-9]+(?:\.[0-9]+)?)\s*$} $report_text -> std_cell_density]} {
+[12/07 12:03:03     23s]       puts stderr "ERROR: Standard-cell density missing from $density_report"
+[12/07 12:03:03     23s]       exit 1
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s]     if {$std_cell_density > 1.0} {
+[12/07 12:03:03     23s]       set utilization [format %.2f [expr {100.0 * $std_cell_density}]]
+[12/07 12:03:03     23s]       puts stderr "ERROR: Standard-cell utilization is ${utilization}%, above 100%. See $density_report"
+[12/07 12:03:03     23s]       exit 1
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 20:
+[12/07 12:03:03     23s] @file 21: proc require_core_containment {stage} {
+[12/07 12:03:03     23s]     global var
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     set report_dir $var(reports)/$stage
+[12/07 12:03:03     23s]     file mkdir $report_dir
+[12/07 12:03:03     23s]     redirect $report_dir/core_containment.rpt -tee {
+[12/07 12:03:03     23s]         set core_box [join [get_db current_design .core_bbox]]
+[12/07 12:03:03     23s]         lassign $core_box left bottom right top
+[12/07 12:03:03     23s]         set tolerance 1.0e-6
+[12/07 12:03:03     23s]         set violations 0
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]         foreach inst [get_db insts -if {.base_cell.base_class == core || .base_cell.base_class == block}] {
+[12/07 12:03:03     23s]             if {[get_db $inst .place_status] eq "unplaced"} {
+[12/07 12:03:03     23s]                 continue
+[12/07 12:03:03     23s]             }
+[12/07 12:03:03     23s]             set box [join [get_db $inst .bbox]]
+[12/07 12:03:03     23s]             lassign $box x1 y1 x2 y2
+[12/07 12:03:03     23s]             if {$x1 < $left - $tolerance || $y1 < $bottom - $tolerance ||
+[12/07 12:03:03     23s]                 $x2 > $right + $tolerance || $y2 > $top + $tolerance} {
+[12/07 12:03:03     23s]                 puts "ERROR: [get_db $inst .name] has bbox {$box} outside core {$core_box}"
+[12/07 12:03:03     23s]                 incr violations
+[12/07 12:03:03     23s]             }
+[12/07 12:03:03     23s]         }
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]         puts "Core box: $core_box"
+[12/07 12:03:03     23s]         puts "Placed core cells or macros outside the core: $violations"
+[12/07 12:03:03     23s]         if {$violations > 0} {
+[12/07 12:03:03     23s]             puts "ERROR: Core containment check failed."
+[12/07 12:03:03     23s]         }
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s]     if {$violations > 0} {
+[12/07 12:03:03     23s]         exit 1
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 55:
+[12/07 12:03:03     23s] @file 56: proc save_stage {stage} {
+[12/07 12:03:03     23s]     global var
+[12/07 12:03:03     23s]     if {$stage in {place cts route routeopt finish}} {
+[12/07 12:03:03     23s]         require_core_containment $stage
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s]     write_db $var(dbs)/$stage.db
+[12/07 12:03:03     23s]     report_step $stage
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     set report_dir $var(reports)/$stage
+[12/07 12:03:03     23s]     file mkdir $report_dir
+[12/07 12:03:03     23s]     redirect $report_dir/gate_count.rpt -tee { report_gate_count }
+[12/07 12:03:03     23s]     redirect $report_dir/clock_gates.rpt -tee { report_clock_gates }
+[12/07 12:03:03     23s]     redirect $report_dir/congestion.rpt -tee { report_congestion -overflow -hotspot }
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 70:
+[12/07 12:03:03     23s] @file 71: proc report_step {stage {report_dir ""}} {
+[12/07 12:03:03     23s]     global var
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     if {$report_dir eq ""} {
+[12/07 12:03:03     23s]         set report_dir $var(reports)
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     switch -glob -- [string tolower $stage] {
+[12/07 12:03:03     23s]         import* - floorplan* { set timing_args {-pre_place} }
+[12/07 12:03:03     23s]         place* - post_place - *_placeopt* - *_postplace* - *_readinputs - *_ctsspec {
+[12/07 12:03:03     23s]             set timing_args {-pre_cts}
+[12/07 12:03:03     23s]         }
+[12/07 12:03:03     23s]         cts* - *_cts - *postcts* { set timing_args {-post_cts -setup -hold} }
+[12/07 12:03:03     23s]         route* - finish* - *_via_opt* - *_wire_spread* - *_wire_widen* -
+[12/07 12:03:03     23s]         *_fillers* - *_drc_eco* - *_dmi* {
+[12/07 12:03:03     23s]             set timing_args {-post_route -setup -hold}
+[12/07 12:03:03     23s]         }
+[12/07 12:03:03     23s]         default { error "No time_design mode for stage '$stage'" }
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     file mkdir $report_dir
+[12/07 12:03:03     23s]     time_design {*}$timing_args -report_dir $report_dir -report_prefix $stage
+[12/07 12:03:03     23s]     redirect $report_dir/$stage.area.rpt -tee { report_area }
+[12/07 12:03:03     23s]     redirect $report_dir/$stage.power.rpt -tee { report_power }
+[12/07 12:03:03     23s]     create_snapshot -name $stage -categories design
+[12/07 12:03:03     23s]     report_metric -format text -out_file $report_dir/${stage}_metric.rpt
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 98:
+[12/07 12:03:03     23s] @file 99: proc report_cts_settings {step} {
+[12/07 12:03:03     23s]     global var
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     set report_dir $var(reports)/$step
+[12/07 12:03:03     23s]     file mkdir $report_dir
+[12/07 12:03:03     23s]     redirect $report_dir/cts_settings.rpt -tee {
+[12/07 12:03:03     23s]         foreach attr {
+[12/07 12:03:03     23s]             cts_buffer_cells
+[12/07 12:03:03     23s]             cts_inverter_cells
+[12/07 12:03:03     23s]             cts_logic_cells
+[12/07 12:03:03     23s]             cts_target_max_transition_time_trunk
+[12/07 12:03:03     23s]             cts_target_max_transition_time_leaf
+[12/07 12:03:03     23s]             cts_target_skew
+[12/07 12:03:03     23s]             cts_route_type_leaf
+[12/07 12:03:03     23s]             cts_route_type_trunk
+[12/07 12:03:03     23s]             cts_route_type_top
+[12/07 12:03:03     23s]         } {
+[12/07 12:03:03     23s]             puts "$step: $attr = [get_db $attr]"
+[12/07 12:03:03     23s]         }
+[12/07 12:03:03     23s]     }
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] @file 120:
+[12/07 12:03:03     23s] @file 121: proc report_step_clocks {step} {
+[12/07 12:03:03     23s]     global var
+[12/07 12:03:03     23s] 
+[12/07 12:03:03     23s]     set report_dir $var(reports)/$var(stage)
+[12/07 12:03:03     23s]     file mkdir $report_dir
+[12/07 12:03:03     23s]     redirect $report_dir/${step}_clocks.rpt -tee { report_clocks }
+[12/07 12:03:03     23s]     redirect $report_dir/${step}_clock_trees.rpt -tee { report_clock_trees }
+[12/07 12:03:03     23s]     redirect $report_dir/${step}_skew_groups.rpt -tee { report_skew_groups }
+[12/07 12:03:03     23s] }
+[12/07 12:03:03     23s] #@ End verbose source SCRIPTS/flow_procs.tcl
+[12/07 12:03:03     23s] @file 5:
+[12/07 12:03:03     23s] @file 6: set var(stage) "floorplan"
+[12/07 12:03:03     23s] @file 7:
+[12/07 12:03:03     23s] @file 8: file mkdir $var(reports)/$var(stage)
+[12/07 12:03:03     23s] @@file 9: read_db $var(dbs)/import.db
+[12/07 12:03:03     23s] report_message: '-start_cmd/-end_cmd' can not be nested. Interior calls do nothing. Ignore.
+[12/07 12:03:03     23s] #% Begin load design ... (date=12/07 12:03:03, mem=1944.6M)
+[12/07 12:03:04     24s] Loading design 'DTMF_CHIP' saved by 'Innovus' '25.12-s079_1' on 'Mon Dec 7 12:02:29 2026'.
+[12/07 12:03:04     24s] Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib' ...
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'input_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'input_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'output_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'output_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_rise' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_fall' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_rise' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_fall' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib, Line 53)
+[12/07 12:03:04     24s] Read 1 cells in library 'rom_512x16A' 
+[12/07 12:03:04     24s] Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib' ...
+[12/07 12:03:04     24s] **WARN: (TECHLIB-1177):	'index_2' defined in 'lu_table_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib, Line 735)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-1177):	'index_2' defined in 'power_lut_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib, Line 741)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-302):	No function defined for cell 'PVSS1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib)
+[12/07 12:03:04     24s] **WARN: (TECHLIB-302):	No function defined for cell 'PVDD1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib)
+[12/07 12:03:04     24s] Read 4 cells in library 'tpz973g' 
+[12/07 12:03:04     24s] Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_256x16A_slow_syn.lib' ...
+[12/07 12:03:04     24s] Read 1 cells in library 'ram_256x16A' 
+[12/07 12:03:04     24s] Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_128x16A_slow_syn.lib' ...
+[12/07 12:03:04     24s] Read 1 cells in library 'ram_128x16A' 
+[12/07 12:03:04     24s] Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/slow.lib' ...
+[12/07 12:03:05     25s] **WARN: (TECHLIB-302):	No function defined for cell 'HOLDX1'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/slow.lib)
+[12/07 12:03:05     25s] Read 462 cells in library 'tsmc18' 
+[12/07 12:03:05     25s] Reading default_libset_max timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/pllclk_slow.lib' ...
+[12/07 12:03:05     25s] Read 1 cells in library 'pllclk' 
+[12/07 12:03:05     25s] Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_256x16A_fast_syn.lib' ...
+[12/07 12:03:05     25s] Read 1 cells in library 'ram_256x16A' 
+[12/07 12:03:05     25s] Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/pllclk_fast.lib' ...
+[12/07 12:03:05     25s] Read 1 cells in library 'pllclk' 
+[12/07 12:03:05     25s] Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/ram_128x16A_fast_syn.lib' ...
+[12/07 12:03:05     25s] Read 1 cells in library 'ram_128x16A' 
+[12/07 12:03:05     25s] Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/fast.lib' ...
+[12/07 12:03:05     26s] **WARN: (TECHLIB-302):	No function defined for cell 'HOLDX1'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/fast.lib)
+[12/07 12:03:06     26s] Read 470 cells in library 'tsmc18' 
+[12/07 12:03:06     26s] Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib' ...
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'input_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'input_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'output_threshold_pct_rise' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'output_threshold_pct_fall' not specified in the library, using .lib default of '50%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_rise' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'slew_lower_threshold_pct_fall' not specified in the library, using .lib default of '20%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_rise' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-9108):	 'slew_upper_threshold_pct_fall' not specified in the library, using .lib default of '80%'. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/rom_512x16A_fast_syn.lib, Line 53)
+[12/07 12:03:06     26s] Read 1 cells in library 'rom_512x16A' 
+[12/07 12:03:06     26s] Reading default_libset_min timing library '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib' ...
+[12/07 12:03:06     26s] **WARN: (TECHLIB-1177):	'index_2' defined in 'lu_table_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib, Line 735)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-1177):	'index_2' defined in 'power_lut_template' group should have at least '2' float values. This may lead to undesirable analysis results. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib, Line 741)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-302):	No function defined for cell 'PVSS1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib)
+[12/07 12:03:06     26s] **WARN: (TECHLIB-302):	No function defined for cell 'PVDD1DGZ'. The cell will only be used for analysis. (File /data/tresemi/workspace/student_tresemi34/project_dtmf_density/pdks/tsmc18_1p6m/timing_models/tpz973gbc-lite_fast.lib)
+[12/07 12:03:06     26s] Read 4 cells in library 'tpz973g' 
+[12/07 12:03:06     26s] Ending "PreSetAnalysisView" (total cpu=0:00:01.8, real=0:00:02.0, peak res=2035.1M, current mem=1963.3M)
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/lef/tech.lef ...
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/lef/stdcells.lef ...
+[12/07 12:03:06     26s] Set DBUPerIGU to M2 pitch 1320.
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/lef/pads.lef ...
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] Loading LEF file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/lef/macros.lef ...
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[0]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[10]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[11]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[12]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[13]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[14]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[15]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[1]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[2]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[3]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[4]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[5]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[6]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[7]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[8]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[9]' in macro 'rom_512x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[0]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[10]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[11]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-201):	Pin 'Q[12]' in macro 'ram_256x16A' has no ANTENNADIFFAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-201' for more detail.
+[12/07 12:03:06     26s] **WARN: (EMS-27):	Message (IMPLF-201) has exceeded the current message display limit of 20.
+[12/07 12:03:06     26s] To increase the message display limit, refer to the product command reference manual.
+[12/07 12:03:06     26s] **WARN: (IMPLF-200):	Pin 'PAD' in macro 'PDB04DGZ' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-200' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-200):	Pin 'OEN' in macro 'PDB04DGZ' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-200' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-200):	Pin 'I' in macro 'PDB04DGZ' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-200' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPLF-200):	Pin 'A' in macro 'ANTENNA' has no ANTENNAGATEAREA value defined. The library data is incomplete and some process antenna rules will not be checked correctly.
+[12/07 12:03:06     26s] Type 'man IMPLF-200' for more detail.
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] ##  Check design process and node:  
+[12/07 12:03:06     26s] ##  Both design process and tech node are not set.
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] Loading view definition file from /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/viewDefinition.tcl
+[12/07 12:03:06     26s] % Begin Load netlist data ... (date=12/07 12:03:06, mem=1974.6M)
+[12/07 12:03:06     26s] *** Begin netlist parsing (mem=1974.6M) ***
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'rom_512x16A' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'rom_512x16A' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] Pin 'VSS' of cell 'PVSS1DGZ' is declared as power/ground in LEF but as signal in timing library.  Treat it as power/ground.
+[12/07 12:03:06     26s] Pin 'VDD' of cell 'PVDD1DGZ' is declared as power/ground in LEF but as signal in timing library.  Treat it as power/ground.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'ram_256x16A' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'ram_256x16A' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'ram_128x16A' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'ram_128x16A' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR3X4' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR3X4' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR3X2' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR3X2' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2XL' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2XL' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2X4' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2X4' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2X2' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2X2' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XOR2X1' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XOR2X1' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VSS' of cell 'XNOR3X4' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (IMPVL-159):	Pin 'VDD' of cell 'XNOR3X4' is defined in LEF but not in the timing library.
+[12/07 12:03:06     26s] Type 'man IMPVL-159' for more detail.
+[12/07 12:03:06     26s] **WARN: (EMS-27):	Message (IMPVL-159) has exceeded the current message display limit of 20.
+[12/07 12:03:06     26s] To increase the message display limit, refer to the product command reference manual.
+[12/07 12:03:06     26s] Created 478 new cells from 12 timing libraries.
+[12/07 12:03:06     26s] Reading netlist ...
+[12/07 12:03:06     26s] Backslashed names will retain backslash and a trailing blank character.
+[12/07 12:03:06     26s] Reading verilogBinary netlist '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.v.bin'
+[12/07 12:03:06     26s] 
+[12/07 12:03:06     26s] *** Memory Usage v#3 (Current mem = 1992.625M, initial mem = 983.770M) ***
+[12/07 12:03:06     26s] *** End netlist parsing (cpu=0:00:00.0, real=0:00:00.0, mem=1992.6M) ***
+[12/07 12:03:06     26s] % End Load netlist data ... (date=12/07 12:03:06, total cpu=0:00:00.1, real=0:00:00.0, peak res=1992.0M, current mem=1992.0M)
+[12/07 12:03:06     26s] Set top cell to DTMF_CHIP.
+[12/07 12:03:06     26s] Hooked 948 DB cells to tlib cells.
+[12/07 12:03:06     26s] ** Removed 8 unused lib cells.
+[12/07 12:03:06     26s] Ending "BindLib:" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2003.0M, current mem=2003.0M)
+[12/07 12:03:06     26s] Starting recursive module instantiation check.
+[12/07 12:03:06     26s] No recursion found.
+[12/07 12:03:06     26s] Building hierarchical netlist for Cell DTMF_CHIP ...
+[12/07 12:03:06     26s] ***** UseNewTieNetMode *****.
+[12/07 12:03:06     27s] *** Netlist is unique.
+[12/07 12:03:06     27s] Setting Std. cell height to 10080 DBU (smallest netlist inst).
+[12/07 12:03:06     27s] ** info: there are 985 modules.
+[12/07 12:03:06     27s] ** info: there are 5906 stdCell insts.
+[12/07 12:03:06     27s] ** info: there are 5906 stdCell insts with at least one signal pin.
+[12/07 12:03:06     27s] ** info: there are 71 Pad insts.
+[12/07 12:03:06     27s] ** info: there are 4 macros.
+[12/07 12:03:06     27s] 
+[12/07 12:03:06     27s] *** Memory Usage v#3 (Current mem = 2039.352M, initial mem = 983.770M) ***
+[12/07 12:03:06     27s] *info: set bottom ioPad orient R0
+[12/07 12:03:06     27s] Initializing I/O assignment ...
+[12/07 12:03:06     27s] **WARN: (IMPFP-3961):	The techSite 'corner' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+[12/07 12:03:06     27s] Type 'man IMPFP-3961' for more detail.
+[12/07 12:03:06     27s] **WARN: (IMPFP-3961):	The techSite 'pad' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+[12/07 12:03:06     27s] Type 'man IMPFP-3961' for more detail.
+[12/07 12:03:06     27s] Horizontal Layer M1 offset = 560 (derived)
+[12/07 12:03:06     27s] Vertical Layer M2 offset = 660 (derived)
+[12/07 12:03:06     27s] Start create_tracks
+[12/07 12:03:06     27s] Generated pitch 0.99 in Metal6 is different from 1.32 defined in technology file in preferred direction.
+[12/07 12:03:06     27s] Generated pitch 0.56 in Metal5 is different from 1.12 defined in technology file in preferred direction.
+[12/07 12:03:07     27s] Extraction setup Delayed 
+[12/07 12:03:07     27s] *Info: initialize multi-corner CTS.
+[12/07 12:03:07     27s] Ending "SetAnalysisView" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2472.6M, current mem=2042.2M)
+[12/07 12:03:07     27s] Tech dependent Parameter, Build TLibAnalyzer for: cellAreaConsiderPadding
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign Begin ...
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATXL complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATX4 complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATX2 complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATX1 complicate code: 9
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRX1 complicate code: 30.1
+[12/07 12:03:07     27s] SB Latch Setting to complicate: RF2R1WX2 complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: RF1R1WX2 complicate code: 9
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRX1 complicate code: 30.1
+[12/07 12:03:07     27s] Summary for sequential cells identification: 
+[12/07 12:03:07     27s]   Identified SBFF number: 116
+[12/07 12:03:07     27s]   Identified MBFF number: 0
+[12/07 12:03:07     27s]   Identified SB Latch number: 32
+[12/07 12:03:07     27s]   Identified MB Latch number: 0
+[12/07 12:03:07     27s]   Not identified SBFF number: 24
+[12/07 12:03:07     27s]   Not identified MBFF number: 0
+[12/07 12:03:07     27s]   Not identified SB Latch number: 6
+[12/07 12:03:07     27s]   Not identified MB Latch number: 0
+[12/07 12:03:07     27s]   Number of sequential cells which are not FFs: 0
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign End ...
+[12/07 12:03:07     27s] Total number of combinational cells: 266
+[12/07 12:03:07     27s] Total number of sequential cells: 178
+[12/07 12:03:07     27s] Total number of tristate cells: 18
+[12/07 12:03:07     27s] Total number of level shifter cells: 0
+[12/07 12:03:07     27s] Total number of power gating cells: 0
+[12/07 12:03:07     27s] Total number of isolation cells: 0
+[12/07 12:03:07     27s] Total number of power switch cells: 0
+[12/07 12:03:07     27s] Total number of pulse generator cells: 0
+[12/07 12:03:07     27s] Total number of always on buffers: 0
+[12/07 12:03:07     27s] Total number of retention cells: 0
+[12/07 12:03:07     27s] Total number of physical cells: 0
+[12/07 12:03:07     27s] List of usable buffers: CLKBUFXL CLKBUFX3 CLKBUFX2 CLKBUFX1 BUFXL BUFX3 BUFX2 BUFX1 CLKBUFX4 BUFX4 CLKBUFX8 BUFX8 BUFX12 BUFX16 CLKBUFX12 BUFX20 CLKBUFX16 CLKBUFX20
+[12/07 12:03:07     27s] Total number of usable buffers: 18
+[12/07 12:03:07     27s] List of unusable buffers:
+[12/07 12:03:07     27s] Total number of unusable buffers: 0
+[12/07 12:03:07     27s] List of usable inverters: RFRDX2 RFRDX1 RFRDX4 INVXL INVX1 INVX2 CLKINVXL CLKINVX3 CLKINVX2 CLKINVX1 INVX4 INVX3 CLKINVX4 INVX8 CLKINVX8 INVX12 INVX16 INVX20 CLKINVX12 CLKINVX16 CLKINVX20
+[12/07 12:03:07     27s] Total number of usable inverters: 21
+[12/07 12:03:07     27s] List of unusable inverters:
+[12/07 12:03:07     27s] Total number of unusable inverters: 0
+[12/07 12:03:07     27s] List of identified usable delay cells: DLY2X1 DLY1X1 DLY4X1 DLY3X1
+[12/07 12:03:07     27s] Total number of identified usable delay cells: 4
+[12/07 12:03:07     27s] List of identified unusable delay cells:
+[12/07 12:03:07     27s] Total number of identified unusable delay cells: 0
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Deleting Cell Server Begin ...
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Deleting Cell Server End ...
+[12/07 12:03:07     27s] Ending "Cell type marking" (total cpu=0:00:00.1, real=0:00:00.0, peak res=2502.2M, current mem=2501.5M)
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign Begin ...
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATXL complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATX4 complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATX2 complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: TTLATX1 complicate code: 9
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: SEDFFTRX1 complicate code: 30.1
+[12/07 12:03:07     27s] SB Latch Setting to complicate: RF2R1WX2 complicate code: 9
+[12/07 12:03:07     27s] SB Latch Setting to complicate: RF1R1WX2 complicate code: 9
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFSRX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: JKFFRX1 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRXL complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRX4 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRX2 complicate code: 30.1
+[12/07 12:03:07     27s] SBFF Setting to complicate: EDFFTRX1 complicate code: 30.1
+[12/07 12:03:07     27s] Summary for sequential cells identification: 
+[12/07 12:03:07     27s]   Identified SBFF number: 116
+[12/07 12:03:07     27s]   Identified MBFF number: 0
+[12/07 12:03:07     27s]   Identified SB Latch number: 32
+[12/07 12:03:07     27s]   Identified MB Latch number: 0
+[12/07 12:03:07     27s]   Not identified SBFF number: 24
+[12/07 12:03:07     27s]   Not identified MBFF number: 0
+[12/07 12:03:07     27s]   Not identified SB Latch number: 6
+[12/07 12:03:07     27s]   Not identified MB Latch number: 0
+[12/07 12:03:07     27s]   Number of sequential cells which are not FFs: 0
+[12/07 12:03:07     27s]  Visiting view : default_analysis_view_setup
+[12/07 12:03:07     27s]    : PowerDomain = none : Weighted F : unweighted  = 52.70 (1.000) with rcCorner = 0
+[12/07 12:03:07     27s]    : PowerDomain = none : Weighted F : unweighted  = 47.30 (1.000) with rcCorner = -1
+[12/07 12:03:07     27s]  Visiting view : default_analysis_view_hold
+[12/07 12:03:07     27s]    : PowerDomain = none : Weighted F : unweighted  = 25.40 (1.000) with rcCorner = 0
+[12/07 12:03:07     27s]    : PowerDomain = none : Weighted F : unweighted  = 22.80 (1.000) with rcCorner = -1
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Creating Cell Server ...(0, 0, 0, 0) in restoreDesign End ...
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Deleting Cell Server Begin ...
+[12/07 12:03:07     27s] 
+[12/07 12:03:07     27s] TimeStamp Deleting Cell Server End ...
+[12/07 12:03:07     27s] **WARN: (IMPSYC-2):	Timing information is not defined for cell PCORNERDG; Check the timing library (.lib) file and make sure the timing information exists for the cell and you can run the checkTimingLibrary command to verify if the timing library has complete information after the design is loaded.
+[12/07 12:03:07     27s] Type 'man IMPSYC-2' for more detail.
+[12/07 12:03:07     27s] Reading floorplan file - /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.fp.gz (mem = 2507.2M).
+[12/07 12:03:07     27s] % Begin Load floorplan data ... (date=12/07 12:03:07, mem=2503.1M)
+[12/07 12:03:07     27s] *info: reset 6467 existing net BottomPreferredLayer and AvoidDetour
+[12/07 12:03:07     27s] Deleting old partition specification.
+[12/07 12:03:07     27s]  ... processed partition successfully.
+[12/07 12:03:07     27s] Reading binary special route file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.fp.spr.gz (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:02:27 2026, version: 1)
+[12/07 12:03:07     27s] Convert 0 swires and 0 svias from compressed groups
+[12/07 12:03:07     27s] 0 swires and 0 svias were compressed
+[12/07 12:03:07     27s] 0 swires and 0 svias were decompressed from small or sparse groups
+[12/07 12:03:08     27s] Ending "Read special route file" (total cpu=0:00:00.1, real=0:00:01.0, peak res=2507.2M, current mem=2507.2M)
+[12/07 12:03:08     27s] There are 71 io inst loaded
+[12/07 12:03:08     27s] Extracting standard cell pins and blockage ...... 
+[12/07 12:03:08     27s] Pin and blockage extraction finished
+[12/07 12:03:08     27s] Delete all existing relative floorplan constraints.
+[12/07 12:03:08     27s] % End Load floorplan data ... (date=12/07 12:03:08, total cpu=0:00:00.1, real=0:00:01.0, peak res=2507.4M, current mem=2507.4M)
+[12/07 12:03:08     27s] Reading congestion map file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.route.congmap.gz ...
+[12/07 12:03:08     28s] % Begin Load SymbolTable ... (date=12/07 12:03:08, mem=2508.0M)
+[12/07 12:03:08     28s] % End Load SymbolTable ... (date=12/07 12:03:08, total cpu=0:00:00.1, real=0:00:00.0, peak res=2509.0M, current mem=2509.0M)
+[12/07 12:03:08     28s] Loading place ...
+[12/07 12:03:08     28s] % Begin Load placement data ... (date=12/07 12:03:08, mem=2508.2M)
+[12/07 12:03:08     28s] Reading placement file - /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.place.gz.
+[12/07 12:03:08     28s] ** Reading stdCellPlacement_binary (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:02:28 2026, version# 2) ...
+[12/07 12:03:08     28s] Read Views for adaptive view pruning ...
+[12/07 12:03:08     28s] Read 0 views from Binary DB for adaptive view pruning
+[12/07 12:03:08     28s] *** Completed restorePlace (cpu=0:00:00.0 real=0:00:00.0 mem=2508.5M) ***
+[12/07 12:03:08     28s] Total net length = 6.160e+00 (3.080e+00 3.080e+00) (ext = 0.000e+00)
+[12/07 12:03:08     28s] % End Load placement data ... (date=12/07 12:03:08, total cpu=0:00:00.1, real=0:00:00.0, peak res=2508.7M, current mem=2508.7M)
+[12/07 12:03:08     28s] % Begin Load routing data ... (date=12/07 12:03:08, mem=2508.8M)
+[12/07 12:03:08     28s] Reading routing file - /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.route.gz.
+[12/07 12:03:08     28s] Reading Innovus routing data (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:02:28 2026 Format: 23.1) ...
+[12/07 12:03:08     28s] *** Total 6276 nets are successfully restored.
+[12/07 12:03:08     28s] *** Completed restoreRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2509.1M) ***
+[12/07 12:03:08     28s] % End Load routing data ... (date=12/07 12:03:08, total cpu=0:00:00.1, real=0:00:00.0, peak res=2508.8M, current mem=2508.1M)
+[12/07 12:03:08     28s] TAT_INFO: ::restoreCongMap REAL = 0 : CPU = 0 : MEM = 0.
+[12/07 12:03:08     28s] Reading property file /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.prop
+[12/07 12:03:08     28s] *** Completed restoreProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2511.3M) ***
+[12/07 12:03:08     28s] eee: Design meta data check started
+[12/07 12:03:08     28s] eee: Design meta data check completed
+[12/07 12:03:08     28s] Loading preRoute extraction data from directory '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/extraction/' ...
+[12/07 12:03:08     28s] Extraction setup Started for TopCell DTMF_CHIP 
+[12/07 12:03:08     28s] Initializing multi-corner RC extraction with 1 active RC Corners ...
+[12/07 12:03:08     28s] eee: __QRC_SADV_USE_LE__ is set 0
+[12/07 12:03:08     28s] Captable file(s) not specified in multi-corner setup. PreRoute extraction will use technology file. For post_route extraction, default value for effort level would be 'medium' and effort level 'low' would not be allowed.
+[12/07 12:03:09     28s] Generating auto layer map file.
+[12/07 12:03:09     28s] eee:  LayerId	    Name	QrcTechId	QrcTechName	Type
+[12/07 12:03:09     28s] eee:        1	  Metal1	        6	    metal_1	Metal          
+[12/07 12:03:09     28s] eee:       34	   Via12	        7	      via_1	Via            
+[12/07 12:03:09     28s] eee:        2	  Metal2	        8	    metal_2	Metal          
+[12/07 12:03:09     28s] eee:       35	   Via23	        9	      via_2	Via            
+[12/07 12:03:09     28s] eee:        3	  Metal3	       10	    metal_3	Metal          
+[12/07 12:03:09     28s] eee:       36	   Via34	       11	      via_3	Via            
+[12/07 12:03:09     28s] eee:        4	  Metal4	       12	    metal_4	Metal          
+[12/07 12:03:09     28s] eee:       37	   Via45	       13	      via_4	Via            
+[12/07 12:03:09     28s] eee:        5	  Metal5	       14	    metal_5	Metal          
+[12/07 12:03:09     28s] eee:       38	   Via56	       15	      via_5	Via            
+[12/07 12:03:09     28s] eee:        6	  Metal6	       16	    metal_6	Metal          
+[12/07 12:03:09     28s] eee: TechFile: /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch
+[12/07 12:03:09     28s] eee: HoWee  : 0 0 0 0 0 0 
+[12/07 12:03:09     28s] eee: Erosn  : 0 0 0 0 0 0 
+[12/07 12:03:09     28s] eee: nrColor: 0 0 0 0 0 0 
+[12/07 12:03:09     28s] eee: Save / Restore of RC patterns enabled 
+[12/07 12:03:09     28s] eee: Pattern meta data check started
+[12/07 12:03:09     28s] eee: Pattern meta data check completed
+[12/07 12:03:09     28s] eee: Pattern data restore started
+[12/07 12:03:09     28s] Loading preRoute extracted patterns from file '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP.techData.gz' ...
+[12/07 12:03:09     28s] eee: Pattern data restore completed
+[12/07 12:03:09     28s] Completed (cpu: 0:00:00.3 real: 0:00:01.0)
+[12/07 12:03:09     28s] Set Shrink Factor to 1.00000
+[12/07 12:03:09     28s] Summary of Active RC-Corners : 
+[12/07 12:03:09     28s]  
+[12/07 12:03:09     28s]  Analysis View: default_analysis_view_setup
+[12/07 12:03:09     28s]     RC-Corner Name        : default_rc_corner_worst
+[12/07 12:03:09     28s]     RC-Corner Index       : 0
+[12/07 12:03:09     28s]     RC-Corner Temperature : 25 Celsius
+[12/07 12:03:09     28s]     RC-Corner Cap Table   : ''
+[12/07 12:03:09     28s]     RC-Corner PreRoute Res Factor         : 1
+[12/07 12:03:09     28s]     RC-Corner PreRoute Cap Factor         : 1
+[12/07 12:03:09     28s] eee: escapedRCCornerName (default_rc_corner_worst)
+[12/07 12:03:09     28s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[12/07 12:03:09     28s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[12/07 12:03:09     28s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[12/07 12:03:09     28s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+[12/07 12:03:09     28s]     RC-Corner Technology file: '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch'
+[12/07 12:03:09     28s]  
+[12/07 12:03:09     28s]  Analysis View: default_analysis_view_hold
+[12/07 12:03:09     28s]     RC-Corner Name        : default_rc_corner_worst
+[12/07 12:03:09     28s]     RC-Corner Index       : 0
+[12/07 12:03:09     28s]     RC-Corner Temperature : 25 Celsius
+[12/07 12:03:09     28s]     RC-Corner Cap Table   : ''
+[12/07 12:03:09     28s]     RC-Corner PreRoute Res Factor         : 1
+[12/07 12:03:09     28s]     RC-Corner PreRoute Cap Factor         : 1
+[12/07 12:03:09     28s]     RC-Corner PostRoute Res Factor        : 1 {1 1 1}
+[12/07 12:03:09     28s]     RC-Corner PostRoute Cap Factor        : 1 {1 1 1}
+[12/07 12:03:09     28s]     RC-Corner PostRoute XCap Factor       : 1 {1 1 1}
+[12/07 12:03:09     28s]     RC-Corner PreRoute Clock Res Factor   : 1	[Derived from postRoute_res (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PreRoute Clock Cap Factor   : 1	[Derived from postRoute_cap (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PostRoute Clock Cap Factor  : 1 {1 1 1} 	[Derived from postRoute_cap (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PostRoute Clock Res Factor  : 1 {1 1 1} 	[Derived from postRoute_res (effortLevel low)]
+[12/07 12:03:09     28s]     RC-Corner PostRoute Clock coupling capacitance Factor : 1 {1 1 1} 
+[12/07 12:03:09     28s]     RC-Corner Technology file: '/data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch'
+[12/07 12:03:09     28s] eee: RC Grid memory allocated = 48672 (26 X 26 X 6 X 12b)
+[12/07 12:03:09     28s] eee: Grid density data restore started
+[12/07 12:03:09     28s] eee: Grid density data restore completed
+[12/07 12:03:09     28s] eee: pegSigSF=1.070000
+[12/07 12:03:09     28s] eee: Blockage data restore started... [12/07 12:03:09     28s] Restored Grid density data
+[12/07 12:03:09     28s] Initializing multi-corner resistance tables ...
+completed.
+[12/07 12:03:09     28s] eee: Grid unit RC data restore started
+[12/07 12:03:09     28s] eee:     Restore started for corner default_rc_corner_worst
+[12/07 12:03:09     28s] eee:         Current session: default_rc_corner_worst Tech: /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/libs/mmmc/default_rc_corner_worst/t018s6mm.tch 25.000000 1.000000 1.000000 
+[12/07 12:03:09     28s] eee:         Saved   session: default_rc_corner_worst Tech: pdks/tsmc18_1p6m/rc_tech_files/t018s6mm.tch 25.000000 1.000000 1.000000 
+[12/07 12:03:09     28s] eee:     Restore completed for corner default_rc_corner_worst
+[12/07 12:03:09     28s] eee: Grid unit RC data restore completed
+[12/07 12:03:09     28s] eee: l=1 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/07 12:03:09     28s] eee: l=2 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/07 12:03:09     28s] eee: l=3 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/07 12:03:09     28s] eee: l=4 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/07 12:03:09     28s] eee: l=5 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/07 12:03:09     28s] eee: l=6 avDens=0.000000 usedTrk=0.000000 availTrk=0.000000 sigTrk=0.000000
+[12/07 12:03:09     28s] {RT default_rc_corner_worst 0 2 6  {5 0} 1}
+[12/07 12:03:09     28s] eee: LAM-FP: thresh=1 ; dimX=2240.330357 ; dimY=2225.642857 ; multX=1.000000 ; multY=1.000000 ; minP=1120 ; fpMult=1.000000 ;
+[12/07 12:03:09     28s] eee: LAM: n=40 LLS=2-3 HLS=3-5 rDens=0.000000 uaWl=0.000000 uaWlH=0.000000 aWlH=0.000000 lMod=0 pMax=0.850000 pMod=82 pModAss=50 wcR=0.566400 crit=0.000000 siPrev=0 newSi=0.000000 wHLS=1.416000 viaL=0.000000 shortMod=0.000000 fModUnas=0.000000 fModAs=0.000000 pDens=0.500000 
+[12/07 12:03:09     28s] eee: dbu = 2000, Design = [ll(0.000000, 0.000000) ur(1254.585000, 1246.360000)], Layers = [f(6) b(0)], Grid size = 50.400000 um, Grid Dim = (25 X 25)
+[12/07 12:03:09     28s] eee: Metal Layers Info:
+[12/07 12:03:09     28s] eee: +----------+-----+---------+---------+---------+--------+--------+---+---+----+
+[12/07 12:03:09     28s] eee: |   Layer  |  Id |    W    |    S    |    P    |   uC   |   uR   | D | T | wS |
+[12/07 12:03:09     28s] eee: +----------+-----+---------+---------+---------+--------+--------+---+---+----+
+[12/07 12:03:09     28s] eee: |   Metal1 |   1 |   0.230 |   0.230 |   0.560 |  0.203 |   0.34 | H | 0 |  1 |
+[12/07 12:03:09     28s] eee: |   Metal2 |   2 |   0.280 |   0.280 |   0.660 |  0.194 |   0.28 | V | 0 |  1 |
+[12/07 12:03:09     28s] eee: |   Metal3 |   3 |   0.280 |   0.280 |   0.560 |  0.236 |   0.28 | H | 0 |  1 |
+[12/07 12:03:09     28s] eee: |   Metal4 |   4 |   0.280 |   0.280 |   0.660 |  0.199 |   0.28 | V | 0 |  1 |
+[12/07 12:03:09     28s] eee: |   Metal5 |   5 |   0.280 |   0.280 |   0.560 |  0.233 |   0.28 | H | 0 |  1 |
+[12/07 12:03:09     28s] eee: |   Metal6 |   6 |   0.440 |   0.460 |   0.990 |  0.291 |   0.08 | V | 0 |  1 |
+[12/07 12:03:09     28s] eee: +----------+-----+---------+---------+---------+--------+--------+---+---+----+
+[12/07 12:03:09     28s] eee: uC/uR for corner default_rc_corner_worst, min-width/min-spacing, 30 perc over/under densities.
+[12/07 12:03:09     28s] eee: +-----------------------NDR Info-----------------------+
+[12/07 12:03:09     28s] eee: NDR Count = 0, Fake NDR = 0
+[12/07 12:03:09     28s] Restore PreRoute all RC Grid data successful.[12/07 12:03:09     28s] Default value for post_route extraction mode's extract_rc_effort_level (extract_rc_effort_level option of set_db) changed to 'medium'.
+[12/07 12:03:09     28s] Start generating vias ..
+### import design signature (1): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1 inst_orient=1 via=521139759 routing_via=1 timing=1 sns=1 ppa_info=1
+[12/07 12:03:09     28s] #Skip building auto via since it is not turned on.
+[12/07 12:03:09     28s] Extracting standard cell pins and blockage ...... 
+[12/07 12:03:09     28s] Pin and blockage extraction finished
+[12/07 12:03:09     28s] Via generation completed.
+[12/07 12:03:09     28s] % Begin Load power constraints ... (date=12/07 12:03:09, mem=2540.5M)
+[12/07 12:03:09     28s] source /data/tresemi/workspace/student_tresemi34/project_dtmf_density/dbs/import.db/DTMF_CHIP_power_constraints.tcl
+[12/07 12:03:09     28s] 'set_default_switching_activity' finished successfully.
+[12/07 12:03:09     28s] % End Load power constraints ... (date=12/07 12:03:09, total cpu=0:00:00.1, real=0:00:00.0, peak res=2565.0M, current mem=2565.0M)
+[12/07 12:03:09     28s] % Begin load AAE data ... (date=12/07 12:03:09, mem=2615.2M)
+[12/07 12:03:10     29s] AAE DB initialization (MEM=2637.363281 CPU=0:00:00.0 REAL=0:00:00.0) 
+[12/07 12:03:10     29s] % End load AAE data ... (date=12/07 12:03:10, total cpu=0:00:00.6, real=0:00:01.0, peak res=2637.5M, current mem=2637.5M)
+[12/07 12:03:10     29s] 
+[12/07 12:03:10     29s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign Begin ...
+[12/07 12:03:10     29s] SB Latch Setting to complicate: TTLATXL complicate code: 9
+[12/07 12:03:10     29s] SB Latch Setting to complicate: TTLATX4 complicate code: 9
+[12/07 12:03:10     29s] SB Latch Setting to complicate: TTLATX2 complicate code: 9
+[12/07 12:03:10     29s] SB Latch Setting to complicate: TTLATX1 complicate code: 9
+[12/07 12:03:10     29s] SBFF Setting to complicate: SEDFFTRXL complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: SEDFFTRX4 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: SEDFFTRX2 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: SEDFFTRX1 complicate code: 30.1
+[12/07 12:03:10     29s] SB Latch Setting to complicate: RF2R1WX2 complicate code: 9
+[12/07 12:03:10     29s] SB Latch Setting to complicate: RF1R1WX2 complicate code: 9
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFXL complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFX4 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFX2 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFX1 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSXL complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSX4 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSX2 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSX1 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSRXL complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSRX4 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSRX2 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFSRX1 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFRXL complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFRX4 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFRX2 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: JKFFRX1 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: EDFFTRXL complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: EDFFTRX4 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: EDFFTRX2 complicate code: 30.1
+[12/07 12:03:10     29s] SBFF Setting to complicate: EDFFTRX1 complicate code: 30.1
+[12/07 12:03:10     29s] Summary for sequential cells identification: 
+[12/07 12:03:10     29s]   Identified SBFF number: 116
+[12/07 12:03:10     29s]   Identified MBFF number: 0
+[12/07 12:03:10     29s]   Identified SB Latch number: 32
+[12/07 12:03:10     29s]   Identified MB Latch number: 0
+[12/07 12:03:10     29s]   Not identified SBFF number: 24
+[12/07 12:03:10     29s]   Not identified MBFF number: 0
+[12/07 12:03:10     29s]   Not identified SB Latch number: 6
+[12/07 12:03:10     29s]   Not identified MB Latch number: 0
+[12/07 12:03:10     29s]   Number of sequential cells which are not FFs: 0
+[12/07 12:03:10     29s] 
+[12/07 12:03:10     29s] TimeStamp Creating Cell Server ...(0, 1, 1, 1) in restoreDesign End ...
+[12/07 12:03:10     29s] Total number of combinational cells: 266
+[12/07 12:03:10     29s] Total number of sequential cells: 178
+[12/07 12:03:10     29s] Total number of tristate cells: 18
+[12/07 12:03:10     29s] Total number of level shifter cells: 0
+[12/07 12:03:10     29s] Total number of power gating cells: 0
+[12/07 12:03:10     29s] Total number of isolation cells: 0
+[12/07 12:03:10     29s] Total number of power switch cells: 0
+[12/07 12:03:10     29s] Total number of pulse generator cells: 0
+[12/07 12:03:10     29s] Total number of always on buffers: 0
+[12/07 12:03:10     29s] Total number of retention cells: 0
+[12/07 12:03:10     29s] Total number of physical cells: 0
+[12/07 12:03:10     29s] List of usable buffers: CLKBUFXL CLKBUFX3 CLKBUFX2 CLKBUFX1 BUFXL BUFX3 BUFX2 BUFX1 CLKBUFX4 BUFX4 CLKBUFX8 BUFX8 BUFX12 BUFX16 CLKBUFX12 BUFX20 CLKBUFX16 CLKBUFX20
+[12/07 12:03:10     29s] Total number of usable buffers: 18
+[12/07 12:03:10     29s] List of unusable buffers:
+[12/07 12:03:10     29s] Total number of unusable buffers: 0
+[12/07 12:03:10     29s] List of usable inverters: INVXL INVX1 INVX2 CLKINVXL CLKINVX3 CLKINVX2 CLKINVX1 INVX4 INVX3 CLKINVX4 INVX8 CLKINVX8 INVX12 INVX16 INVX20 CLKINVX12 CLKINVX16 CLKINVX20
+[12/07 12:03:10     29s] Total number of usable inverters: 18
+[12/07 12:03:10     29s] List of unusable inverters: RFRDX2 RFRDX1 RFRDX4
+[12/07 12:03:10     29s] Total number of unusable inverters: 3
+[12/07 12:03:10     29s] List of identified usable delay cells: DLY2X1 DLY1X1 DLY4X1 DLY3X1
+[12/07 12:03:10     29s] Total number of identified usable delay cells: 4
+[12/07 12:03:10     29s] List of identified unusable delay cells:
+[12/07 12:03:10     29s] Total number of identified unusable delay cells: 0
+[12/07 12:03:10     29s] 
+[12/07 12:03:10     29s] TimeStamp Deleting Cell Server Begin ...
+[12/07 12:03:10     29s] 
+[12/07 12:03:10     29s] TimeStamp Deleting Cell Server End ...
+[12/07 12:03:10     29s] #% End load design ... (date=12/07 12:03:10, total cpu=0:00:06.3, real=0:00:07.0, peak res=2638.8M, current mem=2638.6M)
+[12/07 12:03:10     29s] report_message: '-start_cmd/-end_cmd' can not be nested. Interior calls do nothing. Ignore.
+[12/07 12:03:10     29s] 
+[12/07 12:03:10     29s] *** Summary of all messages that are not suppressed in this session:
+[12/07 12:03:10     29s] Severity  ID               Count  Summary                                  
+[12/07 12:03:10     29s] WARNING   IMPLF-200            4  Pin '%s' in macro '%s' has no ANTENNAGAT...
+[12/07 12:03:10     29s] WARNING   IMPLF-201           50  Pin '%s' in macro '%s' has no ANTENNADIF...
+[12/07 12:03:10     29s] WARNING   IMPFP-3961           2  The techSite '%s' has no related standar...
+[12/07 12:03:10     29s] WARNING   IMPSYC-2             1  Timing information is not defined for ce...
+[12/07 12:03:10     29s] WARNING   IMPVL-159          932  Pin '%s' of cell '%s' is defined in LEF ...
+[12/07 12:03:10     29s] WARNING   TECHLIB-302          6  No function defined for cell '%s'. The c...
+[12/07 12:03:10     29s] WARNING   TECHLIB-1177         4  'index_%d' defined in '%s' group should ...
+[12/07 12:03:10     29s] WARNING   TECHLIB-9108        16   '%s' not specified in the library, usin...
+[12/07 12:03:10     29s] *** Message Summary: 1015 warning(s), 0 error(s)
+[12/07 12:03:10     29s] 
+[12/07 12:03:10     29s] @file 10:
+[12/07 12:03:10     29s] @@file 11: read_io_file $var(io_file)
+[12/07 12:03:10     29s] Reading IO assignment file "INPUTS/fp/dtmf.io" ...
+[12/07 12:03:10     29s] @file 12:
+[12/07 12:03:10     29s] @file 13: set var(core2io) [expr {(1042 - $var(core_width)) / 2.0}]
+[12/07 12:03:10     29s] @file 14:
+[12/07 12:03:10     29s] @@file 15: create_floorplan -site $var(fp_site) -core_margins_by io \
+[12/07 12:03:10     29s]   -core_size $var(core_width) $var(core_width) $var(core2io) $var(core2io) $var(core2io) $var(core2io)
+[12/07 12:03:10     29s] Convert 0 swires and 0 svias from compressed groups
+[12/07 12:03:10     29s] The core width changes from 840.000000 to 840.180000 when snapping to grid "PlacementGrid".
+[12/07 12:03:10     29s] **WARN: (IMPFP-4026):	Adjusting core to 'Left' to 100.980000 due to track/row misalignment. To force the value, specify the -no_snap_to_grid option or use floorplan_set_snap_rule command to specify the die/core to different grid.
+[12/07 12:03:10     29s] **WARN: (IMPFP-4026):	Adjusting core to 'Bottom' to 100.800000 due to track/row misalignment. To force the value, specify the -no_snap_to_grid option or use floorplan_set_snap_rule command to specify the die/core to different grid.
+[12/07 12:03:10     29s] **WARN: (IMPFP-4026):	Adjusting core to 'Right' to 100.980000 due to track/row misalignment. To force the value, specify the -no_snap_to_grid option or use floorplan_set_snap_rule command to specify the die/core to different grid.
+[12/07 12:03:10     29s] **WARN: (IMPFP-4026):	Adjusting core to 'Top' to 100.800000 due to track/row misalignment. To force the value, specify the -no_snap_to_grid option or use floorplan_set_snap_rule command to specify the die/core to different grid.
+[12/07 12:03:10     29s] **WARN: (IMPFP-3961):	The techSite 'corner' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+[12/07 12:03:10     29s] Type 'man IMPFP-3961' for more detail.
+[12/07 12:03:10     29s] **WARN: (IMPFP-3961):	The techSite 'pad' has no related standard cells in the LEF/OA library. The calculations for this site type cannot be made unless standard cell models of this type exist in the LEF/OA library. Ignore this warning if the SITE is not used by the library. Alternatively, remove the SITE definition for the LEF/OA library to avoid this message.
+[12/07 12:03:10     29s] Type 'man IMPFP-3961' for more detail.
+[12/07 12:03:10     29s] Horizontal Layer M1 offset = 560 (derived)
+[12/07 12:03:10     29s] Vertical Layer M2 offset = 660 (derived)
+[12/07 12:03:10     29s] Start create_tracks
+[12/07 12:03:10     29s] Generated pitch 0.99 in Metal6 is different from 1.32 defined in technology file in preferred direction.
+[12/07 12:03:10     29s] Generated pitch 0.56 in Metal5 is different from 1.12 defined in technology file in preferred direction.
+[12/07 12:03:10     29s] **WARN: (IMPFP-325):	Floorplan of the design is resized. All current create_floorplan objects are automatically derived based on specified new create_floorplan. This may change blocks, fixed standard cells, existing routes and blockages.
+[12/07 12:03:10     29s] @file 17:
+[12/07 12:03:10     29s] @@file 18: add_io_fillers -cells $var(io_fillers) -prefix $var(io_filler_prefix)
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED50', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED35', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED20', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED10', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED5', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED2', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED1', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] **WARN: (IMPFP-127):	Incorrect LEF/OA class of cell 'PFEED01', expected cell with class 'PAD SPACER'.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED50' on top side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED35' on top side.
+[12/07 12:03:10     29s] Added 18 of filler cell 'PFEED20' on top side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED10' on top side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED5' on top side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED2' on top side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED1' on top side.
+[12/07 12:03:10     29s] Added 18 of filler cell 'PFEED01' on top side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED50' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED35' on left side.
+[12/07 12:03:10     29s] Added 18 of filler cell 'PFEED20' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED10' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED5' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED2' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED1' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED01' on left side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED50' on bottom side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED35' on bottom side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED20' on bottom side.
+[12/07 12:03:10     29s] Added 19 of filler cell 'PFEED10' on bottom side.
+[12/07 12:03:10     29s] Added 19 of filler cell 'PFEED5' on bottom side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED2' on bottom side.
+[12/07 12:03:10     29s] Added 19 of filler cell 'PFEED1' on bottom side.
+[12/07 12:03:10     29s] Added 171 of filler cell 'PFEED01' on bottom side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED50' on right side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED35' on right side.
+[12/07 12:03:10     29s] Added 16 of filler cell 'PFEED20' on right side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED10' on right side.
+[12/07 12:03:10     29s] Added 16 of filler cell 'PFEED5' on right side.
+[12/07 12:03:10     29s] Added 16 of filler cell 'PFEED2' on right side.
+[12/07 12:03:10     29s] Added 0 of filler cell 'PFEED1' on right side.
+[12/07 12:03:10     29s] Added 96 of filler cell 'PFEED01' on right side.
+[12/07 12:03:10     29s] @file 19: set io_filler_count [sizeof_collection [get_db insts ${var(io_filler_prefix)}*] ]
+[12/07 12:03:10     29s] @@file 20: redirect $var(reports)/$var(stage)/io_fillers.rpt -tee { \
+[12/07 12:03:10     29s]   puts "Number of IO Pad Filler Cells: $io_filler_count" }
+[12/07 12:03:10     29s] Number of IO Pad Filler Cells: 426
+[12/07 12:03:10     29s] @file 22:
+[12/07 12:03:10     29s] @file 23: lassign [join [get_db current_design .core_bbox]] \
+[12/07 12:03:10     29s]     core_left core_bottom core_right core_top
+[12/07 12:03:10     29s] @file 25:
+[12/07 12:03:10     29s] @@file 26: place_inst DTMF_INST/PLLCLK_INST \
+[12/07 12:03:10     29s]     [expr {$core_left + 34.680}] [expr {$core_bottom + 22.200}] R0 -fixed
+[12/07 12:03:10     29s] @file 28:
+[12/07 12:03:10     29s] @@file 29: place_inst DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST \
+[12/07 12:03:10     29s]     [expr {$core_right - 594.340}] [expr {$core_top - 378.590}] R0 -fixed
+[12/07 12:03:10     29s] @file 31:
+[12/07 12:03:10     29s] @@file 32: place_inst DTMF_INST/ARB_INST/ROM_512x16_0_INST \
+[12/07 12:03:10     29s]     [expr {$core_right - 368.685}] [expr {$core_bottom + 0.200}] MX -fixed
+[12/07 12:03:10     29s] @file 34:
+[12/07 12:03:10     29s] @@file 35: place_inst DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST \
+[12/07 12:03:10     29s]     [expr {$core_right - 598.740}] [expr {$core_top - 189.595}] R0 -fixed
+[12/07 12:03:10     29s] @file 37:
+[12/07 12:03:10     29s] @file 38: require_core_containment $var(stage)
+[12/07 12:03:10     29s] Core box: 335.98 335.8 1176.16 1175.8
+[12/07 12:03:10     29s] Placed core cells or macros outside the core: 0
+[12/07 12:03:10     29s] @file 39:
+[12/07 12:03:10     29s] @@file 40: create_place_halo -halo_deltas {20 20 20 20} -all_blocks
+[12/07 12:03:10     29s] @file 41:
+[12/07 12:03:10     29s] @@file 42: deselect_obj -all
+[12/07 12:03:10     29s] @@file 43: select_obj [get_db insts { \
+[12/07 12:03:10     29s]   DTMF_INST/PLLCLK_INST \
+[12/07 12:03:10     29s]   DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST \
+[12/07 12:03:10     29s]   DTMF_INST/ARB_INST/ROM_512x16_0_INST \
+[12/07 12:03:10     29s]   DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST \
+[12/07 12:03:10     29s] }]
+[12/07 12:03:10     29s] @@file 49: split_row -selected -halo 0
+[12/07 12:03:10     30s] @@file 50: deselect_obj -all
+[12/07 12:03:10     30s] @file 51:
+[12/07 12:03:10     30s] @@file 52: finish_floorplan -fill_place_blockage soft 20.0
+[12/07 12:03:10     30s] *** Done finish_floorplan, (cpu = 0:00:00.0, mem = 2641.9M, mem_delta = 0.1M) ***
+[12/07 12:03:10     30s] @file 53:
+[12/07 12:03:10     30s] @file 54: require_std_cell_capacity $var(stage)
+[12/07 12:03:10     30s] Checking routing tracks.....
+[12/07 12:03:10     30s] Checking other grids.....
+[12/07 12:03:10     30s] Checking FINFET Grid is on Manufacture Grid.....
+[12/07 12:03:10     30s] Checking core/die box is on Grid.....
+[12/07 12:03:10     30s] **WARN: (IMPFP-7235):	DIE's corner: (1512.1400000000 , 1511.6000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+[12/07 12:03:10     30s] **WARN: (IMPFP-7237):	CORE's corner: (335.9800000000 , 335.8000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+[12/07 12:03:10     30s] **WARN: (IMPFP-7237):	CORE's corner: (1176.1600000000 , 1175.8000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+[12/07 12:03:10     30s] Checking snap rule ......
+[12/07 12:03:10     30s] Checking Row is on grid......
+[12/07 12:03:10     30s] Checking AreaIO row.....
+[12/07 12:03:10     30s] Checking row out of die ...
+[12/07 12:03:10     30s] Checking row across power domain ...
+[12/07 12:03:10     30s] Checking routing blockage.....
+[12/07 12:03:10     30s] Checking placement blockage.....
+[12/07 12:03:10     30s] placeBlkGrid grid_type = 1 
+[12/07 12:03:10     30s] **WARN: (IMPFP-7410):	PlacementBlockage ({(1174.4400000000 , 337.2000000000) (1176.1600000000 , 521.6450000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:10     30s] **WARN: (IMPFP-7410):	PlacementBlockage ({(335.9800000000 , 338.0000000000) (350.6600000000 , 658.0000000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:10     30s] **WARN: (IMPFP-7410):	PlacementBlockage ({(350.6600000000 , 335.8000000000) (690.6600000000 , 338.0000000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:10     30s] **WARN: (IMPFP-7410):	PlacementBlockage ({(808.6750000000 , 335.8000000000) (1174.4400000000 , 337.2000000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:10     30s] **WARN: (IMPFP-7410):	PlacementBlockage ({(579.0200000000 , 969.0050000000) (1176.1600000000 , 983.4050000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:10     30s] Checking components.....
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/PLLCLK_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/PLLCLK_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/ARB_INST/ROM_512x16_0_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/ARB_INST/ROM_512x16_0_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:10     30s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:10     30s] Checking IO Pads out of die...
+[12/07 12:03:10     30s] Checking constraints (guide/region/fence).....
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] Checking Preroutes.....
+[12/07 12:03:10     30s] No. of regular pre-routes not on tracks : 0 
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] Reporting Utilizations.....
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] Core utilization  = 60.572389
+[12/07 12:03:10     30s] Effective Utilizations
+[12/07 12:03:10     30s] Average macro density = 0.000.
+[12/07 12:03:10     30s] Average module density = 0.461.
+[12/07 12:03:10     30s] Pure std cell Density 0.461258
+[12/07 12:03:10     30s]  Density for the design = 0.461.
+[12/07 12:03:10     30s]        = stdcell_area 40236 sites (133841 um^2) / alloc_area 87231 sites (290165 um^2).
+[12/07 12:03:10     30s] Pin Density = 0.1090.
+[12/07 12:03:10     30s]             = total # of pins 23025 / total area 211318.
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] *** Summary of all messages that are not suppressed in this session:
+[12/07 12:03:10     30s] Severity  ID               Count  Summary                                  
+[12/07 12:03:10     30s] WARNING   IMPFP-7237           2  CORE's corner: %s is NOT on %s,  Please ...
+[12/07 12:03:10     30s] WARNING   IMPFP-7235           1  DIE's corner: %s is NOT on %s,  Please u...
+[12/07 12:03:10     30s] WARNING   IMPFP-7410           5  PlacementBlockage (%s) is NOT on grid %s...
+[12/07 12:03:10     30s] WARNING   IMPFP-10013          8  Halo should be created around block %s a...
+[12/07 12:03:10     30s] *** Message Summary: 16 warning(s), 0 error(s)
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] @file 55:
+[12/07 12:03:10     30s] @@file 56: connect_global_net $var(power_net) -type pg_pin -pin VDD -inst_base_name * -verbose
+[12/07 12:03:10     30s] 5914 new pwr-pin connections were made to global net 'VDD'.
+[12/07 12:03:10     30s] @@file 57: connect_global_net $var(gnd_net) -type pg_pin -pin VSS -inst_base_name * -verbose
+[12/07 12:03:10     30s] 5914 new gnd-pin connections were made to global net 'VSS'.
+[12/07 12:03:10     30s] @@file 58: connect_global_net $var(power_net) -type pg_pin -pin vdd! -inst_base_name * -verbose
+[12/07 12:03:10     30s] 1 new pwr-pin connection was made to global net 'VDD'.
+[12/07 12:03:10     30s] @@file 59: connect_global_net $var(gnd_net) -type pg_pin -pin gnd! -inst_base_name * -verbose
+[12/07 12:03:10     30s] 1 new gnd-pin connection was made to global net 'VSS'.
+[12/07 12:03:10     30s] @file 60:
+[12/07 12:03:10     30s] @file 61: set pg_nets [list $var(power_net) $var(gnd_net)]
+[12/07 12:03:10     30s] @@file 62: add_rings -nets $pg_nets -type core_rings -follow core \
+[12/07 12:03:10     30s]   -layer {top Metal5 bottom Metal5 left Metal6 right Metal6} \
+[12/07 12:03:10     30s]   -width {top 8 bottom 8 left 8 right 8} \
+[12/07 12:03:10     30s]   -spacing {top 1 bottom 1 left 1 right 1} \
+[12/07 12:03:10     30s]   -offset {top 1 bottom 1 left 1 right 1}
+[12/07 12:03:10     30s] #% Begin add_rings (date=12/07 12:03:10, mem=2657.4M)
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] viaInitial starts at Mon Dec  7 12:03:10 2026
+[12/07 12:03:10     30s] **WARN: (IMPPP-557):	A single-layer VIARULE GENERATE for turn-vias is obsolete and is being ignored. Remove this statement from the technology file: VIARULE TURNM1 GENERATE.
+[12/07 12:03:10     30s] Type 'man IMPPP-557' for more detail.
+[12/07 12:03:10     30s] **WARN: (IMPPP-557):	A single-layer VIARULE GENERATE for turn-vias is obsolete and is being ignored. Remove this statement from the technology file: VIARULE TURNM2 GENERATE.
+[12/07 12:03:10     30s] Type 'man IMPPP-557' for more detail.
+[12/07 12:03:10     30s] **WARN: (IMPPP-557):	A single-layer VIARULE GENERATE for turn-vias is obsolete and is being ignored. Remove this statement from the technology file: VIARULE TURNM3 GENERATE.
+[12/07 12:03:10     30s] Type 'man IMPPP-557' for more detail.
+[12/07 12:03:10     30s] **WARN: (IMPPP-557):	A single-layer VIARULE GENERATE for turn-vias is obsolete and is being ignored. Remove this statement from the technology file: VIARULE TURNM4 GENERATE.
+[12/07 12:03:10     30s] Type 'man IMPPP-557' for more detail.
+[12/07 12:03:10     30s] **WARN: (IMPPP-557):	A single-layer VIARULE GENERATE for turn-vias is obsolete and is being ignored. Remove this statement from the technology file: VIARULE TURNM5 GENERATE.
+[12/07 12:03:10     30s] Type 'man IMPPP-557' for more detail.
+[12/07 12:03:10     30s] **WARN: (IMPPP-557):	A single-layer VIARULE GENERATE for turn-vias is obsolete and is being ignored. Remove this statement from the technology file: VIARULE TURNM6 GENERATE.
+[12/07 12:03:10     30s] Type 'man IMPPP-557' for more detail.
+[12/07 12:03:10     30s] viaInitial ends at Mon Dec  7 12:03:10 2026
+[12/07 12:03:10     30s] Loading cell geometries (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 2658.7M)
+[12/07 12:03:10     30s] The power planner has cut rows, and such rows will be considered to be placement objects.
+[12/07 12:03:10     30s] Ring generation is complete.
+[12/07 12:03:10     30s] vias are now being generated.
+[12/07 12:03:10     30s] add_rings created 8 wires.
+[12/07 12:03:10     30s] ViaGen created 8 vias, deleted 0 via to avoid violation.
+[12/07 12:03:10     30s] +--------+----------------+----------------+
+[12/07 12:03:10     30s] |  Layer |     Created    |     Deleted    |
+[12/07 12:03:10     30s] +--------+----------------+----------------+
+[12/07 12:03:10     30s] | Metal5 |        4       |       NA       |
+[12/07 12:03:10     30s] |  Via56 |        8       |        0       |
+[12/07 12:03:10     30s] | Metal6 |        4       |       NA       |
+[12/07 12:03:10     30s] +--------+----------------+----------------+
+[12/07 12:03:10     30s] #% End add_rings (date=12/07 12:03:10, total cpu=0:00:00.1, real=0:00:00.0, peak res=2661.0M, current mem=2661.0M)
+[12/07 12:03:10     30s] @file 67:
+[12/07 12:03:10     30s] @@file 68: add_stripes -nets $pg_nets -layer Metal6 -direction vertical \
+[12/07 12:03:10     30s]   -width 8 -spacing 1 -set_to_set_distance 100 
+[12/07 12:03:10     30s] #% Begin add_stripes (date=12/07 12:03:10, mem=2661.0M)
+[12/07 12:03:10     30s] set_db add_stripes_compress_pg true is set by default for compressed DB.
+[12/07 12:03:10     30s] set_db add_stripes_use_fgc 1 is set by default for add_stripes_compress_pg true.
+[12/07 12:03:10     30s] setAddStripeMode -use_exact_spacing true is set by default via -use_fgc true for setAddStripeMode -compress_pg true.
+[12/07 12:03:10     30s] 
+[12/07 12:03:10     30s] Initialize fgc environment(mem: 2661.1M) ... [12/07 12:03:10     30s] ### import design signature (2): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1 inst_orient=1 via=521139759 routing_via=1 timing=1 sns=1 ppa_info=1
+[12/07 12:03:10     30s] #WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "6".
+[12/07 12:03:10     30s] #WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "6".
+[12/07 12:03:10     30s] #WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "6".
+[12/07 12:03:10     30s] #WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "6".
+ done(cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 2669.5M)
+[12/07 12:03:11     30s] Loading cell geometries (cpu: 0:00:00.0, real: 0:00:01.0, peak mem: 2669.6M)
+[12/07 12:03:11     30s] Loading wires (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 2669.6M)
+[12/07 12:03:11     30s] Loading via instances (cpu: 0:00:00.0, real: 0:00:00.0, peak mem: 2669.6M)
+[12/07 12:03:11     30s] Starting stripe generation ...
+[12/07 12:03:11     30s] Non-Default Mode Option Settings :
+[12/07 12:03:11     30s]   -use_exact_spacing  1
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (835.98, 336.00) (836.30, 346.00).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (845.36, 346.60) (845.40, 356.60).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (849.61, 805.81) (849.82, 813.81).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (1151.34, 346.60) (1151.70, 356.60).
+[12/07 12:03:11     30s] Stripe generation is complete.
+[12/07 12:03:11     30s] vias are now being generated.
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (835.98, 336.00) (836.30, 346.00).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (651.52, 949.60) (651.76, 957.60).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (650.80, 1158.84) (651.04, 1166.84).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (750.80, 949.60) (751.04, 957.60).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (845.36, 346.60) (845.40, 356.60).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (849.61, 805.81) (849.82, 813.81).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (1052.38, 949.60) (1052.62, 957.60).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (1052.38, 1158.84) (1052.62, 1166.84).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (1151.34, 346.60) (1151.70, 356.60).
+[12/07 12:03:11     30s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via45 at (1152.76, 502.24) (1152.98, 512.24).
+[12/07 12:03:11     30s] add_stripes created 24 wires.
+[12/07 12:03:11     30s] ViaGen created 186 vias, deleted 0 via to avoid violation.
+[12/07 12:03:11     30s] +--------+----------------+----------------+
+[12/07 12:03:11     30s] |  Layer |     Created    |     Deleted    |
+[12/07 12:03:11     30s] +--------+----------------+----------------+
+[12/07 12:03:11     30s] |  Via34 |       43       |        0       |
+[12/07 12:03:11     30s] |  Via45 |       43       |        0       |
+[12/07 12:03:11     30s] |  Via56 |       100      |        0       |
+[12/07 12:03:11     30s] | Metal6 |       24       |       NA       |
+[12/07 12:03:11     30s] +--------+----------------+----------------+
+[12/07 12:03:11     30s] set_db add_stripes_compress_pg is reset to default value: false.
+[12/07 12:03:11     30s] set_db add_stripes_use_exact_spacing is reset to default value: false.
+[12/07 12:03:11     30s] set_db add_stripes_use_fgc is reset to default value: false.
+[12/07 12:03:11     30s] #% End add_stripes (date=12/07 12:03:11, total cpu=0:00:00.1, real=0:00:01.0, peak res=2671.2M, current mem=2671.2M)
+[12/07 12:03:11     30s] @file 70:
+[12/07 12:03:11     30s] @@file 71: route_special -connect {core_pin pad_pin pad_ring floating_stripe}
+[12/07 12:03:11     30s] #% Begin route_special (date=12/07 12:03:11, mem=2671.2M)
+[12/07 12:03:11     30s] set_db route_special_compress_pg true is set by default for compressed DB.
+[12/07 12:03:11     30s] *** Begin SPECIAL ROUTE on Mon Dec  7 12:03:11 2026 ***
+[12/07 12:03:11     30s] SPECIAL ROUTE ran on directory: /data/tresemi/workspace/student_tresemi34/project_dtmf_density
+[12/07 12:03:11     30s] SPECIAL ROUTE ran on machine: shtp (Linux 5.14.0-687.20.1.el9_8.x86_64 Xeon 2.10Ghz)
+[12/07 12:03:11     30s] 
+[12/07 12:03:11     30s] Begin option processing ...
+[12/07 12:03:11     30s] srouteConnectPowerBump set to false
+[12/07 12:03:11     30s] routeSpecial set to true
+[12/07 12:03:11     30s] srouteConnectBlockPin set to false
+[12/07 12:03:11     30s] srouteConnectConverterPin set to false
+[12/07 12:03:11     30s] srouteFollowCorePinEnd set to 3
+[12/07 12:03:11     30s] srouteJogControl set to "preferWithChanges differentLayer"
+[12/07 12:03:11     30s] sroutePadPinAllPorts set to true
+[12/07 12:03:11     30s] sroutePreserveExistingRoutes set to true
+[12/07 12:03:11     30s] srouteRoutePowerBarPortOnBothDir set to true
+[12/07 12:03:11     30s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 352.00 megs.
+[12/07 12:03:11     30s] 
+[12/07 12:03:11     30s] Reading DB technology information...
+[12/07 12:03:11     30s] Finished reading DB technology information.
+[12/07 12:03:11     30s] Reading floorplan and netlist information...
+[12/07 12:03:11     30s] Finished reading floorplan and netlist information.
+[12/07 12:03:11     30s] **WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+[12/07 12:03:11     30s] Read in 12 layers, 6 routing layers, 1 overlap layer
+[12/07 12:03:11     30s] Read in 485 macros, 82 used
+[12/07 12:03:11     30s] Read in 567 components
+[12/07 12:03:11     30s]   66 core components: 66 unplaced, 0 placed, 0 fixed
+[12/07 12:03:11     30s]   493 pad components: 0 unplaced, 426 placed, 67 fixed
+[12/07 12:03:11     30s]   4 block/ring components: 0 unplaced, 0 placed, 4 fixed
+[12/07 12:03:11     30s]   4 other components: 0 unplaced, 0 placed, 4 fixed
+[12/07 12:03:11     30s] Read in 57 logical pins
+[12/07 12:03:11     30s] Read in 4 blockages
+[12/07 12:03:11     30s] Read in 57 nets
+[12/07 12:03:11     30s] Read in 2 special nets, 2 routed
+[12/07 12:03:11     30s] Read in 150 terminals
+[12/07 12:03:11     30s] Begin power routing ...
+[12/07 12:03:11     30s] #WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "6".
+[12/07 12:03:11     30s] #WARNING (NRIF-95) Option set_db route_top_routing_layer has invalid value "0". Reset to max routing layer "6".
+[12/07 12:03:11     30s] ### info: trigger incremental cell import ( 488 new cells ).
+[12/07 12:03:11     31s] ### import design signature (3): route=1 fixed_route=1 flt_obj=0 vio=1905142130 swire=1 shield_wire=1 net_attr=1 dirty_area=0 del_dirty_area=0 cell=0 placement=0 pin_access=1 inst_pattern=1 inst_orient=1 via=521139759 routing_via=1 timing=1 sns=1 ppa_info=1
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (807.474976, 516.840027) (817.474976, 517.640015) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (1165.640015, 516.840027) (1175.640015, 517.640015) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via23 at (807.47, 496.68) (817.47, 496.89).
+[12/07 12:03:11     31s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via23 at (807.47, 496.68) (808.54, 496.89).
+[12/07 12:03:11     31s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via23 at (1165.64, 436.74) (1175.64, 437.00).
+[12/07 12:03:11     31s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via23 at (1174.84, 436.74) (1175.64, 437.00).
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (807.474976, 345.480011) (817.474976, 346.279999) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (1165.640015, 345.480011) (1175.640015, 346.279999) to avoid  violation.
+[12/07 12:03:11     31s] CPU time for VDD FollowPin 0 seconds
+[12/07 12:03:11     31s] CPU time for VSS FollowPin 0 seconds
+[12/07 12:03:11     31s] **WARN: (IMPSR-1255):	Cannot find any non 'CLASS CORE' pad pin of net VDD. Use 'CLASS CORE' pad pins of net VDD to create pad ring.
+[12/07 12:03:11     31s] **WARN: (IMPSR-1255):	Cannot find any non 'CLASS CORE' pad pin of net VSS. Use 'CLASS CORE' pad pins of net VSS to create pad ring.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (581.820007, 960.359985) (582.219971, 961.159973) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (581.820007, 799.080017) (582.219971, 799.880005) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (577.419983, 1172.040039) (577.820007, 1172.839966) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (577.419983, 990.599976) (577.820007, 991.400024) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (818.075012, 350.519989) (818.474976, 351.320007) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (1164.640015, 350.519989) (1165.040039, 351.320007) to avoid  violation.
+[12/07 12:03:11     31s] **WARN: (IMPPP-531):	ViaGen Warning: Due to invalid enclosure or via size after adjusting via metal, viaGen fail to generate via on layer Via23 at (1155.04, 411.00) (1165.04, 411.33).
+[12/07 12:03:11     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (590.419983, 955.320007) (590.820007, 956.119995) to avoid  violation.
+[12/07 12:03:12     31s] **WARN: (IMPPP-570):	The power planner trimmed the newly generated via on the Via34 layer at (586.020020, 995.640015) (586.419983, 996.440002) to avoid  violation.
+[12/07 12:03:16     35s]   Number of IO ports routed: 10
+[12/07 12:03:16     35s]   Number of Stripe ports routed: 8  open: 4
+[12/07 12:03:16     35s]   Number of Core ports routed: 479  open: 57
+[12/07 12:03:16     35s]   Number of Pad ports routed: 0
+[12/07 12:03:16     35s]   Number of Followpin connections: 268
+[12/07 12:03:16     35s] End power routing: cpu: 0:00:05, real: 0:00:05, peak: 855.00 megs.
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s]  Begin updating DB with routing results ...
+[12/07 12:03:16     35s]  Updating DB with 18 via definition ...
+[12/07 12:03:16     35s] set_db route_special_compress_pg is reset to default value: false.
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s] route_special post-processing starts at Mon Dec  7 12:03:16 2026
+[12/07 12:03:16     35s] The viaGen is rebuilding shadow vias for net VSS.
+[12/07 12:03:16     35s] route_special post-processing ends at Mon Dec  7 12:03:16 2026
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s] route_special post-processing starts at Mon Dec  7 12:03:16 2026
+[12/07 12:03:16     35s] The viaGen is rebuilding shadow vias for net VDD.
+[12/07 12:03:16     35s] route_special post-processing ends at Mon Dec  7 12:03:16 2026
+[12/07 12:03:16     35s] route_special created 962 wires.
+[12/07 12:03:16     35s] ViaGen created 5988 vias, deleted 420 vias to avoid violation.
+[12/07 12:03:16     35s] +--------+----------------+----------------+
+[12/07 12:03:16     35s] |  Layer |     Created    |     Deleted    |
+[12/07 12:03:16     35s] +--------+----------------+----------------+
+[12/07 12:03:16     35s] | Metal1 |       804      |       NA       |
+[12/07 12:03:16     35s] |  Via12 |      1281      |       84       |
+[12/07 12:03:16     35s] | Metal2 |       71       |       NA       |
+[12/07 12:03:16     35s] |  Via23 |      1239      |       84       |
+[12/07 12:03:16     35s] | Metal3 |        7       |       NA       |
+[12/07 12:03:16     35s] |  Via34 |      1224      |       84       |
+[12/07 12:03:16     35s] | Metal4 |       16       |       NA       |
+[12/07 12:03:16     35s] |  Via45 |      1156      |       84       |
+[12/07 12:03:16     35s] | Metal5 |       64       |       NA       |
+[12/07 12:03:16     35s] |  Via56 |      1088      |       84       |
+[12/07 12:03:16     35s] +--------+----------------+----------------+
+[12/07 12:03:16     35s] #% End route_special (date=12/07 12:03:16, total cpu=0:00:05.1, real=0:00:05.0, peak res=3163.6M, current mem=2709.4M)
+[12/07 12:03:16     35s] @file 72: # Delete those lower special shapes over each macro, then heal stripes.
+[12/07 12:03:16     35s] @file 73: set pg_nets {VDD VSS}
+[12/07 12:03:16     35s] @file 74: set pg_macros [list \
+[12/07 12:03:16     35s]   DTMF_INST/PLLCLK_INST \
+[12/07 12:03:16     35s]   DTMF_INST/ARB_INST/ROM_512x16_0_INST \
+[12/07 12:03:16     35s]   DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST \
+[12/07 12:03:16     35s]   DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST \
+[12/07 12:03:16     35s] ]
+[12/07 12:03:16     35s] @file 80: set pg_halo 2.0
+[12/07 12:03:16     35s] @file 81: foreach m $pg_macros {
+[12/07 12:03:16     35s]   set insts [get_db insts $m]
+[12/07 12:03:16     35s]   if {[llength $insts] == 0} { continue }
+[12/07 12:03:16     35s]   set bb [join [get_db [lindex $insts 0] .bbox]]
+[12/07 12:03:16     35s]   if {[llength $bb] < 4} { continue }
+[12/07 12:03:16     35s]   lassign $bb llx lly urx ury
+[12/07 12:03:16     35s]   set area [list \
+[12/07 12:03:16     35s]     [expr {$llx - $pg_halo}] [expr {$lly - $pg_halo}] \
+[12/07 12:03:16     35s]     [expr {$urx + $pg_halo}] [expr {$ury + $pg_halo}]]
+[12/07 12:03:16     35s]   foreach lay {Metal2 Via12 Via23} {
+[12/07 12:03:16     35s]     catch {
+[12/07 12:03:16     35s]       delete_routes -type special -obj_type wire -layer $lay \
+[12/07 12:03:16     35s]         -shapes {corewire followpin} -nets $pg_nets -area $area
+[12/07 12:03:16     35s]     }
+[12/07 12:03:16     35s]     catch {
+[12/07 12:03:16     35s]       delete_routes -type special -obj_type via -layer $lay \
+[12/07 12:03:16     35s]         -shapes {corewire followpin} -nets $pg_nets -area $area
+[12/07 12:03:16     35s]     }
+[12/07 12:03:16     35s]   }
+[12/07 12:03:16     35s] }
+[12/07 12:03:16     35s] @@file 101: route_special -connect {floating_stripe} \
+[12/07 12:03:16     35s]   -layer_change_range {Metal1(1) Metal6(6)} \
+[12/07 12:03:16     35s]   -floating_stripe_target {pad_ring ring stripe ring_pin followpin} \
+[12/07 12:03:16     35s]   -allow_jogging 1 -allow_layer_change 1 \
+[12/07 12:03:16     35s]   -crossover_via_layer_range {Metal1(1) Metal6(6)} \
+[12/07 12:03:16     35s]   -target_via_layer_range {Metal1(1) Metal6(6)}
+[12/07 12:03:16     35s] #% Begin route_special (date=12/07 12:03:16, mem=2711.3M)
+[12/07 12:03:16     35s] set_db route_special_compress_pg true is set by default for compressed DB.
+[12/07 12:03:16     35s] *** Begin SPECIAL ROUTE on Mon Dec  7 12:03:16 2026 ***
+[12/07 12:03:16     35s] SPECIAL ROUTE ran on directory: /data/tresemi/workspace/student_tresemi34/project_dtmf_density
+[12/07 12:03:16     35s] SPECIAL ROUTE ran on machine: shtp (Linux 5.14.0-687.20.1.el9_8.x86_64 Xeon 2.10Ghz)
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s] Begin option processing ...
+[12/07 12:03:16     35s] srouteConnectPowerBump set to false
+[12/07 12:03:16     35s] routeSpecial set to true
+[12/07 12:03:16     35s] srouteBottomLayerLimit set to 1
+[12/07 12:03:16     35s] srouteBottomTargetLayerLimit set to 1
+[12/07 12:03:16     35s] srouteConnectBlockPin set to false
+[12/07 12:03:16     35s] srouteConnectConverterPin set to false
+[12/07 12:03:16     35s] srouteConnectCorePin set to false
+[12/07 12:03:16     35s] srouteConnectPadPin set to false
+[12/07 12:03:16     35s] srouteCrossoverViaBottomLayer set to 1
+[12/07 12:03:16     35s] srouteCrossoverViaTopLayer set to 6
+[12/07 12:03:16     35s] srouteFloatingStripeTarget set to "padring ring stripe ringpin followpin"
+[12/07 12:03:16     35s] srouteFollowCorePinEnd set to 3
+[12/07 12:03:16     35s] srouteFollowPadPin set to false
+[12/07 12:03:16     35s] srouteJogControl set to "preferWithChanges differentLayer"
+[12/07 12:03:16     35s] sroutePadPinAllPorts set to true
+[12/07 12:03:16     35s] sroutePreserveExistingRoutes set to true
+[12/07 12:03:16     35s] srouteRoutePowerBarPortOnBothDir set to true
+[12/07 12:03:16     35s] srouteTopLayerLimit set to 6
+[12/07 12:03:16     35s] srouteTopTargetLayerLimit set to 6
+[12/07 12:03:16     35s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 855.00 megs.
+[12/07 12:03:16     35s] 
+[12/07 12:03:16     35s] Reading DB technology information...
+[12/07 12:03:16     35s] Finished reading DB technology information.
+[12/07 12:03:16     35s] Reading floorplan and netlist information...
+[12/07 12:03:16     35s] Finished reading floorplan and netlist information.
+[12/07 12:03:16     35s] **WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+[12/07 12:03:16     35s] Read in 12 layers, 6 routing layers, 1 overlap layer
+[12/07 12:03:16     35s] Read in 81 macros, 81 used
+[12/07 12:03:16     35s] Read in 567 components
+[12/07 12:03:16     35s]   66 core components: 66 unplaced, 0 placed, 0 fixed
+[12/07 12:03:16     35s]   493 pad components: 0 unplaced, 426 placed, 67 fixed
+[12/07 12:03:16     35s]   4 block/ring components: 0 unplaced, 0 placed, 4 fixed
+[12/07 12:03:16     35s]   4 other components: 0 unplaced, 0 placed, 4 fixed
+[12/07 12:03:16     35s] Read in 57 logical pins
+[12/07 12:03:16     35s] Read in 4 blockages
+[12/07 12:03:16     35s] Read in 57 nets
+[12/07 12:03:16     35s] Read in 2 special nets, 2 routed
+[12/07 12:03:16     35s] Read in 150 terminals
+[12/07 12:03:16     35s] Begin power routing ...
+[12/07 12:03:16     36s]   Number of Stripe ports routed: 0  open: 5
+[12/07 12:03:16     36s] End power routing: cpu: 0:00:00, real: 0:00:00, peak: 855.00 megs.
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s]  Begin updating DB with routing results ...
+[12/07 12:03:16     36s]  Updating DB with 0 via definition ...
+[12/07 12:03:16     36s] set_db route_special_compress_pg is reset to default value: false.
+[12/07 12:03:16     36s] route_special created 0 wire.
+[12/07 12:03:16     36s] ViaGen created 0 via, deleted 0 via to avoid violation.
+[12/07 12:03:16     36s] #% End route_special (date=12/07 12:03:16, total cpu=0:00:00.4, real=0:00:00.0, peak res=2713.2M, current mem=2713.2M)
+[12/07 12:03:16     36s] @file 107:
+[12/07 12:03:16     36s] @file 108: # Macro PG pins in a second pass, Metal5/Metal6 only â avoids stacking vias
+[12/07 12:03:16     36s] @file 109: # down onto Metal2/Via34 over RAM/ROM (those abstracts have dense lower OBS).
+[12/07 12:03:16     36s] @@file 110: route_special -connect {block_pin} \
+[12/07 12:03:16     36s]   -layer_change_range {Metal5 Metal6} \
+[12/07 12:03:16     36s]   -block_pin_layer_range {Metal5 Metal6} \
+[12/07 12:03:16     36s]   -block_pin_target {ring stripe} \
+[12/07 12:03:16     36s]   -allow_jogging 1 -allow_layer_change 1 -block_pin use_lef \
+[12/07 12:03:16     36s]   -crossover_via_layer_range {Metal5(5) Metal6(6)} \
+[12/07 12:03:16     36s]   -target_via_layer_range {Metal5(5) Metal6(6)}
+[12/07 12:03:16     36s] #% Begin route_special (date=12/07 12:03:16, mem=2713.2M)
+[12/07 12:03:16     36s] set_db route_special_compress_pg true is set by default for compressed DB.
+[12/07 12:03:16     36s] *** Begin SPECIAL ROUTE on Mon Dec  7 12:03:16 2026 ***
+[12/07 12:03:16     36s] SPECIAL ROUTE ran on directory: /data/tresemi/workspace/student_tresemi34/project_dtmf_density
+[12/07 12:03:16     36s] SPECIAL ROUTE ran on machine: shtp (Linux 5.14.0-687.20.1.el9_8.x86_64 Xeon 2.10Ghz)
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s] Begin option processing ...
+[12/07 12:03:16     36s] srouteConnectPowerBump set to false
+[12/07 12:03:16     36s] routeSpecial set to true
+[12/07 12:03:16     36s] srouteBlockPin set to "useLef"
+[12/07 12:03:16     36s] srouteBlockPinTarget set to "ring stripe"
+[12/07 12:03:16     36s] srouteBottomLayerLimit set to 5
+[12/07 12:03:16     36s] srouteBottomTargetLayerLimit set to 5
+[12/07 12:03:16     36s] srouteConnectConverterPin set to false
+[12/07 12:03:16     36s] srouteConnectCorePin set to false
+[12/07 12:03:16     36s] srouteConnectPadPin set to false
+[12/07 12:03:16     36s] srouteConnectStripe set to false
+[12/07 12:03:16     36s] srouteCrossoverViaBottomLayer set to 5
+[12/07 12:03:16     36s] srouteCrossoverViaTopLayer set to 6
+[12/07 12:03:16     36s] srouteFollowCorePinEnd set to 3
+[12/07 12:03:16     36s] srouteFollowPadPin set to false
+[12/07 12:03:16     36s] srouteJogControl set to "preferWithChanges differentLayer"
+[12/07 12:03:16     36s] srouteMaxBlockPinLayer set to 6
+[12/07 12:03:16     36s] srouteMinBlockPinLayer set to 5
+[12/07 12:03:16     36s] sroutePadPinAllPorts set to true
+[12/07 12:03:16     36s] sroutePreserveExistingRoutes set to true
+[12/07 12:03:16     36s] srouteRoutePowerBarPortOnBothDir set to true
+[12/07 12:03:16     36s] srouteTopLayerLimit set to 6
+[12/07 12:03:16     36s] srouteTopTargetLayerLimit set to 6
+[12/07 12:03:16     36s] End option processing: cpu: 0:00:00, real: 0:00:00, peak: 855.00 megs.
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s] Reading DB technology information...
+[12/07 12:03:16     36s] Finished reading DB technology information.
+[12/07 12:03:16     36s] Reading floorplan and netlist information...
+[12/07 12:03:16     36s] Finished reading floorplan and netlist information.
+[12/07 12:03:16     36s] **WARN: (IMPSR-4302):	Cap-table/qrcTechFile is found in the design, so the same information from the technology file will be ignored.
+[12/07 12:03:16     36s] Read in 12 layers, 6 routing layers, 1 overlap layer
+[12/07 12:03:16     36s] Read in 81 macros, 81 used
+[12/07 12:03:16     36s] Read in 567 components
+[12/07 12:03:16     36s]   66 core components: 66 unplaced, 0 placed, 0 fixed
+[12/07 12:03:16     36s]   493 pad components: 0 unplaced, 426 placed, 67 fixed
+[12/07 12:03:16     36s]   4 block/ring components: 0 unplaced, 0 placed, 4 fixed
+[12/07 12:03:16     36s]   4 other components: 0 unplaced, 0 placed, 4 fixed
+[12/07 12:03:16     36s] Read in 57 logical pins
+[12/07 12:03:16     36s] Read in 4 blockages
+[12/07 12:03:16     36s] Read in 57 nets
+[12/07 12:03:16     36s] Read in 2 special nets, 2 routed
+[12/07 12:03:16     36s] Read in 150 terminals
+[12/07 12:03:16     36s] Begin power routing ...
+[12/07 12:03:16     36s]   Number of Block ports routed: 2
+[12/07 12:03:16     36s]   Number of Power Bump ports routed: 0
+[12/07 12:03:16     36s] End power routing: cpu: 0:00:00, real: 0:00:00, peak: 855.00 megs.
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s] 
+[12/07 12:03:16     36s]  Begin updating DB with routing results ...
+[12/07 12:03:16     36s]  Updating DB with 0 via definition ...
+[12/07 12:03:16     36s] set_db route_special_compress_pg is reset to default value: false.
+[12/07 12:03:16     36s] route_special created 2 wires.
+[12/07 12:03:16     36s] ViaGen created 2 vias, deleted 1 via to avoid violation.
+[12/07 12:03:16     36s] +--------+----------------+----------------+
+[12/07 12:03:16     36s] |  Layer |     Created    |     Deleted    |
+[12/07 12:03:16     36s] +--------+----------------+----------------+
+[12/07 12:03:16     36s] | Metal5 |        2       |       NA       |
+[12/07 12:03:16     36s] |  Via56 |        2       |        1       |
+[12/07 12:03:16     36s] +--------+----------------+----------------+
+[12/07 12:03:16     36s] #% End route_special (date=12/07 12:03:16, total cpu=0:00:00.1, real=0:00:00.0, peak res=2713.2M, current mem=2712.5M)
+[12/07 12:03:16     36s] @file 117:
+[12/07 12:03:16     36s] @file 118: # ---------------------------------------------------------------------------
+[12/07 12:03:16     36s] @@file 119: redirect $var(reports)/$var(stage)/check_floorplan.rpt -tee { check_floorplan -report_density }
+[12/07 12:03:17     36s] Checking routing tracks.....
+[12/07 12:03:17     36s] Checking other grids.....
+[12/07 12:03:17     36s] Checking FINFET Grid is on Manufacture Grid.....
+[12/07 12:03:17     36s] Checking core/die box is on Grid.....
+[12/07 12:03:17     36s] **WARN: (IMPFP-7235):	DIE's corner: (1512.1400000000 , 1511.6000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+[12/07 12:03:17     36s] **WARN: (IMPFP-7237):	CORE's corner: (335.9800000000 , 335.8000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+[12/07 12:03:17     36s] **WARN: (IMPFP-7237):	CORE's corner: (1176.1600000000 , 1175.8000000000) is NOT on PlacementGrid,  Please use command get_db to check current Grid settings, use command set_db to change which grid to snap to. And use command get_db floorplan_*_grid to get grids' offset and pitch. Command create_floorplan can be used to fix this issue.
+[12/07 12:03:17     36s] Checking snap rule ......
+[12/07 12:03:17     36s] Checking Row is on grid......
+[12/07 12:03:17     36s] Checking AreaIO row.....
+[12/07 12:03:17     36s] Checking row out of die ...
+[12/07 12:03:17     36s] Checking row across power domain ...
+[12/07 12:03:17     36s] Checking routing blockage.....
+[12/07 12:03:17     36s] Checking placement blockage.....
+[12/07 12:03:17     36s] placeBlkGrid grid_type = 1 
+[12/07 12:03:17     36s] **WARN: (IMPFP-7410):	PlacementBlockage ({(1174.4400000000 , 337.2000000000) (1176.1600000000 , 521.6450000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:17     36s] **WARN: (IMPFP-7410):	PlacementBlockage ({(335.9800000000 , 338.0000000000) (350.6600000000 , 658.0000000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:17     36s] **WARN: (IMPFP-7410):	PlacementBlockage ({(350.6600000000 , 335.8000000000) (690.6600000000 , 338.0000000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:17     36s] **WARN: (IMPFP-7410):	PlacementBlockage ({(808.6750000000 , 335.8000000000) (1174.4400000000 , 337.2000000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:17     36s] **WARN: (IMPFP-7410):	PlacementBlockage ({(579.0200000000 , 969.0050000000) (1176.1600000000 , 983.4050000000)}) is NOT on grid InstanceGrid. please correct it.
+[12/07 12:03:17     36s] Checking components.....
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/PLLCLK_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/PLLCLK_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_128x16_TEST_INST/RAM_128x16_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/ARB_INST/ROM_512x16_0_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/ARB_INST/ROM_512x16_0_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST and snapping rules are not checked since it's width is not multiple of default tech site's width.
+[12/07 12:03:17     36s] **WARN: (IMPFP-10013):	Halo should be created around block DTMF_INST/RAM_256x16_TEST_INST/RAM_256x16_INST and snapping rules are not checked since it's height is not multiple of default tech site's height.
+[12/07 12:03:17     36s] Checking IO Pads out of die...
+[12/07 12:03:17     36s] Checking constraints (guide/region/fence).....
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] Checking Preroutes.....
+[12/07 12:03:17     36s] No. of regular pre-routes not on tracks : 0 
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] Reporting Utilizations.....
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] Core utilization  = 60.572389
+[12/07 12:03:17     36s] Effective Utilizations
+[12/07 12:03:17     36s] Average macro density = 0.000.
+[12/07 12:03:17     36s] Average module density = 0.461.
+[12/07 12:03:17     36s] Pure std cell Density 0.461258
+[12/07 12:03:17     36s]  Density for the design = 0.461.
+[12/07 12:03:17     36s]        = stdcell_area 40236 sites (133841 um^2) / alloc_area 87231 sites (290165 um^2).
+[12/07 12:03:17     36s] Pin Density = 0.1090.
+[12/07 12:03:17     36s]             = total # of pins 23025 / total area 211318.
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] *** Summary of all messages that are not suppressed in this session:
+[12/07 12:03:17     36s] Severity  ID               Count  Summary                                  
+[12/07 12:03:17     36s] WARNING   IMPFP-7237           2  CORE's corner: %s is NOT on %s,  Please ...
+[12/07 12:03:17     36s] WARNING   IMPFP-7235           1  DIE's corner: %s is NOT on %s,  Please u...
+[12/07 12:03:17     36s] WARNING   IMPFP-7410           5  PlacementBlockage (%s) is NOT on grid %s...
+[12/07 12:03:17     36s] WARNING   IMPFP-10013          8  Halo should be created around block %s a...
+[12/07 12:03:17     36s] *** Message Summary: 16 warning(s), 0 error(s)
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] @@file 120: redirect $var(reports)/$var(stage)/shorts.rpt -tee { check_drc -check_short_only }
+[12/07 12:03:17     36s] #-limit 2147483646                       # int, default=2147483646, user setting
+[12/07 12:03:17     36s] #-check_same_via_cell true               # bool, default=false, user setting
+[12/07 12:03:17     36s]  *** Starting Verify DRC (MEM: 2716.6) ***
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s]   VERIFY DRC ...... Starting Verification
+[12/07 12:03:17     36s]   VERIFY DRC ...... Initializing
+[12/07 12:03:17     36s]   VERIFY DRC ...... Deleting Existing Violations
+[12/07 12:03:17     36s]   VERIFY DRC ...... Creating Sub-Areas
+[12/07 12:03:17     36s]   VERIFY DRC ...... Using new threading
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {0.000 0.000 253.760 253.760} 1 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 1 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {253.760 0.000 507.520 253.760} 2 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 2 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {507.520 0.000 761.280 253.760} 3 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 3 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {761.280 0.000 1015.040 253.760} 4 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 4 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1015.040 0.000 1268.800 253.760} 5 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 5 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1268.800 0.000 1512.140 253.760} 6 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 6 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {0.000 253.760 253.760 507.520} 7 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 7 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {253.760 253.760 507.520 507.520} 8 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 8 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {507.520 253.760 761.280 507.520} 9 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 9 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {761.280 253.760 1015.040 507.520} 10 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 10 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1015.040 253.760 1268.800 507.520} 11 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 11 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1268.800 253.760 1512.140 507.520} 12 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 12 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {0.000 507.520 253.760 761.280} 13 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 13 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {253.760 507.520 507.520 761.280} 14 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 14 complete 2 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {507.520 507.520 761.280 761.280} 15 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 15 complete 1 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {761.280 507.520 1015.040 761.280} 16 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 16 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1015.040 507.520 1268.800 761.280} 17 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 17 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1268.800 507.520 1512.140 761.280} 18 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 18 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {0.000 761.280 253.760 1015.040} 19 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 19 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {253.760 761.280 507.520 1015.040} 20 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 20 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {507.520 761.280 761.280 1015.040} 21 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 21 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {761.280 761.280 1015.040 1015.040} 22 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 22 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1015.040 761.280 1268.800 1015.040} 23 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 23 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1268.800 761.280 1512.140 1015.040} 24 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 24 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {0.000 1015.040 253.760 1268.800} 25 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 25 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {253.760 1015.040 507.520 1268.800} 26 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 26 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {507.520 1015.040 761.280 1268.800} 27 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 27 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {761.280 1015.040 1015.040 1268.800} 28 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 28 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1015.040 1015.040 1268.800 1268.800} 29 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 29 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1268.800 1015.040 1512.140 1268.800} 30 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 30 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {0.000 1268.800 253.760 1511.600} 31 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 31 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {253.760 1268.800 507.520 1511.600} 32 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 32 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {507.520 1268.800 761.280 1511.600} 33 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 33 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {761.280 1268.800 1015.040 1511.600} 34 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 34 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1015.040 1268.800 1268.800 1511.600} 35 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 35 complete 0 Viols.
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area: {1268.800 1268.800 1512.140 1511.600} 36 of 36
+[12/07 12:03:17     36s]   VERIFY DRC ...... Sub-Area : 36 complete 0 Viols.
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s]   Verification Complete : 3 Viols.
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s]  Violation Summary By Layer and Type:
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] 	          Short   Totals
+[12/07 12:03:17     36s] 	Metal2        1        1
+[12/07 12:03:17     36s] 	Metal5        2        2
+[12/07 12:03:17     36s] 	Totals        3        3
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s]  *** End Verify DRC (CPU TIME: 0:00:00.1  ELAPSED TIME: 0:00:00.0  MEM: 0.7M) ***
+[12/07 12:03:17     36s] 
+[12/07 12:03:17     36s] @@file 121: redirect $var(reports)/$var(stage)/place.rpt -tee { check_design -type place }
+[12/07 12:03:17     36s] Begin: Design checking
+[12/07 12:03:17     37s]         Messages issued during checks:
+[12/07 12:03:17     37s] ----------------------------------------------------------------------------------------------------------
+[12/07 12:03:17     37s] | ID                | Severity  | Count       | Description                                              |
+[12/07 12:03:17     37s] ----------------------------------------------------------------------------------------------------------
+[12/07 12:03:17     37s] | CHKPLC-11         | error     | 3           | Macro cell <%s> should have a fully covered obstruction. |
+[12/07 12:03:17     37s] ----------------------------------------------------------------------------------------------------------
+[12/07 12:03:17     37s] 		(Real time: 0:00:00.0, Memory: 2720.9M)
+[12/07 12:03:17     37s] 
+[12/07 12:03:17     37s] **INFO: Identified 3 error(s) and 0 warning(s) during 'check_design -type {place}'.
+[12/07 12:03:17     37s] End: Design checking
+[12/07 12:03:17     37s] @@file 122: redirect $var(reports)/$var(stage)/check_timing_library_consistency.rpt -tee { check_timing_library_consistency }
+[12/07 12:03:18     37s] Checking the Library binding for instance in active view 'default_analysis_view_setup'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerlr' cell 'PCORNERDG' in view 'default_analysis_view_setup'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerll' cell 'PCORNERDG' in view 'default_analysis_view_setup'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerur' cell 'PCORNERDG' in view 'default_analysis_view_setup'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerul' cell 'PCORNERDG' in view 'default_analysis_view_setup'
+[12/07 12:03:18     37s] Fail. Missing Library for some instance found in view 'default_analysis_view_setup'
+[12/07 12:03:18     37s] Checking the Library binding for instance in active view 'default_analysis_view_hold'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerlr' cell 'PCORNERDG' in view 'default_analysis_view_hold'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerll' cell 'PCORNERDG' in view 'default_analysis_view_hold'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerur' cell 'PCORNERDG' in view 'default_analysis_view_hold'
+[12/07 12:03:18     37s] No library found for instance 'IOPADS_INST/Pcornerul' cell 'PCORNERDG' in view 'default_analysis_view_hold'
+[12/07 12:03:18     37s] Fail. Missing Library for some instance found in view 'default_analysis_view_hold'
+[12/07 12:03:18     37s] @file 123:
+[12/07 12:03:18     37s] @@file 124: write_db $var(dbs)/${var(stage)}.db
+[12/07 12:03:18     37s] report_message: '-start_cmd/-end_cmd' can not be nested. Interior calls do nothing. Ignore.
+[12/07 12:03:18     37s] #% Begin save design ... (date=12/07 12:03:18, mem=2726.0M)
+[12/07 12:03:18     37s] % Begin Save ccopt configuration ... (date=12/07 12:03:18, mem=2726.0M)
+[12/07 12:03:18     37s] % End Save ccopt configuration ... (date=12/07 12:03:18, total cpu=0:00:00.1, real=0:00:00.0, peak res=2727.3M, current mem=2727.3M)
+[12/07 12:03:18     37s] % Begin Save netlist data ... (date=12/07 12:03:18, mem=2727.4M)
+[12/07 12:03:18     37s] Writing Binary DB to dbs/floorplan.db/DTMF_CHIP.v.bin in single-threaded mode...
+[12/07 12:03:18     37s] % End Save netlist data ... (date=12/07 12:03:18, total cpu=0:00:00.1, real=0:00:00.0, peak res=2727.4M, current mem=2726.7M)
+[12/07 12:03:18     37s] Saving symbol-table file ...
+[12/07 12:03:18     37s] Saving congestion map file dbs/floorplan.db/DTMF_CHIP.route.congmap.gz ...
+[12/07 12:03:18     37s] % Begin Save AAE data ... (date=12/07 12:03:18, mem=2726.9M)
+[12/07 12:03:18     37s] Saving AAE Data ...
+[12/07 12:03:18     37s] % End Save AAE data ... (date=12/07 12:03:18, total cpu=0:00:00.1, real=0:00:00.0, peak res=2727.3M, current mem=2727.3M)
+[12/07 12:03:19     37s] Saving mode setting ...
+[12/07 12:03:19     37s] Saving root attributes to be loaded post write_db ...
+[12/07 12:03:19     38s] Saving global file ...
+[12/07 12:03:19     38s] Saving root attributes to be loaded previous write_db ...
+[12/07 12:03:20     39s] % Begin Save floorplan data ... (date=12/07 12:03:20, mem=2733.8M)
+[12/07 12:03:20     39s] Saving floorplan file ...
+[12/07 12:03:20     39s] Convert 0 swires and 0 svias from compressed groups
+[12/07 12:03:20     39s] % End Save floorplan data ... (date=12/07 12:03:20, total cpu=0:00:00.1, real=0:00:00.0, peak res=2733.8M, current mem=2733.8M)
+[12/07 12:03:20     39s] Saving PG file dbs/floorplan.db/DTMF_CHIP.pg.gz, version#2, (Created by Innovus v25.12-s079_1 on Mon Dec  7 12:03:20 2026)
+[12/07 12:03:20     39s] *** Completed savePGFile (cpu=0:00:00.0 real=0:00:00.0 mem=2734.0M) ***
+[12/07 12:03:20     39s] *info - save blackBox cells to lef file dbs/floorplan.db/DTMF_CHIP.bbox.lef
+[12/07 12:03:20     39s] Saving Drc markers ...
+[12/07 12:03:21     39s] ... 68 markers are saved ...
+[12/07 12:03:21     39s] ... 3 geometry drc markers are saved ...
+[12/07 12:03:21     39s] ... 0 antenna drc markers are saved ...
+[12/07 12:03:21     39s] % Begin Save placement data ... (date=12/07 12:03:21, mem=2734.6M)
+[12/07 12:03:21     39s] ** Saving stdCellPlacement_binary (version# 2) ...
+[12/07 12:03:21     39s] *** Completed savePlace (cpu=0:00:00.0 real=0:00:00.0 mem=2734.7M) ***
+[12/07 12:03:21     39s] Save Adaptive View Pruning View Names to Binary file
+[12/07 12:03:21     39s] % End Save placement data ... (date=12/07 12:03:21, total cpu=0:00:00.1, real=0:00:00.0, peak res=2734.7M, current mem=2734.7M)
+[12/07 12:03:21     39s] % Begin Save routing data ... (date=12/07 12:03:21, mem=2734.7M)
+[12/07 12:03:21     39s] Saving route file ...
+[12/07 12:03:21     39s] *** Completed saveRoute (cpu=0:00:00.0 real=0:00:00.0 mem=2735.8M) ***
+[12/07 12:03:21     39s] % End Save routing data ... (date=12/07 12:03:21, total cpu=0:00:00.1, real=0:00:00.0, peak res=2734.8M, current mem=2734.8M)
+[12/07 12:03:21     39s] Saving property file dbs/floorplan.db/DTMF_CHIP.prop
+[12/07 12:03:21     39s] *** Completed saveProperty (cpu=0:00:00.0 real=0:00:00.0 mem=2739.4M) ***
+[12/07 12:03:21     39s] Saving preRoute extracted patterns in file 'dbs/floorplan.db/DTMF_CHIP.techData.gz' ...
+[12/07 12:03:21     39s] Saving preRoute extraction data in directory 'dbs/floorplan.db/extraction/' ...
+[12/07 12:03:21     39s] eee: Checksum of RC Grid density data=72
+[12/07 12:03:21     39s] % Begin Save power constraints data ... (date=12/07 12:03:21, mem=2738.3M)
+[12/07 12:03:21     39s] % End Save power constraints data ... (date=12/07 12:03:21, total cpu=0:00:00.1, real=0:00:00.0, peak res=2738.5M, current mem=2738.5M)
+[12/07 12:03:22     39s] Generated self-contained design floorplan.db
+[12/07 12:03:23     40s] #% End save design ... (date=12/07 12:03:23, total cpu=0:00:02.9, real=0:00:05.0, peak res=2771.7M, current mem=2771.7M)
+[12/07 12:03:23     40s] report_message: '-start_cmd/-end_cmd' can not be nested. Interior calls do nothing. Ignore.
+[12/07 12:03:23     40s] *** Message Summary: 0 warning(s), 0 error(s)
+[12/07 12:03:23     40s] 
+[12/07 12:03:23     40s] #@ End verbose source: SCRIPTS/floorplan.tcl
+[12/07 12:03:23     40s] 
+[12/07 12:03:23     40s] *** Summary of all messages that are not suppressed in this session:
+[12/07 12:03:23     40s] Severity  ID               Count  Summary                                  
+[12/07 12:03:23     40s] WARNING   IMPLF-200            4  Pin '%s' in macro '%s' has no ANTENNAGAT...
+[12/07 12:03:23     40s] WARNING   IMPLF-201           50  Pin '%s' in macro '%s' has no ANTENNADIF...
+[12/07 12:03:23     40s] 
+[12/07 12:03:23     40s] *** Memory Usage v#3 (Current mem = 2771.914M, initial mem = 983.770M) ***
+[12/07 12:03:23     40s] WARNING   IMPFP-7237           4  CORE's corner: %s is NOT on %s,  Please ...
+[12/07 12:03:23     40s] WARNING   IMPFP-7235           2  DIE's corner: %s is NOT on %s,  Please u...
+[12/07 12:03:23     40s] WARNING   IMPFP-127            8  Incorrect LEF/OA class of cell '%s', exp...
+[12/07 12:03:23     40s] WARNING   IMPFP-7410          10  PlacementBlockage (%s) is NOT on grid %s...
+[12/07 12:03:23     40s] WARNING   IMPFP-10013         24  Halo should be created around block %s a...
+[12/07 12:03:23     40s] WARNING   IMPFP-325            1  Floorplan of the design is resized. All ...
+[12/07 12:03:23     40s] WARNING   IMPFP-3961           4  The techSite '%s' has no related standar...
+[12/07 12:03:23     40s] WARNING   IMPFP-4026           4  Adjusting core to '%s' to %f due to trac...
+[12/07 12:03:23     40s] WARNING   IMPSYC-2             1  Timing information is not defined for ce...
+[12/07 12:03:23     40s] WARNING   IMPVL-159          932  Pin '%s' of cell '%s' is defined in LEF ...
+[12/07 12:03:23     40s] WARNING   IMPPP-531           19  ViaGen Warning: Due to %s, viaGen fail t...
+[12/07 12:03:23     40s] WARNING   IMPPP-557            6  A single-layer VIARULE GENERATE for turn...
+[12/07 12:03:23     40s] WARNING   IMPPP-570           12  The power planner trimmed the newly gene...
+[12/07 12:03:23     40s] WARNING   IMPSR-4302           3  Cap-table/qrcTechFile is found in the de...
+[12/07 12:03:23     40s] WARNING   IMPSR-1255           2  Cannot find any non 'CLASS CORE' pad pin...
+[12/07 12:03:23     40s] ERROR     CHKPLC-11            3  Macro cell <%s> should have a fully cove...
+[12/07 12:03:23     40s] WARNING   NRIF-95              8  Option set_db route_top_routing_layer ha...
+[12/07 12:03:23     40s] WARNING   TECHLIB-302          6  No function defined for cell '%s'. The c...
+[12/07 12:03:23     40s] WARNING   TECHLIB-1177         4  'index_%d' defined in '%s' group should ...
+[12/07 12:03:23     40s] WARNING   TECHLIB-9108        16   '%s' not specified in the library, usin...
+[12/07 12:03:23     40s] *** Message Summary: 1120 warning(s), 3 error(s)
+[12/07 12:03:23     40s] 
+[12/07 12:03:23     40s] --- Ending "Innovus" (totcpu=0:00:40.4, real=0:00:43.0, mem=2771.9M) ---

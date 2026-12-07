@@ -1,0 +1,8 @@
+Cell abstract LEFs (physical views of library cells).
+
+  stdcells.lef — stdcells, fillers, ANTENNA
+  pads.lef     — I/O / corner / power pads
+  macros.lef   — RAMs, ROM, PLL
+
+Read order after pnr_tech_files/tech.lef:
+  stdcells.lef → pads.lef → macros.lef

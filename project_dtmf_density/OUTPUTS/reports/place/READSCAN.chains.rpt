@@ -1,0 +1,17 @@
+[1] scan info : scan2  
+  START: scan_in_2 (996.035, 1510.810)
+  STOP: scan_out_2 (955.915, 0.790)
+
+
+  scan bits        : 129
+  float wire lengF ordered sections ...
+Successfully applied all DEF ordered sections.
+*** Scan Sanity Check Summary:
+*** 2 scan chains passed sanity check.
+save out the reporting file "OUTPUTS/reports/place/READSCAN.chains.rpt"
+re length: 6540.250
+  order wire length: 1915.300
+  total wire length: 8455.550
+
+
+

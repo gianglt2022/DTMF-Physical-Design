@@ -1,0 +1,29 @@
+    Hinst Name                                       Module Name          Inst Count           Total Area
+------------------------------------------------------------------------------------------------------
+DTMF_CHIP                                                                       5981          1278190.360
+  DTMF_INST                                          dtmf_recvr_core            5910           427490.360
+    DTMF_INST/ARB_INST                               arb                          25            47723.732
+    DTMF_INST/DATA_SAMPLE_MUX_INST                   data_sample_mux              27              661.954
+    DTMF_INST/DIGIT_REG_INST                         digit_reg                    12              738.461
+    DTMF_INST/DMA_INST                               dma                          63             1982.534
+    DTMF_INST/RAM_128x16_TEST_INST                   ram_128x16_test              18            75734.220
+    DTMF_INST/RAM_256x16_TEST_INST                   ram_256x16_test              18            87738.155
+    DTMF_INST/RESULTS_CONV_INST                      results_conv               1718            36806.616
+    DTMF_INST/SPI_INST                               spi                          56             2474.842
+    DTMF_INST/TDSP_CORE_INST                         tdsp_core                  3827            87274.757
+      DTMF_INST/TDSP_CORE_INST/ACCUM_STAT_INST       accum_stat                   22              362.578
+      DTMF_INST/TDSP_CORE_INST/ALU_32_INST           alu_32                      907            13082.731
+      DTMF_INST/TDSP_CORE_INST/DATA_BUS_MACH_INST    data_bus_mach                96             2973.802
+      DTMF_INST/TDSP_CORE_INST/DECODE_INST           decode_i                    175             5611.637
+      DTMF_INST/TDSP_CORE_INST/EXECUTE_INST          execute_i                   748            22217.026
+      DTMF_INST/TDSP_CORE_INST/MPY_32_INST           mult_32                    1103            27329.702
+        DTMF_INST/TDSP_CORE_INST/MPY_32_INST/M16X16_INST m16x16                      817            23404.550
+      DTMF_INST/TDSP_CORE_INST/PORT_BUS_MACH_INST    port_bus_mach                93             2920.579
+      DTMF_INST/TDSP_CORE_INST/PROG_BUS_MACH_INST    prog_bus_mach                76             2790.850
+      DTMF_INST/TDSP_CORE_INST/TDSP_CORE_GLUE_INST   tdsp_core_glue              550             8515.584
+      DTMF_INST/TDSP_CORE_INST/TDSP_CORE_MACH_INST   tdsp_core_mach               49             1363.824
+    DTMF_INST/TDSP_DS_CS_INST                        tdsp_ds_cs                   35              542.203
+    DTMF_INST/TDSP_MUX                               tdsp_data_mux                17              439.085
+    DTMF_INST/TEST_CONTROL_INST                      test_control                  6              159.667
+    DTMF_INST/ULAW_LIN_CONV_INST                     ulaw_lin_conv                86             1200.830
+  IOPADS_INST                                        iopads                       71           850700.000

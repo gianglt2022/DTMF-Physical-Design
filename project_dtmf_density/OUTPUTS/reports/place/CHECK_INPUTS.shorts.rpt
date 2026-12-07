@@ -1,0 +1,93 @@
+#-limit 2147483646                       # int, default=2147483646, user setting
+#-check_same_via_cell true               # bool, default=false, user setting
+ *** Starting Verify DRC (MEM: 2641.3) ***
+
+  VERIFY DRC ...... Starting Verification
+  VERIFY DRC ...... Initializing
+  VERIFY DRC ...... Deleting Existing Violations
+  VERIFY DRC ...... Creating Sub-Areas
+  VERIFY DRC ...... Using new threading
+  VERIFY DRC ...... Sub-Area: {0.000 0.000 253.760 253.760} 1 of 36
+  VERIFY DRC ...... Sub-Area : 1 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 0.000 507.520 253.760} 2 of 36
+  VERIFY DRC ...... Sub-Area : 2 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 0.000 761.280 253.760} 3 of 36
+  VERIFY DRC ...... Sub-Area : 3 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 0.000 1015.040 253.760} 4 of 36
+  VERIFY DRC ...... Sub-Area : 4 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 0.000 1268.800 253.760} 5 of 36
+  VERIFY DRC ...... Sub-Area : 5 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 0.000 1512.140 253.760} 6 of 36
+  VERIFY DRC ...... Sub-Area : 6 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 253.760 253.760 507.520} 7 of 36
+  VERIFY DRC ...... Sub-Area : 7 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 253.760 507.520 507.520} 8 of 36
+  VERIFY DRC ...... Sub-Area : 8 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 253.760 761.280 507.520} 9 of 36
+  VERIFY DRC ...... Sub-Area : 9 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 253.760 1015.040 507.520} 10 of 36
+  VERIFY DRC ...... Sub-Area : 10 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 253.760 1268.800 507.520} 11 of 36
+  VERIFY DRC ...... Sub-Area : 11 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 253.760 1512.140 507.520} 12 of 36
+  VERIFY DRC ...... Sub-Area : 12 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 507.520 253.760 761.280} 13 of 36
+  VERIFY DRC ...... Sub-Area : 13 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 507.520 507.520 761.280} 14 of 36
+  VERIFY DRC ...... Sub-Area : 14 complete 2 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 507.520 761.280 761.280} 15 of 36
+  VERIFY DRC ...... Sub-Area : 15 complete 1 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 507.520 1015.040 761.280} 16 of 36
+  VERIFY DRC ...... Sub-Area : 16 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 507.520 1268.800 761.280} 17 of 36
+  VERIFY DRC ...... Sub-Area : 17 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 507.520 1512.140 761.280} 18 of 36
+  VERIFY DRC ...... Sub-Area : 18 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 761.280 253.760 1015.040} 19 of 36
+  VERIFY DRC ...... Sub-Area : 19 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 761.280 507.520 1015.040} 20 of 36
+  VERIFY DRC ...... Sub-Area : 20 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 761.280 761.280 1015.040} 21 of 36
+  VERIFY DRC ...... Sub-Area : 21 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 761.280 1015.040 1015.040} 22 of 36
+  VERIFY DRC ...... Sub-Area : 22 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 761.280 1268.800 1015.040} 23 of 36
+  VERIFY DRC ...... Sub-Area : 23 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 761.280 1512.140 1015.040} 24 of 36
+  VERIFY DRC ...... Sub-Area : 24 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 1015.040 253.760 1268.800} 25 of 36
+  VERIFY DRC ...... Sub-Area : 25 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 1015.040 507.520 1268.800} 26 of 36
+  VERIFY DRC ...... Sub-Area : 26 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 1015.040 761.280 1268.800} 27 of 36
+  VERIFY DRC ...... Sub-Area : 27 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 1015.040 1015.040 1268.800} 28 of 36
+  VERIFY DRC ...... Sub-Area : 28 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 1015.040 1268.800 1268.800} 29 of 36
+  VERIFY DRC ...... Sub-Area : 29 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 1015.040 1512.140 1268.800} 30 of 36
+  VERIFY DRC ...... Sub-Area : 30 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {0.000 1268.800 253.760 1511.600} 31 of 36
+  VERIFY DRC ...... Sub-Area : 31 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {253.760 1268.800 507.520 1511.600} 32 of 36
+  VERIFY DRC ...... Sub-Area : 32 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {507.520 1268.800 761.280 1511.600} 33 of 36
+  VERIFY DRC ...... Sub-Area : 33 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {761.280 1268.800 1015.040 1511.600} 34 of 36
+  VERIFY DRC ...... Sub-Area : 34 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1015.040 1268.800 1268.800 1511.600} 35 of 36
+  VERIFY DRC ...... Sub-Area : 35 complete 0 Viols.
+  VERIFY DRC ...... Sub-Area: {1268.800 1268.800 1512.140 1511.600} 36 of 36
+  VERIFY DRC ...... Sub-Area : 36 complete 0 Viols.
+
+  Verification Complete : 3 Viols.
+
+ Violation Summary By Layer and Type:
+
+	          Short   Totals
+	Metal2        1        1
+	Metal5        2        2
+	Totals        3        3
+
+ *** End Verify DRC (CPU TIME: 0:00:00.1  ELAPSED TIME: 0:00:00.0  MEM: 9.6M) ***
+

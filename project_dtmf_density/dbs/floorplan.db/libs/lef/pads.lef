@@ -1,0 +1,659 @@
+# I/O pads — split from all.lef for PD1 labs
+VERSION 5.4 ;
+NAMESCASESENSITIVE ON ;
+BUSBITCHARS "[]" ;
+DIVIDERCHAR "/" ;
+
+MACRO PCORNERDG
+    CLASS ENDCAP BOTTOMLEFT ;
+    FOREIGN PCORNERDG 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 235.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE corner ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 235.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 235.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 235.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 235.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 235.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 235.000 235.000 ;
+    END
+END PCORNERDG
+
+MACRO PDIDGZ
+    CLASS PAD ;
+    FOREIGN PDIDGZ 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 40.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    PIN PAD
+        DIRECTION INPUT ;
+	AntennaGateArea 6.000000 ;
+	AntennaDiffArea 2502.650200 ;
+        PORT
+        LAYER Metal1 ;
+        RECT  18.550 0.000 22.460 1.580 ;
+        LAYER Metal2 ;
+        RECT  18.550 0.000 22.460 1.580 ;
+        END
+    END PAD
+    PIN C
+        DIRECTION OUTPUT ;
+	AntennaDiffArea 16.200000 ;
+        PORT
+        LAYER Metal1 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal2 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal3 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal4 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal5 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal6 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        END
+    END C
+    OBS
+        LAYER Metal1 ;
+        RECT  34.400 0.000 40.000 235.000 ;
+        RECT  31.940 0.000 34.400 234.170 ;
+        RECT  22.690 0.000 31.940 235.000 ;
+        RECT  18.320 1.810 22.690 235.000 ;
+        RECT  0.000 0.000 18.320 235.000 ;
+        LAYER Via12 ;
+        RECT  32.420 234.570 33.920 234.830 ;
+        LAYER Metal2 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  22.740 0.000 31.890 235.000 ;
+        RECT  18.270 1.860 22.740 235.000 ;
+        RECT  0.000 0.000 18.270 235.000 ;
+        LAYER Via23 ;
+        RECT  32.940 234.570 33.200 234.830 ;
+        LAYER Metal3 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  0.000 0.000 31.890 235.000 ;
+        LAYER Via34 ;
+        RECT  32.420 234.570 33.920 234.830 ;
+        LAYER Metal4 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  0.000 0.000 31.890 235.000 ;
+        LAYER Via45 ;
+        RECT  32.940 234.570 33.200 234.830 ;
+        LAYER Metal5 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  0.000 0.000 31.890 235.000 ;
+        LAYER Via56 ;
+        RECT  32.370 234.520 33.970 234.880 ;
+        LAYER Metal6 ;
+        RECT  34.630 0.000 40.000 235.000 ;
+        RECT  31.710 0.000 34.630 233.940 ;
+        RECT  0.000 0.000 31.710 235.000 ;
+    END
+END PDIDGZ
+
+MACRO PDO04CDG
+    CLASS PAD ;
+    FOREIGN PDO04CDG 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 40.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    PIN PAD
+        DIRECTION OUTPUT ;
+	AntennaDiffArea 2436.000000 ;
+        PORT
+        LAYER Metal1 ;
+        RECT  18.550 0.000 22.460 1.580 ;
+        LAYER Metal2 ;
+        RECT  18.550 0.000 22.460 1.580 ;
+        END
+    END PAD
+    PIN I
+        DIRECTION INPUT ;
+	AntennaGateArea 9.700000 ;
+        PORT
+        LAYER Metal1 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal2 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal3 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal4 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal5 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal6 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        END
+    END I
+    OBS
+        LAYER Metal1 ;
+        RECT  34.400 0.000 40.000 235.000 ;
+        RECT  31.940 0.000 34.400 234.170 ;
+        RECT  22.690 0.000 31.940 235.000 ;
+        RECT  18.320 1.810 22.690 235.000 ;
+        RECT  0.000 0.000 18.320 235.000 ;
+        LAYER Via12 ;
+        RECT  32.420 234.570 33.920 234.830 ;
+        LAYER Metal2 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  22.740 0.000 31.890 235.000 ;
+        RECT  18.270 1.860 22.740 235.000 ;
+        RECT  0.000 0.000 18.270 235.000 ;
+        LAYER Via23 ;
+        RECT  32.940 234.570 33.200 234.830 ;
+        LAYER Metal3 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  0.000 0.000 31.890 235.000 ;
+        LAYER Via34 ;
+        RECT  32.420 234.570 33.920 234.830 ;
+        LAYER Metal4 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  0.000 0.000 31.890 235.000 ;
+        LAYER Via45 ;
+        RECT  32.940 234.570 33.200 234.830 ;
+        LAYER Metal5 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  0.000 0.000 31.890 235.000 ;
+        LAYER Via56 ;
+        RECT  32.370 234.520 33.970 234.880 ;
+        LAYER Metal6 ;
+        RECT  34.630 0.000 40.000 235.000 ;
+        RECT  31.710 0.000 34.630 233.940 ;
+        RECT  0.000 0.000 31.710 235.000 ;
+    END
+END PDO04CDG
+
+MACRO PFEED01
+    CLASS PAD ;
+    FOREIGN PFEED01 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 0.100 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 0.100 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 0.100 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 0.100 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 0.100 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 0.100 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 0.100 235.000 ;
+    END
+END PFEED01
+
+MACRO PFEED1
+    CLASS PAD ;
+    FOREIGN PFEED1 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 1.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 1.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 1.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 1.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 1.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 1.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 1.000 235.000 ;
+    END
+END PFEED1
+
+MACRO PFEED10
+    CLASS PAD ;
+    FOREIGN PFEED10 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 10.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 10.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 10.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 10.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 10.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 10.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 10.000 235.000 ;
+    END
+END PFEED10
+
+MACRO PFEED2
+    CLASS PAD ;
+    FOREIGN PFEED2 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 2.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 2.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 2.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 2.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 2.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 2.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 2.000 235.000 ;
+    END
+END PFEED2
+
+MACRO PFEED20
+    CLASS PAD ;
+    FOREIGN PFEED20 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 20.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 20.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 20.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 20.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 20.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 20.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 20.000 235.000 ;
+    END
+END PFEED20
+
+MACRO PFEED35
+    CLASS PAD ;
+    FOREIGN PFEED35 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 35.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 35.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 35.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 35.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 35.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 35.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 35.000 235.000 ;
+    END
+END PFEED35
+
+MACRO PFEED5
+    CLASS PAD ;
+    FOREIGN PFEED5 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 5.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 5.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 5.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 5.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 5.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 5.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 5.000 235.000 ;
+    END
+END PFEED5
+
+MACRO PFEED50
+    CLASS PAD ;
+    FOREIGN PFEED50 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 50.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    OBS
+        LAYER Metal1 ;
+        RECT  0.000 0.000 50.000 235.000 ;
+        LAYER Metal2 ;
+        RECT  0.000 0.000 50.000 235.000 ;
+        LAYER Metal3 ;
+        RECT  0.000 0.000 50.000 235.000 ;
+        LAYER Metal4 ;
+        RECT  0.000 0.000 50.000 235.000 ;
+        LAYER Metal5 ;
+        RECT  0.000 0.000 50.000 235.000 ;
+        LAYER Metal6 ;
+        RECT  0.000 0.000 50.000 235.000 ;
+    END
+END PFEED50
+
+MACRO PVDD1DGZ
+    CLASS PAD POWER ;
+    FOREIGN PVDD1DGZ 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 40.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    PIN VDD
+        DIRECTION OUTPUT ;
+	AntennaDiffArea 2616.960000 ;
+        USE power ;
+        PORT
+	CLASS CORE ;
+        LAYER Metal1 ;
+        RECT  5.355 207.720 34.645 235.000 ;
+        LAYER Metal2 ;
+        RECT  5.355 207.720 34.645 235.000 ;
+        LAYER Metal3 ;
+        RECT  5.355 226.625 34.645 235.000 ;
+        LAYER Metal4 ;
+        RECT  5.355 226.625 34.645 235.000 ;
+        LAYER Metal5 ;
+        RECT  5.355 226.625 34.645 235.000 ;
+        LAYER Metal6 ;
+        RECT  5.355 226.625 34.645 235.000 ;
+        END
+    END VDD
+    OBS
+        LAYER Metal1 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 207.120 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via12 ;
+        RECT  5.355 227.480 34.645 232.940 ;
+        RECT  28.820 208.680 34.280 224.540 ;
+        RECT  21.120 208.680 26.580 224.540 ;
+        RECT  13.420 208.680 18.880 224.540 ;
+        RECT  5.720 208.680 11.180 224.540 ;
+        LAYER Metal2 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 207.120 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via23 ;
+        RECT  34.170 234.570 34.485 234.830 ;
+        RECT  6.165 226.960 34.170 234.830 ;
+        RECT  5.830 226.960 6.165 233.460 ;
+        LAYER Metal3 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 226.025 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via34 ;
+        RECT  33.875 227.480 34.645 232.940 ;
+        RECT  5.555 227.480 33.875 234.830 ;
+        RECT  5.355 227.480 5.555 232.940 ;
+        LAYER Metal4 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 226.025 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via45 ;
+        RECT  34.170 234.570 34.485 234.830 ;
+        RECT  6.165 226.960 34.170 234.830 ;
+        RECT  5.830 226.960 6.165 233.460 ;
+        LAYER Metal5 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 226.025 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via56 ;
+        RECT  33.925 227.430 34.645 232.990 ;
+        RECT  5.505 227.430 33.925 234.880 ;
+        RECT  5.355 227.430 5.505 232.990 ;
+        LAYER Metal6 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 226.025 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+    END
+END PVDD1DGZ
+
+MACRO PVSS1DGZ
+    CLASS PAD POWER ;
+    FOREIGN PVSS1DGZ 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 40.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    PIN VSS
+        DIRECTION OUTPUT ;
+	AntennaDiffArea 2616.960000 ;
+        USE ground ;
+        PORT
+	CLASS CORE ;
+        LAYER Metal1 ;
+        RECT  5.355 207.720 34.645 235.000 ;
+        LAYER Metal2 ;
+        RECT  5.355 207.720 34.645 235.000 ;
+        LAYER Metal3 ;
+        RECT  5.355 234.400 34.645 235.000 ;
+        LAYER Metal4 ;
+        RECT  5.355 234.400 34.645 235.000 ;
+        LAYER Metal5 ;
+        RECT  5.355 234.400 34.645 235.000 ;
+        LAYER Metal6 ;
+        RECT  5.355 234.400 34.645 235.000 ;
+        END
+    END VSS
+    OBS
+        LAYER Metal1 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 207.120 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via12 ;
+        RECT  28.820 208.680 34.280 224.540 ;
+        RECT  6.350 227.480 33.650 232.940 ;
+        RECT  21.120 208.680 26.580 224.540 ;
+        RECT  13.420 208.680 18.880 224.540 ;
+        RECT  5.720 208.680 11.180 224.540 ;
+        LAYER Metal2 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 207.120 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via23 ;
+        RECT  6.165 234.570 34.485 234.830 ;
+        RECT  5.830 218.040 34.170 224.540 ;
+        LAYER Metal3 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 233.800 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via34 ;
+        RECT  5.555 234.570 33.875 234.830 ;
+        LAYER Metal4 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 233.800 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via45 ;
+        RECT  6.165 234.570 34.485 234.830 ;
+        LAYER Metal5 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 233.800 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+        LAYER Via56 ;
+        RECT  5.505 234.520 33.925 234.880 ;
+        LAYER Metal6 ;
+        RECT  35.245 0.000 40.000 235.000 ;
+        RECT  4.755 0.000 35.245 233.800 ;
+        RECT  0.000 0.000 4.755 235.000 ;
+    END
+END PVSS1DGZ
+
+MACRO PDB04DGZ
+    CLASS PAD ;
+    FOREIGN PDB04DGZ 0.000 0.000  ;
+    ORIGIN 0.000 0.000 ;
+    SIZE 40.000 BY 235.000 ;
+    SYMMETRY x y r90 ;
+    SITE pad ;
+    PIN PAD
+        DIRECTION INOUT ;
+        PORT
+        LAYER Metal1 ;
+        RECT  18.550 0.000 22.460 1.580 ;
+        LAYER Metal2 ;
+        RECT  18.550 0.000 22.460 1.580 ;
+        END
+    END PAD
+    PIN OEN
+        DIRECTION INPUT ;
+        PORT
+        LAYER Metal1 ;
+        RECT  13.815 234.400 15.815 235.000 ;
+        LAYER Metal2 ;
+        RECT  13.815 234.400 15.815 235.000 ;
+        LAYER Metal3 ;
+        RECT  13.815 234.400 15.815 235.000 ;
+        LAYER Metal4 ;
+        RECT  13.815 234.400 15.815 235.000 ;
+        LAYER Metal5 ;
+        RECT  13.815 234.400 15.815 235.000 ;
+        LAYER Metal6 ;
+        RECT  13.815 234.400 15.815 235.000 ;
+        END
+    END OEN
+    PIN I
+        DIRECTION INPUT ;
+        PORT
+        LAYER Metal1 ;
+        RECT  19.575 234.400 21.575 235.000 ;
+        LAYER Metal2 ;
+        RECT  19.575 234.400 21.575 235.000 ;
+        LAYER Metal3 ;
+        RECT  19.575 234.400 21.575 235.000 ;
+        LAYER Metal4 ;
+        RECT  19.575 234.400 21.575 235.000 ;
+        LAYER Metal5 ;
+        RECT  19.575 234.400 21.575 235.000 ;
+        LAYER Metal6 ;
+        RECT  19.575 234.400 21.575 235.000 ;
+        END
+    END I
+    PIN C
+        DIRECTION OUTPUT ;
+        PORT
+        LAYER Metal1 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal2 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal3 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal4 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal5 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        LAYER Metal6 ;
+        RECT  32.170 234.400 34.170 235.000 ;
+        END
+    END C
+    OBS
+        LAYER Metal1 ;
+        RECT  34.400 0.000 40.000 235.000 ;
+        RECT  31.940 0.000 34.400 234.170 ;
+        RECT  22.690 0.000 31.940 235.000 ;
+        RECT  21.805 1.810 22.690 235.000 ;
+        RECT  19.345 1.810 21.805 234.170 ;
+        RECT  18.320 1.810 19.345 235.000 ;
+        RECT  16.045 0.000 18.320 235.000 ;
+        RECT  13.585 0.000 16.045 234.170 ;
+        RECT  0.000 0.000 13.585 235.000 ;
+        LAYER Via12 ;
+        RECT  32.420 234.570 33.920 234.830 ;
+        RECT  19.825 234.570 21.325 234.830 ;
+        RECT  14.065 234.570 15.565 234.830 ;
+        LAYER Metal2 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  22.740 0.000 31.890 235.000 ;
+        RECT  21.855 1.860 22.740 235.000 ;
+        RECT  19.295 1.860 21.855 234.120 ;
+        RECT  18.270 1.860 19.295 235.000 ;
+        RECT  16.095 0.000 18.270 235.000 ;
+        RECT  13.535 0.000 16.095 234.120 ;
+        RECT  0.000 0.000 13.535 235.000 ;
+        LAYER Via23 ;
+        RECT  32.940 234.570 33.200 234.830 ;
+        RECT  20.345 234.570 20.605 234.830 ;
+        RECT  14.585 234.570 14.845 234.830 ;
+        LAYER Metal3 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  21.855 0.000 31.890 235.000 ;
+        RECT  19.295 0.000 21.855 234.120 ;
+        RECT  16.095 0.000 19.295 235.000 ;
+        RECT  13.535 0.000 16.095 234.120 ;
+        RECT  0.000 0.000 13.535 235.000 ;
+        LAYER Via34 ;
+        RECT  32.420 234.570 33.920 234.830 ;
+        RECT  19.825 234.570 21.325 234.830 ;
+        RECT  14.065 234.570 15.565 234.830 ;
+        LAYER Metal4 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  21.855 0.000 31.890 235.000 ;
+        RECT  19.295 0.000 21.855 234.120 ;
+        RECT  16.095 0.000 19.295 235.000 ;
+        RECT  13.535 0.000 16.095 234.120 ;
+        RECT  0.000 0.000 13.535 235.000 ;
+        LAYER Via45 ;
+        RECT  32.940 234.570 33.200 234.830 ;
+        RECT  20.345 234.570 20.605 234.830 ;
+        RECT  14.585 234.570 14.845 234.830 ;
+        LAYER Metal5 ;
+        RECT  34.450 0.000 40.000 235.000 ;
+        RECT  31.890 0.000 34.450 234.120 ;
+        RECT  21.855 0.000 31.890 235.000 ;
+        RECT  19.295 0.000 21.855 234.120 ;
+        RECT  16.095 0.000 19.295 235.000 ;
+        RECT  13.535 0.000 16.095 234.120 ;
+        RECT  0.000 0.000 13.535 235.000 ;
+        LAYER Via56 ;
+        RECT  32.370 234.520 33.970 234.880 ;
+        RECT  19.775 234.520 21.375 234.880 ;
+        RECT  14.015 234.520 15.615 234.880 ;
+        LAYER Metal6 ;
+        RECT  34.630 0.000 40.000 235.000 ;
+        RECT  31.710 0.000 34.630 233.940 ;
+        RECT  22.035 0.000 31.710 235.000 ;
+        RECT  19.115 0.000 22.035 233.940 ;
+        RECT  16.275 0.000 19.115 235.000 ;
+        RECT  13.355 0.000 16.275 233.940 ;
+        RECT  0.000 0.000 13.355 235.000 ;
+    END
+END PDB04DGZ
+
+END LIBRARY

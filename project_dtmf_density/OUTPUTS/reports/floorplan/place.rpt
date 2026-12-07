@@ -1,0 +1,11 @@
+Begin: Design checking
+        Messages issued during checks:
+----------------------------------------------------------------------------------------------------------
+| ID                | Severity  | Count       | Description                                              |
+----------------------------------------------------------------------------------------------------------
+| CHKPLC-11         | error     | 3           | Macro cell <%s> should have a fully covered obstruction. |
+----------------------------------------------------------------------------------------------------------
+		(Real time: 0:00:00.0, Memory: 2720.9M)
+
+**INFO: Identified 3 error(s) and 0 warning(s) during 'check_design -type {place}'.
+End: Design checking

@@ -1,0 +1,347 @@
+env CDS_WORKAREA is set to /data/tresemi/workspace/student_tresemi34/project_dtmf_density
+
+Power Net Detected:
+        Voltage	    Name
+             0V	    VSS
+          1.62V	    VDD
+             0V	    VSS
+          1.62V	    VDD
+Using Power View: default_analysis_view_setup.
+AAE_INFO: opIsDesignInPostRouteState() is 0
+#################################################################################
+# Design Stage: PreRoute
+# Design Name: DTMF_CHIP
+# Design Mode: 90nm
+# Analysis Mode: MMMC Non-OCV 
+# Parasitics Mode: No SPEF/RCDB 
+# Signoff Settings: SI Off 
+#################################################################################
+Calculate delays in BcWc mode...
+Start delay calculation (fullDC) (1 T). (MEM=3029.55)
+Total number of fetched objects 6519
+AAE_INFO: Total number of nets for which stage creation was skipped for all views 0
+End delay calculation. (MEM=3061.94 CPU=0:00:00.8 REAL=0:00:01.0)
+End delay calculation (fullDC). (MEM=3061.94 CPU=0:00:00.9 REAL=0:00:01.0)
+
+Begin Power Analysis
+
+             0V	    VSS
+          1.62V	    VDD
+
+Warning:
+  There are 2 power/gnd nets that are not connected
+VSS VDD ...
+Use 'globalNetConnect' to define rail connections.
+** WARN:  (VOLTUS_POWR-2035): There are 2 power/gnd nets that are not connected
+VSS VDD ...
+Use 'globalNetConnect' to define rail connections.
+
+
+
+Begin Processing Timing Library for Power Calculation
+
+Ended Processing Timing Library for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3055.02MB/5369.62MB/3055.02MB)
+
+
+
+Begin Processing Power Net/Grid for Power Calculation
+
+Ended Processing Power Net/Grid for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3055.02MB/5369.62MB/3055.02MB)
+
+Begin Processing Timing Window Data for Power Calculation
+
+vclk1(181.818MHz) CK: assigning clock vclk1 to net DTMF_INST/m_clk
+vclk2(90.9091MHz) CK: assigning clock vclk2 to net DTMF_INST/m_digit_clk
+CK: assigning clock vclk2 to net DTMF_INST/m_spi_clk
+CK: assigning clock vclk2 to net DTMF_INST/m_ram_clk
+CK: assigning clock vclk2 to net DTMF_INST/m_dsram_clk
+CK: assigning clock vclk2 to net DTMF_INST/m_rcc_clk
+Ended Processing Timing Window Data for Power Calculation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3055.64MB/5369.62MB/3055.64MB)
+
+Begin Processing User Attributes
+
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3055.64MB/5369.62MB/3055.64MB)
+
+Begin Processing Signal Activity
+
+
+Starting Building Netlist
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 10%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 20%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 30%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 40%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 50%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 60%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 70%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 80%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 90%
+
+Finished Building Netlist
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+
+Starting Levelizing
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 10%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 20%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 30%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 40%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 50%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 60%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 70%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 80%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 90%
+
+Finished Levelizing
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+
+Starting Activity Propagation
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 10%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 20%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 30%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 40%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 50%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 60%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 70%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 80%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 90%
+
+Finished Activity Propagation
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+Ended Processing Signal Activity: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3058.77MB/5377.62MB/3058.77MB)
+
+Begin Power Computation
+
+      ----------------------------------------------------------
+      # of cell(s) missing both power/leakage table: 0
+      # of cell(s) missing power table: 3
+      # of cell(s) missing leakage table: 4
+      ----------------------------------------------------------
+CellName                                  Missing Table(s)
+PDIDGZ                                    leakage power, 
+PDO04CDG                                  leakage power, 
+PVDD1DGZ                                  internal power, leakage power, 
+PVSS1DGZ                                  internal power, leakage power, 
+pllclk                                    internal power, 
+
+
+
+Starting Calculating power
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+ ... Calculating switching power
+  instance IOPADS_INST/Ptdigop7 is not connected to any rail
+  instance IOPADS_INST/Ptdigop6 is not connected to any rail
+  instance IOPADS_INST/Ptdigop5 is not connected to any rail
+  instance IOPADS_INST/Ptdigop4 is not connected to any rail
+  instance IOPADS_INST/Ptdigop3 is not connected to any rail
+  only first five unconnected instances are listed...
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 10%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 20%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 30%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 40%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 50%
+ ... Calculating internal and leakage power
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 60%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 70%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 80%
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT): 90%
+
+Finished Calculating power
+2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+      # of MSMV cell(s) missing power_level: 0
+Ended Power Computation: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3059.39MB/5377.62MB/3059.39MB)
+
+Begin Processing User Attributes
+
+Begin Processing set_power
+Ended Processing set_power: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3059.39MB/5377.62MB/3059.39MB)
+Ended Processing User Attributes: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3059.39MB/5377.62MB/3059.39MB)
+
+Ended Power Analysis: (cpu=0:00:00, real=0:00:00, mem(process/total/peak)=3059.39MB/5377.62MB/3059.39MB)
+
+Begin Boundary Leakage Calculation
+Ended Boundary Leakage Calculation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3059.39MB/5377.62MB/3059.39MB)
+Begin Static Power Report Generation
+*----------------------------------------------------------------------------------------
+*	Innovus 25.12-s079_1 (64bit) 11/18/2025 12:56 (Linux 4.18.0-305.el8.x86_64)
+*	
+*
+* 	Date & Time:	2026-Dec-07 12:02:35 (2026-Dec-07 05:02:35 GMT)
+*
+*----------------------------------------------------------------------------------------
+*
+*	Design: DTMF_CHIP
+*
+*	Liberty Libraries used:
+*	        default_analysis_view_setup: pdks/tsmc18_1p6m/timing_models/rom_512x16A_slow_syn.lib
+*	        default_analysis_view_setup: pdks/tsmc18_1p6m/timing_models/tpz973gwc-lite_slow.lib
+*	        default_analysis_view_setup: pdks/tsmc18_1p6m/timing_models/ram_256x16A_slow_syn.lib
+*	        default_analysis_view_setup: pdks/tsmc18_1p6m/timing_models/ram_128x16A_slow_syn.lib
+*	        default_analysis_view_setup: pdks/tsmc18_1p6m/timing_models/slow.lib
+*	        default_analysis_view_setup: pdks/tsmc18_1p6m/timing_models/pllclk_slow.lib
+*
+*	Parasitic Files used:
+*
+*       Power View : default_analysis_view_setup
+*
+*       User-Defined Activity : N.A.
+*
+*       Activity File: N.A.
+*
+*       Hierarchical Global Activity: N.A.
+*
+*       Global Activity: N.A.
+*
+*       Sequential Element Activity: 0.100000
+*
+*       Primary Input Activity: 0.200000
+*
+*       Default icg ratio: N.A.
+*
+*       Global Comb ClockGate Ratio: N.A.
+*
+*	Power Units = 1mW
+*
+*	Time Units = 1e-09 secs
+*
+*       report_power
+*
+-----------------------------------------------------------------------------------------
+  16 instances have no static power
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Ptestmdip (PDIDGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pscanenip (PDIDGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pcornerlr (PCORNERDG) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pcornerll (PCORNERDG) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pcornerur (PCORNERDG) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pcornerul (PCORNERDG) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pavss0 (PVSS1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pavdd0 (PVDD1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvdd3 (PVDD1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvdd2 (PVDD1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvdd1 (PVDD1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvdd0 (PVDD1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvss3 (PVSS1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvss2 (PVSS1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvss1 (PVSS1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+** WARN:  (VOLTUS_POWR-2152): Instance IOPADS_INST/Pvss0 (PVSS1DGZ) has no static power. This might be because either the duty cycle and activity of all the connected nets
+is 0 or the instance is connected to power off rails. If this is not the expected behaviour and static power is required, ensure that the instance is connected
+to power on rails and that the duty cycle and activity of at least one net is not 0.
+
+*
+
+
+
+Total Power
+-----------------------------------------------------------------------------------------
+Total Internal Power:       83.20944705 	   97.3286%
+Total Switching Power:       2.27948251 	    2.6663%
+Total Leakage Power:         0.00434797 	    0.0051%
+Total Power:                85.49327753
+-----------------------------------------------------------------------------------------
+
+
+Group                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Sequential                         7.028      0.2045    0.001248       7.233       8.461
+Macro                              58.57     0.03707           0        58.6       68.55
+IO                                 15.04    0.008977           0       15.05       17.61
+Combinational                      2.547       2.029    0.003092       4.579       5.356
+Clock (Combinational)            0.02525           0    7.84e-06     0.02526     0.02954
+Clock (Sequential)                     0           0           0           0           0
+-----------------------------------------------------------------------------------------
+Total                              83.21       2.279    0.004348       85.49         100
+-----------------------------------------------------------------------------------------
+
+
+Rail                  Voltage   Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+Default                  1.62      83.21       2.279    0.004348       85.49         100
+
+
+Clock                           Internal   Switching     Leakage       Total  Percentage 
+                                Power      Power         Power         Power  (%)        
+-----------------------------------------------------------------------------------------
+vclk1                           0.007219           0   1.307e-06     0.00722    0.008445
+vclk2                            0.01803           0   6.533e-06     0.01804      0.0211
+-----------------------------------------------------------------------------------------
+Total                            0.02525           0    7.84e-06     0.02526     0.02954
+-----------------------------------------------------------------------------------------
+Clock: vclk1
+Clock Period: 0.005500 usec 
+Clock Toggle Rate:   363.6364 Mhz 
+Clock Static Probability:  0.5000
+  
+Clock: vclk2
+Clock Period: 0.011000 usec 
+Clock Toggle Rate:   181.8182 Mhz 
+Clock Static Probability:  0.5000
+  
+ 
+ 
+-----------------------------------------------------------------------------------------
+*	Power Distribution Summary: 
+*              Highest Average Power: DTMF_INST/ARB_INST/ROM_512x16_0_INST (rom_512x16A):            39.69
+*              Highest Leakage Power: DTMF_INST/TDSP_CORE_INST/MPY_32_INST/M16X16_INST/i_290 (ADDFHX1):        4.104e-06
+*                Total Cap:      6.5755e-11 F
+*                Total instances in design:  5981
+*                Total instances in design with no power:    16
+*                Total instances in design with no activty:    16
+
+*                Total Fillers and Decap:     4
+-----------------------------------------------------------------------------------------
+ 
+** INFO:  (VOLTUS_POWR-3465): There are 0 decaps and 4 fillers in the design
+
+Ended Static Power Report Generation: (cpu=0:00:00, real=0:00:00,
+mem(process/total/peak)=3060.64MB/5377.62MB/3060.64MB)
+

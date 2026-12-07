@@ -1,0 +1,300 @@
+ScanFF SDFFX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFNX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFNSRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFRHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFRHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFRHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFRHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFSRHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFSRHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SDFFTRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFTRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFTRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SDFFTRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFHQX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFHQX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFHQX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFHQXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ScanFF SEDFFX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRX1 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRX2 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRX4 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
+ScanFF SEDFFTRXL 
+ FT SI is test_scan_in
+ FT SE is Scan Enable Clock
+ FT Q is test_scan_out
+ FT QN is test_scan_out_inverted
